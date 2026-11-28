@@ -1,0 +1,58 @@
+# Matrix columns. An ecosystem is a cohesive pool of interchangeable tooling,
+# usually (not always) centred on one language family.
+# `shared` holds language-neutral tools (databases, containers, CI).
+
+go:
+  name: Go
+  domain: software
+  kind: language
+  languages: [go]
+  registries: [go]
+
+javascript:
+  name: JavaScript / TypeScript
+  domain: software
+  kind: language
+  languages: [javascript, typescript, tsx]
+  registries: [npm]
+
+python:
+  name: Python
+  domain: software
+  kind: language
+  languages: [python]
+  registries: [pypi]
+
+jvm:
+  name: JVM (Java / Kotlin / Scala)
+  domain: software
+  kind: platform
+  languages: [java, kotlin, scala, groovy]
+  registries: [maven]
+
+php:
+  name: PHP
+  domain: software
+  kind: language
+  languages: [php]
+  registries: [composer]
+
+ruby:
+  name: Ruby
+  domain: software
+  kind: language
+  languages: [ruby]
+  registries: [rubygems]
+
+rust:
+  name: Rust
+  domain: software
+  kind: language
+  languages: [rust]
+  registries: [cargo]
+
+shared:
+  name: Shared
+  domain: software
+  kind: shared
+  registries: [docker]

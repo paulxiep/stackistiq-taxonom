@@ -1,0 +1,53 @@
+# --- Seeded from specfy/stack-analyser (MIT, see NOTICE), frozen 2026-11-28. ---
+# Ordinary entries now: edit them like any other.
+
+bundler:
+  name: Bundler
+  ecosystems: [ruby]
+  functions: [build-tools]
+  detect:
+    packages:
+      rubygems: [bundler]
+  source: stack-analyser
+
+jekyll:
+  name: Jekyll
+  ecosystems: [ruby]
+  functions: [static-sites]
+  detect:
+    packages:
+      rubygems: [jekyll]
+    files: [.jekyll-cache]
+  alternative_to: [astro, eleventy, gatsby, hexojs, hugo]
+  source: stack-analyser
+
+rubyenv:
+  name: rubyenv
+  ecosystems: [ruby]
+  functions: [build-tools]
+  detect:
+    files: [.ruby-version]
+  source: stack-analyser
+
+sequelruby:
+  name: Sequel
+  ecosystems: [ruby]
+  functions: [orm]
+  detect:
+    packages:
+      rubygems: [sequel]
+  alternative_to:
+    - dieselrs
+    - doctrinephp
+    - drizzleorm
+    - goent
+    - gorm
+    - knex
+    - kysely
+    - prisma
+    - sea-orm
+    - sequelize
+    - sqlalchemy
+    - sqlx
+    - typeorm
+  source: stack-analyser

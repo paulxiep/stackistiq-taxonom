@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stackistiq.com/schema/taxonom/technologies.schema.json",
+  "title": "Taxonom technologies",
+  "description": "Technologies (libraries, frameworks, tools, services) placed on the ecosystem x function matrix, with detection hints and relations. Map keyed by globally unique technology id. Files under data/technologies/ are grouped for convenience only; the 'ecosystems' field is authoritative.",
+  "type": "object",
+  "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+  "additionalProperties": { "$ref": "#/$defs/technology" },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "registry": {
+      "enum": ["npm", "pypi", "cargo", "go", "maven", "nuget", "rubygems", "composer", "hex", "pub", "docker"],
+      "description": "Package registry namespace. 'docker' means container image names (Dockerfile FROM, compose image)."
+    },
+    "technology": {
+      "type": "object",
+      "required": ["name", "ecosystems", "functions"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "aliases": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "ecosystems": {
+          "type": "array",
+          "description": "Ecosystem ids (ecosystems.yml) this technology belongs to.",
+          "items": { "$ref": "#/$defs/id" },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "functions": {
+          "type": "array",
+          "description": "Most specific function ids (functions.yml) this technology serves.",
+          "items": { "$ref": "#/$defs/id" },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "detect": { "$ref": "#/$defs/detect" },
+        "alternative_to": {
+          "type": "array",
+          "description": "Technologies that fill the same role and could replace this one, possibly in other ecosystems. Symmetric: declare once, tooling mirrors it.",
+          "items": { "$ref": "#/$defs/id" },
+          "uniqueItems": true
+        },
+        "built_on": {
+          "type": "array",
+          "description": "Technologies this one uses underneath; experience with this one implies exposure to those. Directional.",
+          "items": { "$ref": "#/$defs/id" },
+          "uniqueItems": true
+        },
+        "homepage": { "type": "string", "format": "uri" },
+        "source": {
+          "enum": ["manual", "stack-analyser", "linguist"],
+          "description": "Where this entry originated. 'stack-analyser' marks entries seeded from specfy/stack-analyser (MIT, see NOTICE); they are edited like any other."
+        }
+      }
+    },
+    "detect": {
+      "type": "object",
+      "description": "Language-neutral detection hints. Any match is evidence; scanners decide confidence.",
+      "additionalProperties": false,
+      "properties": {
+        "packages": {
+          "type": "object",
+          "description": "Package names per registry, as they appear in manifests (package.json, pyproject.toml, Cargo.toml, go.mod, compose image, ...).",
+          "propertyNames": { "$ref": "#/$defs/registry" },
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "imports": {
+          "type": "array",
+          "description": "Import/module name prefixes, matched only in source files of this technology's ecosystems.",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "files": {
+          "type": "array",
+          "description": "Glob patterns (forward slashes, relative to a project root) whose presence indicates this technology.",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

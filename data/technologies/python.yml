@@ -1,0 +1,484 @@
+django:
+  name: Django
+  ecosystems: [python]
+  functions: [backend]
+  detect:
+    packages:
+      pypi: [django]
+    imports: [django]
+    files: [manage.py]
+  alternative_to: [fastapi, flask]
+  homepage: https://www.djangoproject.com
+  source: manual
+
+fastapi:
+  name: FastAPI
+  ecosystems: [python]
+  functions: [api]
+  detect:
+    packages:
+      pypi: [fastapi]
+    imports: [fastapi]
+  alternative_to: [flask, express]
+  built_on: [starlette]
+  homepage: https://fastapi.tiangolo.com
+  source: manual
+
+flask:
+  name: Flask
+  ecosystems: [python]
+  functions: [api]
+  detect:
+    packages:
+      pypi: [flask]
+    imports: [flask]
+  alternative_to: [express]
+  homepage: https://flask.palletsprojects.com
+  source: manual
+
+# LangChain / LangGraph ship separate first-class Python and JS/TS libraries.
+langchain:
+  name: LangChain
+  ecosystems: [python, javascript]
+  functions: [agents]
+  detect:
+    packages:
+      pypi: [langchain, langchain-core]
+      npm: [langchain, "@langchain/core"]
+    imports: [langchain, langchain_core]
+  homepage: https://www.langchain.com
+  source: manual
+
+langgraph:
+  name: LangGraph
+  ecosystems: [python, javascript]
+  functions: [agents]
+  detect:
+    packages:
+      pypi: [langgraph]
+      npm: ["@langchain/langgraph", "@langchain/langgraph-checkpoint"]
+    imports: [langgraph]
+  built_on: [langchain]
+  homepage: https://www.langchain.com/langgraph
+  source: manual
+
+pandas:
+  name: pandas
+  ecosystems: [python]
+  functions: [dataframes]
+  detect:
+    packages:
+      pypi: [pandas]
+    imports: [pandas]
+  alternative_to: [polars]
+  homepage: https://pandas.pydata.org
+  source: manual
+
+# Polars ships native Rust crates and a Python package.
+polars:
+  name: Polars
+  ecosystems: [python, rust]
+  functions: [dataframes]
+  detect:
+    packages:
+      pypi: [polars]
+      cargo: [polars]
+    imports: [polars]
+  homepage: https://pola.rs
+  source: manual
+
+pytest:
+  name: pytest
+  ecosystems: [python]
+  functions: [testing]
+  detect:
+    packages:
+      pypi: [pytest, pytest-asyncio, pytest-cov]
+    imports: [pytest]
+    files: [pytest.ini, "**/conftest.py"]
+  alternative_to: [jest]
+  homepage: https://pytest.org
+  source: manual
+
+pytorch:
+  name: PyTorch
+  aliases: [torch]
+  ecosystems: [python]
+  functions: [ml]
+  detect:
+    packages:
+      pypi: [torch]
+    imports: [torch]
+  homepage: https://pytorch.org
+  source: manual
+
+# --- Added from real-world scans (2026-11-28) ---
+
+catboost:
+  name: CatBoost
+  ecosystems: [python]
+  functions: [ml]
+  detect:
+    packages:
+      pypi: [catboost]
+    imports: [catboost]
+  alternative_to: [xgboost]
+  homepage: https://catboost.ai
+  source: manual
+
+gymnasium:
+  name: Gymnasium
+  aliases: [OpenAI Gym]
+  ecosystems: [python]
+  functions: [ml]
+  detect:
+    packages:
+      pypi: [gymnasium, gym]
+    imports: [gymnasium, gym]
+  homepage: https://gymnasium.farama.org
+  source: manual
+
+matplotlib:
+  name: Matplotlib
+  ecosystems: [python]
+  functions: [visualization]
+  detect:
+    packages:
+      pypi: [matplotlib, seaborn]
+    imports: [matplotlib, seaborn]
+  alternative_to: [plotly]
+  homepage: https://matplotlib.org
+  source: manual
+
+moto:
+  name: Moto
+  ecosystems: [python]
+  functions: [testing]
+  detect:
+    packages:
+      pypi: [moto]
+    imports: [moto]
+  homepage: https://github.com/getmoto/moto
+  source: manual
+
+numpy:
+  name: NumPy
+  ecosystems: [python]
+  functions: [data]
+  detect:
+    packages:
+      pypi: [numpy]
+    imports: [numpy]
+  homepage: https://numpy.org
+  source: manual
+
+openpyxl:
+  name: openpyxl
+  ecosystems: [python]
+  functions: [documents]
+  detect:
+    packages:
+      pypi: [openpyxl]
+    imports: [openpyxl]
+  alternative_to: [xlsxwriter]
+  homepage: https://openpyxl.readthedocs.io
+  source: manual
+
+paddleocr:
+  name: PaddleOCR
+  ecosystems: [python, javascript]
+  functions: [documents, ml]
+  detect:
+    packages:
+      pypi: [paddleocr]
+      npm: [paddleocr]
+    imports: [paddleocr]
+  homepage: https://github.com/PaddlePaddle/PaddleOCR
+  source: manual
+
+paddlepaddle:
+  name: PaddlePaddle
+  ecosystems: [python]
+  functions: [ml]
+  detect:
+    packages:
+      pypi: [paddlepaddle, paddlepaddle-gpu]
+    imports: [paddle]
+  alternative_to: [pytorch]
+  homepage: https://www.paddlepaddle.org.cn/en
+  source: manual
+
+pydantic:
+  name: Pydantic
+  ecosystems: [python]
+  functions: [backend]
+  detect:
+    packages:
+      pypi: [pydantic, pydantic-settings]
+    imports: [pydantic]
+  homepage: https://docs.pydantic.dev
+  source: manual
+
+pymupdf:
+  name: PyMuPDF
+  ecosystems: [python]
+  functions: [documents]
+  detect:
+    packages:
+      pypi: [pymupdf]
+    imports: [fitz, pymupdf]
+  alternative_to: [pdfjs]
+  homepage: https://pymupdf.readthedocs.io
+  source: manual
+
+scikit-learn:
+  name: scikit-learn
+  ecosystems: [python]
+  functions: [ml]
+  detect:
+    packages:
+      pypi: [scikit-learn]
+    imports: [sklearn]
+  homepage: https://scikit-learn.org
+  source: manual
+
+scipy:
+  name: SciPy
+  ecosystems: [python]
+  functions: [data]
+  detect:
+    packages:
+      pypi: [scipy]
+    imports: [scipy]
+  built_on: [numpy]
+  homepage: https://scipy.org
+  source: manual
+
+shap:
+  name: SHAP
+  ecosystems: [python]
+  functions: [ml]
+  detect:
+    packages:
+      pypi: [shap]
+    imports: [shap]
+  homepage: https://github.com/shap/shap
+  source: manual
+
+statsmodels:
+  name: statsmodels
+  ecosystems: [python]
+  functions: [data]
+  detect:
+    packages:
+      pypi: [statsmodels]
+    imports: [statsmodels]
+  homepage: https://www.statsmodels.org
+  source: manual
+
+streamlit:
+  name: Streamlit
+  ecosystems: [python]
+  functions: [visualization]
+  detect:
+    packages:
+      pypi: [streamlit]
+    imports: [streamlit]
+  homepage: https://streamlit.io
+  source: manual
+
+xgboost:
+  name: XGBoost
+  ecosystems: [python]
+  functions: [ml]
+  detect:
+    packages:
+      pypi: [xgboost, lightgbm]
+    imports: [xgboost]
+  homepage: https://xgboost.ai
+  source: manual
+
+hypothesis:
+  name: Hypothesis
+  ecosystems: [python]
+  functions: [testing]
+  detect:
+    packages:
+      pypi: [hypothesis]
+    imports: [hypothesis]
+  alternative_to: [proptest]
+  homepage: https://hypothesis.works
+  source: manual
+
+import-linter:
+  name: Import Linter
+  ecosystems: [python]
+  functions: [code-quality]
+  detect:
+    packages:
+      pypi: [import-linter, grimp]
+    files: [.importlinter]
+  homepage: https://github.com/seddonym/import-linter
+  source: manual
+
+mypy:
+  name: mypy
+  ecosystems: [python]
+  functions: [code-quality]
+  detect:
+    packages:
+      pypi: [mypy]
+    files: [mypy.ini]
+  alternative_to: [pyright]
+  homepage: https://mypy-lang.org
+  source: manual
+
+pyright:
+  name: Pyright / basedpyright
+  ecosystems: [python]
+  functions: [code-quality]
+  detect:
+    packages:
+      pypi: [pyright, basedpyright]
+      npm: [pyright]
+    files: [pyrightconfig.json]
+  homepage: https://github.com/microsoft/pyright
+  source: manual
+
+ruff:
+  name: Ruff
+  ecosystems: [python]
+  functions: [code-quality]
+  detect:
+    packages:
+      pypi: [ruff]
+    files: [ruff.toml, .ruff.toml]
+  homepage: https://docs.astral.sh/ruff/
+  source: manual
+
+starlette:
+  name: Starlette
+  ecosystems: [python]
+  functions: [api]
+  detect:
+    packages:
+      pypi: [starlette]
+    imports: [starlette]
+  homepage: https://www.starlette.io
+  source: manual
+
+uv:
+  name: uv
+  ecosystems: [python]
+  functions: [build-tools]
+  detect:
+    packages:
+      pypi: [uv]
+      docker: [astral-sh/uv]
+    files: [uv.lock]
+  alternative_to: [poetry, pipenv]
+  homepage: https://docs.astral.sh/uv/
+  source: manual
+
+uvicorn:
+  name: Uvicorn
+  ecosystems: [python]
+  functions: [backend]
+  detect:
+    packages:
+      pypi: [uvicorn, gunicorn, hypercorn]
+  homepage: https://www.uvicorn.org
+  source: manual
+
+# --- Seeded from specfy/stack-analyser (MIT, see NOTICE), frozen 2026-11-28. ---
+# Ordinary entries now: edit them like any other.
+
+browseruse:
+  name: Browser Use
+  ecosystems: [python]
+  functions: [agents]
+  detect:
+    packages:
+      pypi: [browser-use]
+  source: stack-analyser
+
+celery:
+  name: Celery
+  ecosystems: [python]
+  functions: [messaging]
+  detect:
+    packages:
+      pypi: [celery]
+  source: stack-analyser
+
+crawl4ai:
+  name: Crawl4AI
+  ecosystems: [python]
+  functions: [agents]
+  detect:
+    packages:
+      docker: [unclecode/crawl4ai]
+      pypi: [crawl4ai]
+  source: stack-analyser
+
+gradio:
+  name: Gradio
+  ecosystems: [python]
+  functions: [ui-components]
+  detect:
+    packages:
+      pypi: [gradio]
+  source: stack-analyser
+
+mkdocs:
+  name: MkDocs
+  ecosystems: [python]
+  functions: [static-sites]
+  detect:
+    packages:
+      docker: [squidfunk/mkdocs-material]
+      pypi: [mkdocs]
+    files: [mkdocs.yml]
+  alternative_to: [docsify, docusaurus, fumadocs, mintlify, vitepress]
+  source: stack-analyser
+
+pipenv:
+  name: pipenv
+  ecosystems: [python]
+  functions: [build-tools]
+  detect:
+    files: [Pipfile.lock]
+  alternative_to: [poetry]
+  source: stack-analyser
+
+poetry:
+  name: Poetry
+  ecosystems: [python]
+  functions: [build-tools]
+  detect:
+    files: [poetry.lock]
+  alternative_to: [pipenv]
+  source: stack-analyser
+
+sqlalchemy:
+  name: SQLAlchemy
+  ecosystems: [python]
+  functions: [orm]
+  detect:
+    packages:
+      pypi: [SQLAlchemy]
+  alternative_to:
+    - dieselrs
+    - doctrinephp
+    - drizzleorm
+    - goent
+    - gorm
+    - knex
+    - kysely
+    - prisma
+    - sea-orm
+    - sequelize
+    - sequelruby
+    - sqlx
+    - typeorm
+  source: stack-analyser

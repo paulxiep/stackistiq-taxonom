@@ -1,0 +1,8 @@
+{
+  "linguist": {
+    "repo": "github-linguist/linguist",
+    "commit": "60cad80ad84d8b0b7b70c49682983efb707b23e5",
+    "path": "lib/linguist/languages.yml",
+    "license": "MIT"
+  }
+}

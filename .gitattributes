@@ -1,0 +1,3 @@
+# Keep LF everywhere: tooling (docker-entry.sh, TypeScript) runs inside Linux containers.
+* text=auto eol=lf
+*.png binary

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stackistiq.com/schema/taxonom/domains.schema.json",
+  "title": "Taxonom domains",
+  "description": "Top-level professional domains (e.g. software). Map keyed by domain id.",
+  "type": "object",
+  "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+  "additionalProperties": {
+    "type": "object",
+    "required": ["name"],
+    "additionalProperties": false,
+    "properties": {
+      "name": { "type": "string", "minLength": 1 },
+      "description": { "type": "string" }
+    }
+  }
+}

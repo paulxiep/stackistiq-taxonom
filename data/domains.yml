@@ -1,0 +1,6 @@
+# Top-level professional domains. Only software is populated for the PoC;
+# the schema keeps domain as an explicit axis so other professions can follow.
+
+software:
+  name: Software
+  description: Building, operating and analysing software systems.

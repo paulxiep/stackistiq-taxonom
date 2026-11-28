@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stackistiq.com/schema/taxonom/ecosystems.schema.json",
+  "title": "Taxonom ecosystems",
+  "description": "Matrix columns: cohesive ecosystems of tools (e.g. Rust, Python, JavaScript/TypeScript) plus 'shared' for language-neutral tools. Map keyed by ecosystem id.",
+  "type": "object",
+  "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+  "additionalProperties": {
+    "type": "object",
+    "required": ["name", "domain", "kind"],
+    "additionalProperties": false,
+    "properties": {
+      "name": { "type": "string", "minLength": 1 },
+      "domain": { "type": "string", "description": "Domain id (domains.yml)." },
+      "kind": {
+        "enum": ["language", "platform", "shared"],
+        "description": "language: built around one language family; platform: built around a runtime/platform; shared: language-neutral tools."
+      },
+      "languages": {
+        "type": "array",
+        "description": "Language ids (languages.yml) whose files belong to this ecosystem.",
+        "items": { "type": "string" },
+        "uniqueItems": true
+      },
+      "registries": {
+        "type": "array",
+        "description": "Package registries native to this ecosystem.",
+        "items": { "$ref": "technologies.schema.json#/$defs/registry" },
+        "uniqueItems": true
+      }
+    }
+  }
+}

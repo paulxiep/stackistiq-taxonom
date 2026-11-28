@@ -1,0 +1,52 @@
+# Paths scanners skip: vendored dependencies, build output, caches, VCS metadata.
+# Same intent as GitHub Linguist's vendor.yml, expressed as names/globs instead of regexes.
+# `directories` are skipped entirely; `files` only drop out of language stats and import scanning.
+
+directories:
+  - .git
+  - .hg
+  - .svn
+  - node_modules
+  - bower_components
+  - .pnpm-store
+  - .yarn
+  - .wrangler
+  - .vercel
+  - .netlify
+  - .parcel-cache
+  - .angular
+  - .gradle
+  - .terraform
+  - .serverless
+  - .docusaurus
+  - .expo
+  - .venv
+  - venv
+  - env
+  - __pycache__
+  - .tox
+  - .mypy_cache
+  - .pytest_cache
+  - site-packages
+  - vendor
+  - target
+  - dist
+  - build
+  - out
+  - .next
+  - .nuxt
+  - .svelte-kit
+  - .turbo
+  - .cache
+  - coverage
+  - .idea
+  - .vscode
+
+files:
+  - "*.min.js"
+  - "*.min.css"
+  - "*.map"
+  - "*.lock"
+  - package-lock.json
+  - pnpm-lock.yaml
+  - yarn.lock

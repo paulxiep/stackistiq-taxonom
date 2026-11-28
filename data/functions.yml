@@ -1,0 +1,262 @@
+# Matrix rows: what a technology is used for.
+# Assign technologies to the most specific function; renderers can roll a
+# child (e.g. `api`) up into its parent (`backend`) for a compact matrix.
+
+backend:
+  name: Backend
+  domain: software
+  description: Server-side application logic and services.
+
+api:
+  name: Web APIs
+  domain: software
+  parent: backend
+  description: HTTP/RPC service frameworks.
+
+auth:
+  name: Authentication
+  domain: software
+  parent: backend
+  description: Identity, sign-in and access control.
+
+messaging:
+  name: Messaging & queues
+  domain: software
+  parent: backend
+  description: Message brokers, queues and event streams.
+
+frontend:
+  name: Frontend
+  domain: software
+  description: Browser user interfaces.
+
+ui-components:
+  name: UI components
+  domain: software
+  parent: frontend
+  description: Component libraries, design systems, styling and icons.
+
+static-sites:
+  name: Static sites
+  domain: software
+  parent: frontend
+  description: Static site generators and documentation sites.
+
+mobile:
+  name: Mobile
+  domain: software
+  description: Native or cross-platform mobile apps.
+
+desktop:
+  name: Desktop
+  domain: software
+  description: Native or cross-platform desktop apps.
+
+cli:
+  name: Command line
+  domain: software
+  description: Command-line tools and argument parsing.
+
+graphics:
+  name: Graphics
+  domain: software
+  description: 2D/3D rendering and visualisation.
+
+maps:
+  name: Maps & GIS
+  domain: software
+  parent: graphics
+  description: Web maps, tiles, projections and geospatial data.
+
+game-dev:
+  name: Game development
+  domain: software
+  parent: graphics
+  description: Game engines and game-specific frameworks.
+
+data:
+  name: Data
+  domain: software
+  description: Data processing, analysis and pipelines.
+
+dataframes:
+  name: Dataframes
+  domain: software
+  parent: data
+  description: Tabular in-memory data manipulation.
+
+pipelines:
+  name: Data pipelines
+  domain: software
+  parent: data
+  description: ETL/ELT, orchestration and data integration.
+
+visualization:
+  name: Data visualisation
+  domain: software
+  parent: data
+  description: Charts, plots and data apps.
+
+documents:
+  name: Documents & spreadsheets
+  domain: software
+  parent: data
+  description: Reading and writing PDFs, spreadsheets and OCR.
+
+ml:
+  name: Machine learning
+  domain: software
+  parent: data
+  description: Model training, inference and ML frameworks.
+
+ai:
+  name: AI
+  domain: software
+  description: Building on large language models and AI services.
+
+llm:
+  name: LLM APIs
+  domain: software
+  parent: ai
+  description: Hosted or local model providers and their SDKs.
+
+agents:
+  name: Agents
+  domain: software
+  parent: ai
+  description: Agent and LLM-application orchestration frameworks.
+
+database:
+  name: Databases
+  domain: software
+  description: Data stores and their engines.
+
+orm:
+  name: ORMs & query builders
+  domain: software
+  parent: database
+  description: Object-relational mappers and typed query builders.
+
+vector-search:
+  name: Vector & search
+  domain: software
+  parent: database
+  description: Vector databases and search engines.
+
+concurrency:
+  name: Async & concurrency
+  domain: software
+  description: Async runtimes, parallelism and concurrency primitives.
+
+infrastructure:
+  name: Infrastructure
+  domain: software
+  description: Deployment, operations and delivery.
+
+cloud:
+  name: Cloud & hosting
+  domain: software
+  parent: infrastructure
+  description: Cloud platforms, hosting, storage and networking services.
+
+containers:
+  name: Containers
+  domain: software
+  parent: infrastructure
+  description: Container images, runtimes and composition.
+
+iac:
+  name: Infrastructure as code
+  domain: software
+  parent: infrastructure
+  description: Declarative provisioning of infrastructure.
+
+ci-cd:
+  name: CI/CD
+  domain: software
+  parent: infrastructure
+  description: Continuous integration and delivery pipelines.
+
+observability:
+  name: Observability
+  domain: software
+  parent: infrastructure
+  description: Monitoring, logging, tracing and error tracking.
+
+security:
+  name: Security
+  domain: software
+  description: Secrets management, scanning and application security.
+
+testing:
+  name: Testing
+  domain: software
+  description: Test frameworks and runners.
+
+dev-tooling:
+  name: Developer tooling
+  domain: software
+  description: Build, package and code-quality tooling.
+
+build-tools:
+  name: Build & packaging
+  domain: software
+  parent: dev-tooling
+  description: Bundlers, compilers, build systems and package managers.
+
+code-quality:
+  name: Code quality
+  domain: software
+  parent: dev-tooling
+  description: Linters, formatters and static analysis.
+
+code-analysis:
+  name: Parsing & code analysis
+  domain: software
+  parent: dev-tooling
+  description: Parsers, syntax trees and static code analysis.
+
+interop:
+  name: Language interop & FFI
+  domain: software
+  description: Bindings between languages (Rust↔Python, Rust↔Node, type generation across languages).
+
+webassembly:
+  name: WebAssembly
+  domain: software
+  description: Compiling to, binding and running WebAssembly.
+
+runtimes:
+  name: Runtimes
+  domain: software
+  parent: dev-tooling
+  description: Language runtimes and execution environments.
+
+integrations:
+  name: Product integrations
+  domain: software
+  description: Third-party services products integrate with.
+
+analytics:
+  name: Product analytics
+  domain: software
+  parent: integrations
+  description: Usage analytics and experimentation.
+
+payments:
+  name: Payments
+  domain: software
+  parent: integrations
+  description: Payment processing and billing.
+
+cms:
+  name: Content management
+  domain: software
+  parent: integrations
+  description: Headless and traditional CMSs.
+
+communication:
+  name: Communication
+  domain: software
+  parent: integrations
+  description: Email, SMS, chat and push notification services.

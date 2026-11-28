@@ -1,0 +1,5683 @@
+# Language-neutral tools. Client libraries in each ecosystem count as evidence
+# of using the shared technology.
+
+docker:
+  name: Docker
+  ecosystems: [shared]
+  functions: [containers]
+  detect:
+    files: [Dockerfile, "*.Dockerfile", compose.yaml, compose.yml, docker-compose.yaml, docker-compose.yml]
+  homepage: https://www.docker.com
+  source: manual
+
+github-actions:
+  name: GitHub Actions
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    files: [".github/workflows/*.yml", ".github/workflows/*.yaml"]
+  homepage: https://github.com/features/actions
+  source: manual
+
+postgresql:
+  name: PostgreSQL
+  aliases: [postgres]
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      maven: [org.postgresql:postgresql, "org.tpolecat:doobie-postgres*"]
+      docker: [postgres, postgis/postgis]
+      npm: [pg, postgres]
+      pypi: [psycopg, psycopg2, psycopg2-binary, asyncpg]
+      cargo: [tokio-postgres, postgres]
+      go: [github.com/jackc/pgx/v5, github.com/lib/pq]
+  homepage: https://www.postgresql.org
+  source: manual
+
+redis:
+  name: Redis
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      docker: [redis]
+      npm: [redis, ioredis]
+      pypi: [redis]
+      cargo: [redis]
+  homepage: https://redis.io
+  source: manual
+
+# --- Added from real-world scans (2026-11-28) ---
+
+apache-arrow:
+  name: Apache Arrow
+  ecosystems: [rust, python, javascript]
+  functions: [data]
+  detect:
+    packages:
+      cargo: [arrow, arrow-array, arrow-buffer, arrow-schema, arrow-select, arrow-ipc]
+      pypi: [pyarrow]
+      npm: [apache-arrow]
+    imports: [arrow, pyarrow, apache-arrow]
+  homepage: https://arrow.apache.org
+  source: manual
+
+apache-parquet:
+  name: Apache Parquet
+  ecosystems: [rust, python]
+  functions: [data]
+  detect:
+    packages:
+      cargo: [parquet]
+      pypi: [fastparquet]
+    imports: [parquet, fastparquet]
+  homepage: https://parquet.apache.org
+  source: manual
+
+cuda:
+  name: CUDA
+  ecosystems: [shared]
+  functions: [ml]
+  detect:
+    packages:
+      docker: [nvidia/cuda]
+      pypi: [cupy, cupy-cuda12x]
+  homepage: https://developer.nvidia.com/cuda-toolkit
+  source: manual
+
+fastembed:
+  name: FastEmbed
+  ecosystems: [rust, python]
+  functions: [ml]
+  detect:
+    packages:
+      cargo: [fastembed]
+      pypi: [fastembed]
+    imports: [fastembed]
+  homepage: https://github.com/qdrant/fastembed
+  source: manual
+
+tree-sitter:
+  name: Tree-sitter
+  ecosystems: [rust, python, javascript]
+  functions: [code-analysis]
+  detect:
+    packages:
+      cargo: [tree-sitter]
+      pypi: [tree-sitter]
+      npm: [tree-sitter, web-tree-sitter]
+    imports: [tree_sitter, tree-sitter, web-tree-sitter]
+  homepage: https://tree-sitter.github.io
+  source: manual
+
+caddy:
+  name: Caddy
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      docker: [caddy]
+    files: [Caddyfile]
+  alternative_to: [nginx, traefik]
+  homepage: https://caddyserver.com
+  source: manual
+
+git-libraries:
+  name: Git libraries
+  ecosystems: [rust, python, javascript, go, jvm]
+  functions: [dev-tooling]
+  detect:
+    packages:
+      maven: ["org.eclipse.jgit:*"]
+      cargo: [git2, gix]
+      pypi: [dulwich, gitpython]
+      npm: [isomorphic-git, simple-git]
+      go: [github.com/go-git/go-git/v5]
+  homepage: https://libgit2.org
+  source: manual
+
+jwt:
+  name: JSON Web Tokens (JOSE)
+  ecosystems: [javascript, rust, python, go, jvm]
+  functions: [auth]
+  detect:
+    packages:
+      maven: ["com.github.jwt-scala:jwt-*", "io.jsonwebtoken:jjwt*"]
+      npm: [jose, jsonwebtoken]
+      cargo: [jsonwebtoken]
+      pypi: [pyjwt, python-jose]
+      go: [github.com/golang-jwt/jwt/v5]
+  homepage: https://jwt.io
+  source: manual
+
+keycloak:
+  name: Keycloak
+  ecosystems: [shared]
+  functions: [auth]
+  detect:
+    packages:
+      docker: [keycloak/keycloak, bitnami/keycloak]
+  alternative_to: [auth0, okta]
+  homepage: https://www.keycloak.org
+  source: manual
+
+protobuf:
+  name: Protocol Buffers
+  ecosystems: [go, python, javascript, rust]
+  functions: [api]
+  detect:
+    packages:
+      go: [google.golang.org/protobuf, google.golang.org/grpc]
+      pypi: [protobuf, grpcio]
+      npm: [protobufjs, "@bufbuild/protobuf"]
+      cargo: [prost, tonic]
+    files: ["*.proto", buf.yaml]
+  homepage: https://protobuf.dev
+  source: manual
+
+web-push:
+  name: Web Push
+  ecosystems: [javascript, go, python]
+  functions: [communication]
+  detect:
+    packages:
+      npm: [web-push]
+      go: [github.com/SherClockHolmes/webpush-go]
+      pypi: [pywebpush]
+  homepage: https://developer.mozilla.org/en-US/docs/Web/API/Push_API
+  source: manual
+
+# --- Seeded from specfy/stack-analyser (MIT, see NOTICE), frozen 2026-11-28. ---
+# Ordinary entries now: edit them like any other.
+
+adminer:
+  name: Adminer
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      docker: [adminer]
+  source: stack-analyser
+
+adobe-analytics:
+  name: Adobe Analytics
+  ecosystems: [shared]
+  functions: [analytics]
+  detect:
+    packages:
+      npm: ["@adobe/aio-lib-analytics"]
+  source: stack-analyser
+
+adobe-experiencemanager:
+  name: Adobe Experience Manager
+  ecosystems: [shared]
+  functions: [cms]
+  detect:
+    packages:
+      npm: [aemsync]
+  source: stack-analyser
+
+adyen:
+  name: Adyen
+  ecosystems: [shared]
+  functions: [payments]
+  detect:
+    packages:
+      composer: [adyen/module-payment, adyen/php-api-library, adyen/php-webhook-module]
+      npm: ["@adyen/adyen-web", "@adyen/api-library", "@adyen/react-native"]
+      rubygems: [adyen, adyen-cse-ruby, adyen-ruby-api-library]
+  alternative_to: [chargebee, lemonsqueezy, paddle, paypal, squareup, stripe]
+  source: stack-analyser
+
+aircall:
+  name: Aircall
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      npm: [aircall, aircall-everywhere]
+  source: stack-analyser
+
+airtable:
+  name: Airtable
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      composer: [sleiman/airtable-php]
+      npm: [airtable]
+  source: stack-analyser
+
+akamai:
+  name: Akamai
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      npm: [akamai-edgegrid]
+  source: stack-analyser
+
+algolia:
+  name: Algolia
+  ecosystems: [shared]
+  functions: [vector-search]
+  detect:
+    packages:
+      cargo: [algoliasearch]
+      composer: [algolia/algoliasearch-client-php, algolia/scout-extended]
+      npm:
+        - "@nuxtjs/algolia"
+        - "@vuepress/plugin-docsearch"
+        - algoliasearch
+        - create-instantsearch-app
+        - docsearch.js
+        - gatsby-plugin-algolia
+        - instantsearch.js
+        - react-instantsearch
+        - vue-instantsearch
+      pypi: [algoliasearch, algoliasearch-django]
+      rubygems: [algolia, algoliasearch-rails]
+  alternative_to: [apache-solr, aws-opensearch, elasticsearch, meilisearch, typesense]
+  source: stack-analyser
+
+alibabacloud:
+  name: Alibaba Cloud
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      composer: [alibabacloud/client, alibabacloud/sdk]
+  alternative_to: [aws, azure, digitalocean, gcp, hetzner, oraclecloud, ovh, scaleway]
+  source: stack-analyser
+
+amplitude:
+  name: Amplitude Analytics
+  ecosystems: [shared]
+  functions: [analytics]
+  detect:
+    packages:
+      composer: [zumba/amplitude-php]
+      npm: ["@amplitude/analytics-browser", "@analytics/amplitude", amplitude-js]
+  alternative_to: [fathom, google-analytics, matomo, mixpanel, plausible, posthog, simpleanalytics]
+  source: stack-analyser
+
+ansible:
+  name: Ansible
+  ecosystems: [shared]
+  functions: [iac]
+  detect:
+    packages:
+      docker: [alpinelinux/ansible, pipelinecomponents/ansible-lint]
+  source: stack-analyser
+
+anthropic:
+  name: Anthropic
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      go: [github.com/anthropics/anthropic-sdk-go]
+      npm: ["@ai-sdk/anthropic", "@anthropic-ai/sdk", "@langchain/anthropic", genkitx-anthropic]
+      pypi: [anthropic, langchain-anthropic]
+  alternative_to:
+    - aws-bedrock
+    - azure-openai
+    - cohereai
+    - deepseek
+    - gcp-vertex
+    - geminiai
+    - groq
+    - mistralai
+    - ollama
+    - openai
+    - perplexityai
+    - xai
+  source: stack-analyser
+
+apache-airflow:
+  name: Apache Airflow
+  ecosystems: [shared]
+  functions: [pipelines]
+  detect:
+    packages:
+      docker: [apache/airflow]
+  source: stack-analyser
+
+apache-cassandra:
+  name: Apache Cassandra
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [cassandra-cpp, discord-cassandra-cpp]
+      npm: ["@opentelemetry/instrumentation-cassandra-driver"]
+  source: stack-analyser
+
+apache-couchdb:
+  name: Apache CouchDB
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      composer: [doctrine/couchdb]
+      docker: [apache/couchdb]
+  alternative_to: [aws-dynamodb, azure-cosmosdb, couchbase, firebase-firestore, mongodb]
+  source: stack-analyser
+
+apache-flink:
+  name: Apache Flink
+  ecosystems: [shared]
+  functions: [pipelines]
+  detect:
+    packages:
+      docker: [apache/flink]
+  alternative_to: [apache-spark]
+  source: stack-analyser
+
+apache-hadoop:
+  name: Apache Hadoop
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      docker: [apache/hadoop]
+      rubygems: [hadoop-metrics2]
+  source: stack-analyser
+
+apache-hive:
+  name: Apache Hive
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      docker: [apache/hive]
+  source: stack-analyser
+
+apache-iceberg:
+  name: Apache Iceberg
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      docker: [apache/spark-iceberg]
+  source: stack-analyser
+
+apache-kafka:
+  name: Apache Kafka
+  ecosystems: [shared]
+  functions: [messaging]
+  detect:
+    packages:
+      composer: [longlang/phpkafka, nmred/kafka-php]
+      docker: [bitnami/kafka, bitnamicharts/kafka, ubuntu/kafka]
+      npm: ["@opentelemetry/instrumentation-kafkajs", kafka-node, kafkajs, kafkajs-snappy]
+      rubygems: [fluent-plugin-kafka, logstash-input-kafka, logstash-output-kafka, ruby-kafka]
+  alternative_to: [aws-kinesis, aws-sqs, gcp-pubsub, nats, rabbitmq]
+  source: stack-analyser
+
+apache-solr:
+  name: Apache Solr
+  ecosystems: [shared]
+  functions: [vector-search]
+  detect:
+    packages:
+      docker: [bitnami/solr, solr]
+  alternative_to: [algolia, aws-opensearch, elasticsearch, meilisearch, typesense]
+  source: stack-analyser
+
+apache-spark:
+  name: Apache Spark
+  ecosystems: [shared]
+  functions: [pipelines]
+  detect:
+    packages:
+      maven: ["org.apache.spark:spark-*"]
+      docker: [apache/spark]
+  alternative_to: [apache-flink]
+  source: stack-analyser
+
+apache-storm:
+  name: Apache Storm
+  ecosystems: [shared]
+  functions: [pipelines]
+  detect:
+    packages:
+      docker: [apache/storm]
+  source: stack-analyser
+
+apachetika:
+  name: Tika
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      docker: [apache/tika]
+      pypi: [tika]
+  source: stack-analyser
+
+apideck:
+  name: Apideck
+  ecosystems: [shared]
+  functions: [pipelines]
+  detect:
+    packages:
+      composer: [apideck-libraries/sdk-php]
+      go: [github.com/apideck-libraries/sdk-go]
+      pypi: [apideck-unify]
+  source: stack-analyser
+
+apify:
+  name: Apify
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: [apify, apify-client]
+      pypi: [apify]
+  source: stack-analyser
+
+appsignal:
+  name: AppSignal
+  ecosystems: [shared]
+  functions: [observability]
+  detect:
+    packages:
+      docker: [appsignal/collector]
+      npm:
+        - "@appsignal/angular"
+        - "@appsignal/ember"
+        - "@appsignal/javascript"
+        - "@appsignal/nodejs"
+        - "@appsignal/react"
+        - "@appsignal/vue"
+        - appsignal
+      pypi: [appsignal]
+      rubygems: [appsignal]
+  source: stack-analyser
+
+appveyor:
+  name: AppVeyor
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    files: [.appveyor.yml, .appveyor.yaml]
+  source: stack-analyser
+
+asana:
+  name: Asana
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      composer: [asana/asana]
+      go: [github.com/Asana/go-asana]
+      npm: [asana]
+      pypi: [asana]
+      rubygems: [asana]
+  source: stack-analyser
+
+asdf:
+  name: asdf
+  ecosystems: [shared]
+  functions: [build-tools]
+  detect:
+    files: [.tool-versions, .asdfrc]
+  source: stack-analyser
+
+atlasgo:
+  name: AtlasGo
+  ecosystems: [shared]
+  functions: [dev-tooling]
+  detect:
+    packages:
+      docker: [arigaio/atlas]
+    files: [schema.hcl]
+  source: stack-analyser
+
+atlassian:
+  name: Atlassian
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      pypi: [atlassian-python-api]
+  source: stack-analyser
+
+atlassian-bitbucket:
+  name: Atlassian Bitbucket
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      composer: [bitbucket/client]
+  source: stack-analyser
+
+atlassian-bitbucketpipelines:
+  name: Bitbucket Pipelines
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    files: [bitbucket-pipeline.yml]
+  alternative_to:
+    - azure-ci
+    - circleci
+    - droneci
+    - github-actions
+    - gitlab-ci
+    - jenkins
+    - teamcity
+    - travisci
+  source: stack-analyser
+
+atlassian-confluence:
+  name: Confluence
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      docker: [atlassian/confluence, atlassian/confluence-server]
+      npm: [confluence-api, confluence.js]
+  source: stack-analyser
+
+atlassian-jira:
+  name: Jira
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      composer: [lesstif/php-jira-rest-client]
+      docker: [atlassian/jira-software]
+      npm: [jira.js]
+      rubygems: [jira-ruby]
+  source: stack-analyser
+
+atlassian-opsgenie:
+  name: Atlassian OpsGenie
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: ["@pulumi/opsgenie", opsgenie-sdk]
+  source: stack-analyser
+
+atlassian-trello:
+  name: Atlassian Trello
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      composer: [cdaguerre/php-trello-api]
+      npm: [node-trello, react-trello, trello]
+      rubygems: [ruby-trello]
+  source: stack-analyser
+
+auth0:
+  name: Auth0
+  ecosystems: [shared]
+  functions: [auth]
+  detect:
+    packages:
+      cargo: [auth0]
+      composer: [auth0/auth0-php, auth0/login]
+      npm: ["@pulumi/auth0", auth0]
+      rubygems: [auth0, omniauth-auth0]
+  alternative_to:
+    - clerk
+    - frontegg
+    - fusionauth
+    - kinde
+    - logtoio
+    - okta
+    - propelauth
+    - stytch
+    - supabase-auth
+    - supertokens
+    - workos
+  source: stack-analyser
+
+aws:
+  name: AWS
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      maven: ["software.amazon.awssdk:*", "com.amazonaws:aws-java-sdk-*"]
+      cargo: [aws-config, aws-credential-types, aws-sdk-s3, aws-sigv4]
+      composer: [aws/aws-sdk-php]
+      docker: [amazon/aws-cli]
+      go: [github.com/aws/aws-sdk-go, github.com/aws/aws-sdk-go-v2]
+      npm: ["@pulumi/aws", "@pulumi/awsx", aws-sdk, aws4fetch]
+      pypi: [aioboto3, boto3, botocore]
+  alternative_to: [alibabacloud, azure, digitalocean, gcp, hetzner, oraclecloud, ovh, scaleway]
+  source: stack-analyser
+
+aws-amplifyhosting:
+  name: AWS Amplify Hosting
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      npm: [aws-amplify]
+  source: stack-analyser
+
+aws-apigateway:
+  name: AWS Api Gateway
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      cargo: [aws-sdk-apigateway]
+      go: [github.com/aws/aws-sdk-go-v2/service/apigateway]
+      npm: ["@aws-cdk/aws-apigateway", "@aws-sdk/client-apigateway"]
+      rubygems: [aws-sdk-apigateway]
+  source: stack-analyser
+
+aws-athena:
+  name: AWS Athena
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [aws-sdk-athena]
+      go: [github.com/aws/aws-sdk-go-v2/service/athena]
+      npm: ["@aws-cdk/aws-athena", "@aws-sdk/client-athena"]
+      rubygems: [aws-sdk-athena]
+  source: stack-analyser
+
+aws-bedrock:
+  name: AWS Bedrock
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      npm:
+        - "@ai-sdk/amazon-bedrock"
+        - "@anthropic-ai/bedrock-sdk"
+        - "@aws-sdk/client-bedrock"
+        - "@aws-sdk/client-bedrock-agent-runtime"
+        - "@aws-sdk/client-bedrock-runtime"
+  alternative_to:
+    - anthropic
+    - azure-openai
+    - cohereai
+    - deepseek
+    - gcp-vertex
+    - geminiai
+    - groq
+    - mistralai
+    - ollama
+    - openai
+    - perplexityai
+    - xai
+  source: stack-analyser
+
+aws-cloudformation:
+  name: AWS CloudFormation
+  ecosystems: [shared]
+  functions: [iac]
+  detect:
+    packages:
+      cargo: [aws-sdk-cloudformation]
+      go: [github.com/aws/aws-sdk-go-v2/service/cloudformation]
+      npm: ["@aws-cdk/aws-cloudformation", "@aws-sdk/client-cloudformation"]
+      rubygems: [aws-sdk-cloudformation]
+  alternative_to: [pulumi, terragrunt]
+  source: stack-analyser
+
+aws-cloudfront:
+  name: AWS CloudFront
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      cargo: [aws-sdk-cloudfront]
+      composer: [dreamonkey/laravel-cloudfront-url-signer]
+      go: [github.com/aws/aws-sdk-go-v2/service/cloudfront]
+      npm: ["@aws-cdk/aws-cloudfront", "@aws-sdk/client-cloudfront"]
+      rubygems: [aws-sdk-cloudfront, cloudfront-signer]
+  source: stack-analyser
+
+aws-cloudsearch:
+  name: AWS Cloudsearch
+  ecosystems: [shared]
+  functions: [vector-search]
+  detect:
+    packages:
+      cargo: [aws-sdk-cloudsearch]
+      go: [github.com/aws/aws-sdk-go-v2/service/cloudsearch]
+      npm: ["@aws-cdk/aws-cloudsearch", "@aws-sdk/client-cloudsearch"]
+      rubygems: [aws-sdk-cloudsearch]
+  source: stack-analyser
+
+aws-cloudwatch:
+  name: AWS Cloudwatch
+  ecosystems: [shared]
+  functions: [observability]
+  detect:
+    packages:
+      cargo: [aws-sdk-cloudwatch]
+      go: [github.com/aws/aws-sdk-go-v2/service/cloudwatch]
+      npm: ["@aws-cdk/aws-cloudwatch", "@aws-sdk/client-cloudwatch"]
+      rubygems: [aws-sdk-cloudwatch]
+  source: stack-analyser
+
+aws-codebuild:
+  name: AWS Code Build
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    packages:
+      cargo: [aws-sdk-codebuild]
+      go: [github.com/aws/aws-sdk-go-v2/service/codebuild]
+      npm: ["@aws-sdk/client-codebuild"]
+      rubygems: [aws-sdk-codebuild]
+  source: stack-analyser
+
+aws-cognito:
+  name: AWS Cognito
+  ecosystems: [shared]
+  functions: [auth]
+  detect:
+    packages:
+      go: [github.com/aws/aws-sdk-go-v2/service/cognitoidentityprovider]
+      npm: ["@aws-sdk/client-cognito-identity-provider"]
+      rubygems: [aws-sdk-cognitoidentityprovider]
+  source: stack-analyser
+
+aws-comprehend:
+  name: AWS Comprehend
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      npm: ["@aws-sdk/client-comprehend", "@aws-sdk/client-comprehendmedical"]
+  source: stack-analyser
+
+aws-documentdb:
+  name: AWS Document DB
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [aws-sdk-docdb]
+      go: [github.com/aws/aws-sdk-go-v2/service/docdb]
+      npm: ["@aws-cdk/aws-docdb", "@aws-sdk/client-docdb"]
+      rubygems: [aws-sdk-docdb]
+  source: stack-analyser
+
+aws-dynamodb:
+  name: AWS DynamoDB
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [aws-sdk-dynamodb]
+      composer: [async-aws/dynamo-db, baopham/dynamodb]
+      go: [github.com/aws/aws-sdk-go-v2/service/dynamodb]
+      npm: ["@aws-cdk/aws-dynamodb"]
+  alternative_to: [apache-couchdb, azure-cosmosdb, couchbase, firebase-firestore, mongodb]
+  source: stack-analyser
+
+aws-ebs:
+  name: AWS Block Storage
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      cargo: [aws-sdk-ebs]
+      go: [github.com/aws/aws-sdk-go-v2/service/ebs]
+      npm: ["@aws-cdk/aws-ebs", "@aws-sdk/client-ebs"]
+      rubygems: [aws-sdk-ebs]
+  source: stack-analyser
+
+aws-ec2:
+  name: AWS Compute
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      cargo: [aws-sdk-ec2]
+      go: [github.com/aws/aws-sdk-go-v2/service/ec2]
+      npm: ["@aws-cdk/aws-ec2", "@aws-sdk/client-ec2"]
+      rubygems: [aws-sdk-ec2]
+  source: stack-analyser
+
+aws-ecr:
+  name: AWS Container Registry
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      cargo: [aws-sdk-ecr]
+      go: [github.com/aws/aws-sdk-go-v2/service/ecr]
+      npm: ["@aws-cdk/aws-ecr", "@aws-sdk/client-ecr"]
+      rubygems: [aws-sdk-ecr]
+  source: stack-analyser
+
+aws-ecs:
+  name: AWS Container
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      cargo: [aws-sdk-ecs]
+      go: [github.com/aws/aws-sdk-go-v2/service/ecs]
+      npm: ["@aws-cdk/aws-ecs", "@aws-sdk/client-ecs"]
+      rubygems: [aws-sdk-ecs]
+  source: stack-analyser
+
+aws-efs:
+  name: AWS File System
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      cargo: [aws-sdk-efs]
+      go: [github.com/aws/aws-sdk-go-v2/service/efs]
+      npm: ["@aws-cdk/aws-efs", "@aws-sdk/client-efs"]
+      rubygems: [aws-sdk-efs]
+  source: stack-analyser
+
+aws-eks:
+  name: AWS Kubernetes
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      cargo: [aws-sdk-eks]
+      go: [github.com/aws/aws-sdk-go-v2/service/eks]
+      npm: ["@aws-cdk/aws-eks", "@aws-sdk/client-eks", "@pulumi/eks"]
+      rubygems: [aws-sdk-eks]
+  source: stack-analyser
+
+aws-elasticache:
+  name: AWS ElastiCache
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [aws-sdk-elasticache]
+      composer: [atyagi/elasticache-laravel]
+      go: [github.com/aws/aws-sdk-go-v2/service/elasticache]
+      npm: ["@aws-cdk/aws-elasticache", "@aws-sdk/client-elasticache"]
+      rubygems: [aws-sdk-elasticache]
+  source: stack-analyser
+
+aws-glacier:
+  name: AWS Glacier
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      cargo: [aws-sdk-glacier]
+      go: [github.com/aws/aws-sdk-go-v2/service/glacier]
+      npm: ["@aws-sdk/client-glacier"]
+      rubygems: [aws-sdk-glacier]
+  source: stack-analyser
+
+aws-glue:
+  name: AWS Glue
+  ecosystems: [shared]
+  functions: [pipelines]
+  detect:
+    packages:
+      cargo: [aws-sdk-glue]
+      go: [github.com/aws/aws-sdk-go-v2/service/glue]
+      npm: ["@aws-cdk/aws-glue", "@aws-sdk/client-glue"]
+      rubygems: [aws-sdk-glue]
+  source: stack-analyser
+
+aws-kafka:
+  name: AWS Kafka
+  ecosystems: [shared]
+  functions: [messaging]
+  detect:
+    packages:
+      npm: ["@pulumi/kafka"]
+      rubygems: [aws-sdk-kafka]
+  source: stack-analyser
+
+aws-kinesis:
+  name: AWS Kinesis
+  ecosystems: [shared]
+  functions: [messaging]
+  detect:
+    packages:
+      cargo: [aws-sdk-firehose, aws-sdk-kinesis]
+      go:
+        - github.com/aws/aws-sdk-go-v2/service/firehose
+        - github.com/aws/aws-sdk-go-v2/service/kinesis
+      npm:
+        - "@aws-cdk/aws-firehose"
+        - "@aws-cdk/aws-kinesis"
+        - "@aws-sdk/client-firehose"
+        - "@aws-sdk/client-kinesis"
+      rubygems: [aws-sdk-firehose, aws-sdk-kinesis]
+  alternative_to: [apache-kafka, aws-sqs, gcp-pubsub, nats, rabbitmq]
+  source: stack-analyser
+
+aws-kms:
+  name: AWS Kms
+  ecosystems: [shared]
+  functions: [security]
+  detect:
+    packages:
+      cargo: [aws-sdk-kms]
+      go: [github.com/aws/aws-sdk-go-v2/service/kms]
+      npm: ["@aws-cdk/aws-kms", "@aws-sdk/client-kms"]
+      rubygems: [aws-sdk-kms]
+  source: stack-analyser
+
+aws-lambda:
+  name: AWS Lambda
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      cargo: [aws-sdk-lambda, lambda_http, lambda_runtime]
+      composer: [async-aws/lambda]
+      docker: [lambda/nodejs, lambda/provided, lambda/python]
+      go: [github.com/aws/aws-sdk-go-v2/service/lambda]
+      npm:
+        - "@aws-cdk/aws-lambda"
+        - "@aws-sdk/client-lambda"
+        - "@opentelemetry/instrumentation-aws-lambda"
+        - "@types/aws-lambda"
+        - aws-lambda
+        - is-lambda
+      rubygems: [aws-sdk-lambda]
+  alternative_to: [azure-functions, cloudflare-workers, gcp-functions, vercel-functions]
+  source: stack-analyser
+
+aws-lightsail:
+  name: AWS Lightsail
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      cargo: [aws-sdk-lightsail]
+      go: [github.com/aws/aws-sdk-go-v2/service/lightsail]
+      npm: ["@aws-cdk/aws-lightsail", "@aws-sdk/client-lightsail"]
+      rubygems: [aws-sdk-lightsail]
+  source: stack-analyser
+
+aws-memorydb:
+  name: AWS MemoryDB
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [aws-sdk-memorydb]
+      go: [github.com/aws/aws-sdk-go-v2/service/memorydb]
+      npm: ["@aws-cdk/aws-memorydb", "@aws-sdk/client-memorydb"]
+      rubygems: [aws-sdk-memorydb]
+  source: stack-analyser
+
+aws-mq:
+  name: AWS ActiveMQ
+  ecosystems: [shared]
+  functions: [messaging]
+  detect:
+    packages:
+      cargo: [aws-sdk-mq]
+      go: [github.com/aws/aws-sdk-go-v2/service/mq]
+      npm: ["@aws-cdk/aws-mq", "@aws-sdk/client-mq"]
+      rubygems: [aws-sdk-mq]
+  source: stack-analyser
+
+aws-neptune:
+  name: AWS Neptune
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [aws-sdk-neptune]
+      go: [github.com/aws/aws-sdk-go-v2/service/neptune]
+      npm: ["@aws-cdk/aws-neptune", "@aws-sdk/client-neptune"]
+      rubygems: [aws-sdk-neptune]
+  source: stack-analyser
+
+aws-opensearch:
+  name: AWS Opensearch
+  ecosystems: [shared]
+  functions: [vector-search]
+  detect:
+    packages:
+      cargo: [aws-sdk-opensearch]
+      go: [github.com/aws/aws-sdk-go-v2/service/opensearch]
+      npm: ["@aws-cdk/aws-opensearch", "@aws-sdk/client-opensearch"]
+      pypi: [opensearch-py]
+      rubygems: [aws-sdk-opensearch]
+  alternative_to: [algolia, apache-solr, elasticsearch, meilisearch, typesense]
+  source: stack-analyser
+
+aws-polly:
+  name: AWS Polly
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      cargo: [aws-sdk-polly]
+      go: [github.com/aws/aws-sdk-go-v2/service/polly]
+      npm: ["@aws-cdk/aws-polly", "@aws-sdk/client-polly"]
+      rubygems: [aws-sdk-polly]
+  source: stack-analyser
+
+aws-rds:
+  name: AWS RDS
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [aws-sdk-rds]
+      composer: [async-aws/rds-data-service]
+      go: [github.com/aws/aws-sdk-go-v2/service/rds]
+      npm: ["@aws-cdk/aws-rds", "@aws-sdk/client-rds", "@aws-sdk/middleware-sdk-rds"]
+      rubygems: [aws-sdk-rds]
+  source: stack-analyser
+
+aws-redshift:
+  name: AWS Redshift
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [aws-sdk-redshift]
+      go: [github.com/aws/aws-sdk-go-v2/service/redshift]
+      npm: ["@aws-cdk/aws-redshift", "@aws-sdk/aws-redshift"]
+      rubygems: [aws-sdk-redshift]
+  alternative_to: [clickhouse, duckdb, gcp-bigquery, snowflake]
+  source: stack-analyser
+
+aws-rekognition:
+  name: AWS Rekognition
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      cargo: [aws-sdk-rekognition]
+      go: [github.com/aws/aws-sdk-go-v2/service/rekognition]
+      npm: ["@aws-cdk/aws-rekognition", "@aws-sdk/client-rekognition"]
+      rubygems: [aws-sdk-rekognition]
+  source: stack-analyser
+
+aws-s3:
+  name: AWS S3
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      cargo: [aws-sdk-s3]
+      composer:
+        - async-aws/s3
+        - async-aws/simple-s3
+        - league/flysystem-async-aws-s3
+        - league/flysystem-aws-s3-v3
+      docker: [adobe/s3mock]
+      go: [github.com/aws/aws-sdk-go-v2/service/s3]
+      npm: ["@aws-sdk/client-s3"]
+      rubygems: [aws-sdk-s3]
+  alternative_to: [azure-storage, cloudflare-r2, gcp-gcs, supabase-storage, vercel-blob]
+  source: stack-analyser
+
+aws-sagemaker:
+  name: AWS SageMaker
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      cargo: [aws-sdk-sagemaker]
+      go: [github.com/aws/aws-sdk-go-v2/service/sagemaker]
+      npm: ["@aws-cdk/aws-sagemaker", "@aws-sdk/client-sagemaker"]
+      rubygems: [aws-sdk-sagemaker]
+  source: stack-analyser
+
+aws-secretsmanager:
+  name: AWS Secrets Manager
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [aws-sdk-secretsmanager]
+      go: [github.com/aws/aws-sdk-go-v2/service/secretsmanager]
+      npm: ["@aws-cdk/aws-secretsmanager", "@aws-sdk/client-secrets-manager"]
+      rubygems: [aws-sdk-secretsmanager]
+  source: stack-analyser
+
+aws-ses:
+  name: AWS Simple Email Service
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      cargo: [aws-sdk-ses, aws-sdk-sesv2]
+      composer: [async-aws/ses]
+      go: [github.com/aws/aws-sdk-go-v2/service/ses]
+      npm: ["@aws-cdk/aws-ses", "@aws-sdk/client-ses", aws-ses-v2-local, nodemailer-ses-transport]
+      rubygems: [aws-sdk-ses, aws-ses]
+  alternative_to: [brevo, mailgun, mailjet, postmark, resend, sendgrid]
+  source: stack-analyser
+
+aws-sfn:
+  name: AWS Step Functions
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      cargo: [aws-sdk-sfn]
+      go: [github.com/aws/aws-sdk-go-v2/service/sfn]
+      npm: ["@aws-cdk/aws-sfn", "@aws-sdk/client-sfn"]
+      rubygems: [aws-sdk-sfn]
+  source: stack-analyser
+
+aws-sns:
+  name: AWS Notification Service
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      cargo: [aws-sdk-sns]
+      composer: [async-aws/sns, aws/aws-php-sns-message-validator]
+      go: [github.com/aws/aws-sdk-go-v2/service/sns]
+      npm: ["@aws-cdk/aws-sns", "@aws-sdk/client-sns"]
+      rubygems: [aws-sdk-sns]
+  source: stack-analyser
+
+aws-sqs:
+  name: AWS SQS
+  ecosystems: [shared]
+  functions: [messaging]
+  detect:
+    packages:
+      cargo: [aws-sdk-sqs]
+      composer: [async-aws/sqs]
+      go: [github.com/aws/aws-sdk-go-v2/service/sqs]
+      npm: ["@aws-cdk/aws-sqs", "@aws-sdk/client-sqs"]
+      rubygems: [aws-sdk-sqs]
+  alternative_to: [apache-kafka, aws-kinesis, gcp-pubsub, nats, rabbitmq]
+  source: stack-analyser
+
+aws-timestream:
+  name: AWS Timestream
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [aws-sdk-timestream]
+      go: [github.com/aws/aws-sdk-go-v2/service/timestream]
+      npm: ["@aws-cdk/aws-timestream", "@aws-sdk/client-timestream"]
+      rubygems: [aws-sdk-timestream]
+  source: stack-analyser
+
+aws-transcribe:
+  name: AWS Transcribe
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      npm:
+        - "@aws-sdk/client-transcribe"
+        - "@aws-sdk/client-transcribe-streaming"
+        - "@aws-sdk/middleware-sdk-transcribe-streaming"
+  source: stack-analyser
+
+aws-translate:
+  name: AWS Translate
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      cargo: [aws-sdk-translate]
+      go: [github.com/aws/aws-sdk-go-v2/service/translate]
+      npm: ["@aws-cdk/aws-translate", "@aws-sdk/client-translate"]
+      rubygems: [aws-sdk-translate]
+  source: stack-analyser
+
+azure:
+  name: Azure
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      cargo: [azure_core]
+      docker:
+        - bitnami/azure-cli
+        - cimg/azure
+        - webdevops/azure-devops-exporter
+        - webdevops/azure-metrics-exporter
+      go: [github.com/Azure/azure-sdk-for-go]
+      npm: ["@azure/identity", "@azure/msal-browser", "@azure/msal-node", "@pulumi/azure"]
+      pypi: [azure-identity]
+      rubygems: [azure-armrest]
+  alternative_to: [alibabacloud, aws, digitalocean, gcp, hetzner, oraclecloud, ovh, scaleway]
+  source: stack-analyser
+
+azure-ci:
+  name: AzureCI
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    files: [azure-pipelines.yml, azure-pipelines.yaml]
+  alternative_to:
+    - atlassian-bitbucketpipelines
+    - circleci
+    - droneci
+    - github-actions
+    - gitlab-ci
+    - jenkins
+    - teamcity
+    - travisci
+  source: stack-analyser
+
+azure-cosmosdb:
+  name: Azure Cosmos DB
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [azure_mgmt_cosmosdb]
+      go: [github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/cosmos/armcosmos]
+      npm: ["@azure/arm-cosmosdb", "@azure/cosmos"]
+      rubygems: [azure_mgmt_cosmosdb]
+  alternative_to: [apache-couchdb, aws-dynamodb, couchbase, firebase-firestore, mongodb]
+  source: stack-analyser
+
+azure-functions:
+  name: Azure Functions
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      cargo: [azure-functions, azure-functions-shared]
+      npm: ["@azure/functions", azure-functions-core-tools, durable-functions]
+      rubygems: [fluent-plugin-azurefunctions]
+  alternative_to: [aws-lambda, cloudflare-workers, gcp-functions, vercel-functions]
+  source: stack-analyser
+
+azure-maps:
+  name: Bing Maps
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: ["@azure-rest/maps-search", "@azure/maps-control", azure-maps-control, bingmaps]
+  source: stack-analyser
+
+azure-mariadb:
+  name: Azure MariaDB
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [azure_mgmt_mariadb]
+      go: [github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/mariadb/armmariadb]
+      npm: ["@azure/arm-mariadb"]
+      rubygems: [azure_mgmt_mariadb]
+  source: stack-analyser
+
+azure-mysql:
+  name: Azure MySQL
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [azure_mgmt_mysql]
+      go: [github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/mysql/armmysql]
+      npm: ["@azure/arm-mysql"]
+      rubygems: [azure_mgmt_mysql]
+  source: stack-analyser
+
+azure-openai:
+  name: Azure Openai
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      npm: ["@ai-sdk/azure", genkitx-azure-openai]
+  alternative_to:
+    - anthropic
+    - aws-bedrock
+    - cohereai
+    - deepseek
+    - gcp-vertex
+    - geminiai
+    - groq
+    - mistralai
+    - ollama
+    - openai
+    - perplexityai
+    - xai
+  source: stack-analyser
+
+azure-postgres:
+  name: Azure Postgres
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [azure_mgmt_postgresql]
+      go: [github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/postgresql/armpostgresql]
+      npm: ["@azure/arm-postgresql"]
+      rubygems: [azure_mgmt_postgresql]
+  source: stack-analyser
+
+azure-redis:
+  name: Azure Redis
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [azure_mgmt_redis]
+      go: [github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/redis/armredis/v2]
+      npm: ["@azure/arm-redis"]
+      rubygems: [azure_mgmt_redis]
+  source: stack-analyser
+
+azure-sql:
+  name: Azure SQL
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [azure_mgmt_sql]
+      go: [github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/sql/armsql]
+      npm: ["@azure/arm-sql"]
+      rubygems: [azure_mgmt_sql]
+  source: stack-analyser
+
+azure-staticwebapps:
+  name: Azure Static Web Apps
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      npm: ["@azure/static-web-apps-cli"]
+      rubygems: [azure_mgmt_web]
+  source: stack-analyser
+
+azure-storage:
+  name: Azure Storage
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      cargo: [azure_storage, azure_storage_blobs, azure_storage_datalake, azure_storage_queues]
+      composer:
+        - league/flysystem-azure-blob-storage
+        - matthewbdaly/laravel-azure-storage
+        - microsoft/azure-storage-blob
+        - microsoft/azure-storage-common
+        - microsoft/azure-storage-file
+        - microsoft/azure-storage-queue
+        - microsoft/azure-storage-table
+      npm:
+        - "@azure/storage-blob"
+        - "@azure/storage-file-datalake"
+        - "@azure/storage-file-share"
+        - "@azure/storage-queue"
+      rubygems:
+        - azure-storage
+        - azure-storage-blob
+        - azure-storage-common
+        - azure-storage-file
+        - azure-storage-queue
+        - azure-storage-table
+        - azure_mgmt_storage
+        - fluent-plugin-azurestorage
+        - fluent-plugin-azurestorage-gen2
+        - logstash-input-azureblob
+  alternative_to: [aws-s3, cloudflare-r2, gcp-gcs, supabase-storage, vercel-blob]
+  source: stack-analyser
+
+base44:
+  name: Base44
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: ["@base44/sdk"]
+  source: stack-analyser
+
+beehiiv:
+  name: Beehiiv
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      npm: ["@beehiiv/sdk"]
+  source: stack-analyser
+
+betterauth:
+  name: Better Auth
+  ecosystems: [shared]
+  functions: [auth]
+  detect:
+    packages:
+      npm: ["@better-auth/cli", better-auth]
+  source: stack-analyser
+
+betterstack:
+  name: Better Stack
+  ecosystems: [shared]
+  functions: [observability]
+  detect:
+    packages:
+      composer: [logtail/monolog-logtail]
+      npm: ["@logtail/node"]
+      rubygems: [logtail-rails]
+  source: stack-analyser
+
+bigcommerce:
+  name: BigCommerce
+  ecosystems: [shared]
+  functions: [cms]
+  detect:
+    packages:
+      composer: [bigcommerce/api]
+      npm: ["@bigcommerce/checkout-sdk"]
+  source: stack-analyser
+
+blackfire:
+  name: Blackfire
+  ecosystems: [shared]
+  functions: [observability]
+  detect:
+    packages:
+      composer: [blackfire/php-sdk]
+      docker: [blackfire/blackfire]
+  source: stack-analyser
+
+box:
+  name: Box
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      composer: [box/box-php-sdk]
+      npm: [box-node-sdk]
+      pypi: [boxsdk]
+  source: stack-analyser
+
+brevo:
+  name: Brevo
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      composer: [getbrevo/brevo-php, sendinblue/api-v3-sdk]
+      go: [github.com/getbrevo/brevo-go]
+      npm: ["@getbrevo/brevo", "@sendinblue/client"]
+      rubygems: [sib-api-v3-sdk]
+  alternative_to: [aws-ses, mailgun, mailjet, postmark, resend, sendgrid]
+  source: stack-analyser
+
+browerbase:
+  name: Browserbase
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      composer: ["@browserbasehq/sdk"]
+      pypi: [browserbase]
+  source: stack-analyser
+
+browserstack:
+  name: Browserstack
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    packages:
+      npm: [browserstack]
+      rubygems: [browserstack-local]
+    files: [browserstack.json, browserstack.yml]
+  source: stack-analyser
+
+bugsnag:
+  name: Bugsnag
+  ecosystems: [shared]
+  functions: [observability]
+  detect:
+    packages:
+      composer: [bugsnag/bugsnag, bugsnag/bugsnag-laravel]
+      go: [github.com/bugsnag/bugsnag-go]
+      npm: ["@bugsnag/expo", "@bugsnag/js", "@bugsnag/node", "@bugsnag/react-native"]
+      pypi: [bugsnag]
+      rubygems: [bugsnag]
+  alternative_to: [honeybadger, rollbar, sentry]
+  source: stack-analyser
+
+builtwithfern:
+  name: Fern
+  ecosystems: [shared]
+  functions: [static-sites]
+  detect:
+    files: [fern.config.json]
+  source: stack-analyser
+
+bytebase:
+  name: Bytebase
+  ecosystems: [shared]
+  functions: [dev-tooling]
+  detect:
+    packages:
+      docker: [bytebase/bytebase]
+  source: stack-analyser
+
+calendly:
+  name: Calendly
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: [react-calendly]
+  source: stack-analyser
+
+chargebee:
+  name: Chargebee
+  ecosystems: [shared]
+  functions: [payments]
+  detect:
+    packages:
+      composer: [chargebee/chargebee-php]
+      go: [github.com/chargebee/chargebee-go]
+      npm: [chargebee, chargebee-typescript]
+      pypi: [chargebee]
+      rubygems: [chargebee-ruby]
+  alternative_to: [adyen, lemonsqueezy, paddle, paypal, squareup, stripe]
+  source: stack-analyser
+
+checkov:
+  name: Checkov
+  ecosystems: [shared]
+  functions: [security]
+  detect:
+    packages:
+      docker: [bridgecrew/checkov]
+  source: stack-analyser
+
+chef:
+  name: Chef
+  ecosystems: [shared]
+  functions: [iac]
+  detect:
+    packages:
+      docker: [chef/chef]
+  source: stack-analyser
+
+chromadb:
+  name: ChromaDB
+  ecosystems: [shared]
+  functions: [vector-search]
+  detect:
+    packages:
+      pypi: [chromadb]
+  alternative_to: [lancedb, milvusdb, pinecone, qdrant]
+  source: stack-analyser
+
+circleci:
+  name: CircleCI
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    packages:
+      rubygems: [circleci]
+    files: [.circleci, circle.yml, circle.yaml]
+  alternative_to:
+    - atlassian-bitbucketpipelines
+    - azure-ci
+    - droneci
+    - github-actions
+    - gitlab-ci
+    - jenkins
+    - teamcity
+    - travisci
+  source: stack-analyser
+
+cirrusci:
+  name: CirrusCI
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    files: [.cirrus.yml, .cirrus.yaml]
+  source: stack-analyser
+
+clerk:
+  name: Clerk
+  ecosystems: [shared]
+  functions: [auth]
+  detect:
+    packages:
+      go: [github.com/clerk/clerk-sdk-go/v2]
+      npm:
+        - "@clerk/clerk-js"
+        - "@clerk/clerk-react"
+        - "@clerk/express"
+        - "@clerk/fastify"
+        - "@clerk/nextjs"
+        - "@clerk/tanstack-start"
+        - "@clerk/types"
+      pypi: [clerk-backend-api]
+      rubygems: [clerk-sdk-ruby]
+  alternative_to:
+    - auth0
+    - frontegg
+    - fusionauth
+    - kinde
+    - logtoio
+    - okta
+    - propelauth
+    - stytch
+    - supabase-auth
+    - supertokens
+    - workos
+  source: stack-analyser
+
+clickhouse:
+  name: ClickHouse
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [clickhouse]
+      composer: [glushkovds/phpclickhouse-laravel, smi2/phpclickhouse]
+      docker: [clickhouse/clickhouse-server]
+      go: [github.com/ClickHouse/clickhouse-go, github.com/ClickHouse/clickhouse-go/v2]
+      pypi: [clickhouse-connect]
+      rubygems: [clickhouse-activerecord]
+  alternative_to: [aws-redshift, duckdb, gcp-bigquery, snowflake]
+  source: stack-analyser
+
+clicksend:
+  name: ClickSend
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      npm: [clicksend]
+  source: stack-analyser
+
+cloudbees-codeship:
+  name: CloudBees Codeship
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    files: [codeship-services.yml]
+  source: stack-analyser
+
+cloudflare:
+  name: Cloudflare
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      cargo: [cloudflare]
+      composer: [cloudflare/sdk]
+      npm: ["@pulumi/cloudflare"]
+      rubygems: [cloudflare-rails]
+  alternative_to: [flyio, heroku, koyeb, netlify, railway, render, vercel]
+  source: stack-analyser
+
+cloudflare-r2:
+  name: Cloudflare R2
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      npm: [node-cloudflare-r2]
+  alternative_to: [aws-s3, azure-storage, gcp-gcs, supabase-storage, vercel-blob]
+  source: stack-analyser
+
+cloudflare-workers:
+  name: Cloudflare Workers
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      npm:
+        - "@cfworker/json-schema"
+        - "@cloudflare/vitest-plugin"
+        - "@cloudflare/vitest-pool-workers"
+        - "@cloudflare/workers-types"
+        - "@miniflare/cache"
+        - miniflare
+        - workerd
+        - wrangler
+    files: [wrangler.toml]
+  alternative_to: [aws-lambda, azure-functions, gcp-functions, vercel-functions]
+  source: stack-analyser
+
+cloudinary:
+  name: Cloudinary
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      composer: [cloudinary/cloudinary_php]
+      go: [github.com/cloudinary/cloudinary-go/v2]
+      npm: [cloudinary]
+      pypi: [cloudinary]
+      rubygems: [cloudinary]
+  source: stack-analyser
+
+cockroachdb:
+  name: CockroachDB
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      composer: [nbj/cockroachdb-laravel]
+  alternative_to: [mariadb, mssql, mysql, postgresql, tidb]
+  source: stack-analyser
+
+codeclimate:
+  name: Code Climate
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    files: [.codeclimate.yml]
+  source: stack-analyser
+
+codecov:
+  name: Codecov
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    files: [.codecov.yml, codecov.yml]
+  source: stack-analyser
+
+cohereai:
+  name: Cohere AI
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      go: [github.com/cohere-ai/cohere-go/v2]
+      npm: ["@ai-sdk/cohere", "@langchain/cohere", "@llamaindex/cohere", cohere-ai]
+      pypi: [cohere]
+  alternative_to:
+    - anthropic
+    - aws-bedrock
+    - azure-openai
+    - deepseek
+    - gcp-vertex
+    - geminiai
+    - groq
+    - mistralai
+    - ollama
+    - openai
+    - perplexityai
+    - xai
+  source: stack-analyser
+
+commercetools:
+  name: Commercetools
+  ecosystems: [shared]
+  functions: [cms]
+  detect:
+    packages:
+      npm:
+        - "@commercetools/platform-sdk"
+        - "@commercetools/sdk-client-v2"
+        - "@commercetools/sdk-middleware-http"
+  source: stack-analyser
+
+composio:
+  name: Composio
+  ecosystems: [shared]
+  functions: [pipelines]
+  detect:
+    packages:
+      npm: [composio-core]
+      pypi: [composio-core]
+  source: stack-analyser
+
+concourseci:
+  name: Concourse CI
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    files: [concourse-ci]
+  source: stack-analyser
+
+consul:
+  name: Consul
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      docker: [consul]
+  source: stack-analyser
+
+contentful:
+  name: Contentful
+  ecosystems: [shared]
+  functions: [cms]
+  detect:
+    packages:
+      composer: [contentful/contentful, contentful/contentful-management]
+      npm: [contentful, contentful-management]
+  alternative_to: [datocms, payloadcms, sanity, storyblok, strapi]
+  source: stack-analyser
+
+convexdb:
+  name: Convex
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [convex]
+      npm: [convex]
+      pypi: [convex]
+  source: stack-analyser
+
+couchbase:
+  name: Couchbase
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [couchbase]
+      composer: [couchbase/couchbase]
+      npm: [couchbase]
+      rubygems: [couchbase]
+  alternative_to: [apache-couchdb, aws-dynamodb, azure-cosmosdb, firebase-firestore, mongodb]
+  source: stack-analyser
+
+coveralls:
+  name: Coveralls
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    packages:
+      go: [goveralls]
+      npm: [node-coveralls, php-coveralls]
+      rubygems: [coveralls, coveralls_reborn]
+  source: stack-analyser
+
+cratedb:
+  name: CrateDB
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      docker: [cratedb]
+  source: stack-analyser
+
+crowdin:
+  name: Crowdin
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      composer: [crowdin/crowdin-api-client]
+    files: [crowdin.yml, crowdin.yaml]
+  source: stack-analyser
+
+cypressci:
+  name: CypressCI
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    packages:
+      npm: [cypress, gatsby-cypress]
+      rubygems: [cypress-on-rails]
+  source: stack-analyser
+
+databuddy:
+  name: Databuddy
+  ecosystems: [shared]
+  functions: [analytics]
+  detect:
+    packages:
+      npm: ["@databuddy/sdk"]
+  source: stack-analyser
+
+datadog:
+  name: Datadog
+  ecosystems: [shared]
+  functions: [observability]
+  detect:
+    packages:
+      cargo: [datadog-apm, ddtrace]
+      composer: [datadog/dd-trace, datadog/php-datadogstatsd]
+      docker: [datadog/agent]
+      npm: ["@datadog/datadog-api-client", "@pulumi/datadog", datadog-metrics, dd-trace]
+      pypi: [datadog]
+      rubygems: [ddtrace]
+  alternative_to: [grafana, newrelic, prometheus, signoz]
+  source: stack-analyser
+
+datadome:
+  name: DataDome
+  ecosystems: [shared]
+  functions: [security]
+  detect:
+    packages:
+      composer: [DataDomeServiceProvider, datadome/fraud-sdk-laravel, datadome/fraud-sdk-symfony]
+      go: [github.com/datadome/fraud-sdk-go-package]
+      npm:
+        - "@datadome/datadome-react-native-navigation"
+        - "@datadome/fraud-sdk-node"
+        - "@datadome/node-module"
+        - "@datadome/react-native-datadome"
+      pypi: [datadome-fraud-sdk-python]
+      rubygems: [datadome_fraud_sdk_ruby]
+  source: stack-analyser
+
+dataiku:
+  name: Dataiku
+  ecosystems: [shared]
+  functions: [pipelines]
+  detect:
+    packages:
+      pypi: [dataiku]
+  source: stack-analyser
+
+datastax:
+  name: Datastax
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      composer: [datastax/php-driver]
+  source: stack-analyser
+
+datocms:
+  name: Dato CMS
+  ecosystems: [shared]
+  functions: [cms]
+  detect:
+    packages:
+      npm:
+        - "@datocms/cli"
+        - "@datocms/cma-client"
+        - "@datocms/cma-client-node"
+        - datocms-client
+        - datocms-plugin-sdk
+        - datocms-react-ui
+        - datocms-structured-text-utils
+        - gatsby-source-datocms
+        - react-datocms
+        - vue-datocms
+  alternative_to: [contentful, payloadcms, sanity, storyblok, strapi]
+  source: stack-analyser
+
+deepseek:
+  name: Deepseek
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      npm: ["@ai-sdk/deepsek", "@langchain/deepsek", n8n-nodes-deepseek]
+      pypi: [langchain-deepseek]
+  alternative_to:
+    - anthropic
+    - aws-bedrock
+    - azure-openai
+    - cohereai
+    - gcp-vertex
+    - geminiai
+    - groq
+    - mistralai
+    - ollama
+    - openai
+    - perplexityai
+    - xai
+  source: stack-analyser
+
+deepsource:
+  name: Deepsource
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    files: [.deepsource.toml]
+  source: stack-analyser
+
+depotdev:
+  name: Depot.dev
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    files: [depot.json]
+  source: stack-analyser
+
+digitalocean:
+  name: DigitalOcean
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      npm: ["@pulumi/digitalocean"]
+  alternative_to: [alibabacloud, aws, azure, gcp, hetzner, oraclecloud, ovh, scaleway]
+  source: stack-analyser
+
+discord:
+  name: Discord
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      npm: [discord-interactions, discord.js]
+  source: stack-analyser
+
+discourse:
+  name: Discourse
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      docker: [bitnami/discourse, discourse/base]
+  source: stack-analyser
+
+docusign:
+  name: Docusign
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      composer: [docusign/esign-client]
+      npm: [docusign-esign]
+      rubygems: [docusign_esign]
+  source: stack-analyser
+
+dokku:
+  name: Dokku
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      docker: [dokku/ci-docker-image, dokku/dokku]
+  source: stack-analyser
+
+droneci:
+  name: DroneCI
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    packages:
+      docker: [drone/drone]
+    files: [.drone.yml]
+  alternative_to:
+    - atlassian-bitbucketpipelines
+    - azure-ci
+    - circleci
+    - github-actions
+    - gitlab-ci
+    - jenkins
+    - teamcity
+    - travisci
+  source: stack-analyser
+
+dropbox:
+  name: Dropbox
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      composer: [spatie/dropbox-api]
+  source: stack-analyser
+
+drupal:
+  name: Drupal
+  ecosystems: [shared]
+  functions: [cms]
+  detect:
+    packages:
+      composer:
+        - drupal/core
+        - drupal/core-recommended
+        - drupal/drupal-extension
+        - mglaman/phpstan-drupal
+        - webflo/drupal-finder
+      docker: [drupal]
+  source: stack-analyser
+
+elasticsearch:
+  name: Elasticsearch
+  ecosystems: [shared]
+  functions: [vector-search]
+  detect:
+    packages:
+      cargo: [elasticsearch]
+      composer: [elasticsearch/elasticsearch, ruflin/Elastica]
+      go: [github.com/elastic/go-elasticsearch]
+      npm: ["@elastic/elasticsearch"]
+      pypi: [elasticsearch]
+      rubygems: [elasticsearch]
+  alternative_to: [algolia, apache-solr, aws-opensearch, meilisearch, typesense]
+  source: stack-analyser
+
+elevenlabs:
+  name: Elevenlabs
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      npm: ["@elevenlabs/client", "@elevenlabs/react", "@elevenlabs/react-native"]
+      pypi: [elevenlabs]
+  source: stack-analyser
+
+expodev:
+  name: Expo.dev
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    files: [expo.dev]
+  source: stack-analyser
+
+facebook:
+  name: Facebook
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      npm: [facebook-nodejs-business-sdk, passport-facebook]
+  source: stack-analyser
+
+fastly:
+  name: Fastly
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      cargo: [fastly-api]
+      npm: [fastly, fastly/fastly]
+      rubygems: [fastly]
+  source: stack-analyser
+
+fathom:
+  name: Fathom
+  ecosystems: [shared]
+  functions: [analytics]
+  detect:
+    packages:
+      npm: [fathom-client]
+  alternative_to:
+    - amplitude
+    - google-analytics
+    - matomo
+    - mixpanel
+    - plausible
+    - posthog
+    - simpleanalytics
+  source: stack-analyser
+
+firebase:
+  name: Firebase
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      cargo: [firebase-rs]
+      maven: [com.google.gms:google-services]
+      npm: [firebase]
+      rubygems: [fastlane-plugin-firebase_app_distribution]
+    files: [.firebaserc]
+  source: stack-analyser
+
+firebase-firestore:
+  name: Firebase Firestore
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      composer: [google/cloud-firestore]
+  alternative_to: [apache-couchdb, aws-dynamodb, azure-cosmosdb, couchbase, mongodb]
+  source: stack-analyser
+
+firecrawl:
+  name: Firecrawl
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      cargo: [firecrawl]
+      composer: ["@mendable/firecrawl-js"]
+      go: [github.com/mendableai/firecrawl-go]
+      pypi: [firecrawl-py]
+  source: stack-analyser
+
+flyio:
+  name: Flyio
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    files: [fly.toml]
+  alternative_to: [cloudflare, heroku, koyeb, netlify, railway, render, vercel]
+  source: stack-analyser
+
+flyway:
+  name: Flyway
+  ecosystems: [shared]
+  functions: [dev-tooling]
+  detect:
+    packages:
+      maven: ["org.flywaydb:flyway-*"]
+      docker: [flyway/flyway]
+  source: stack-analyser
+
+freshdesk:
+  name: Freshdesk
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      composer: [freshdesk/freshdesk-php]
+      go: [github.com/freshdesk/freshdesk-go]
+      npm: [freshdesk, freshdesk-api]
+      pypi: [freshdesk]
+      rubygems: [freshdesk_api]
+  source: stack-analyser
+
+frontegg:
+  name: Frontegg
+  ecosystems: [shared]
+  functions: [auth]
+  detect:
+    packages:
+      pypi: [frontegg]
+  alternative_to:
+    - auth0
+    - clerk
+    - fusionauth
+    - kinde
+    - logtoio
+    - okta
+    - propelauth
+    - stytch
+    - supabase-auth
+    - supertokens
+    - workos
+  source: stack-analyser
+
+fusionauth:
+  name: Fusionauth
+  ecosystems: [shared]
+  functions: [auth]
+  detect:
+    packages:
+      composer: [fusionauth/fusionauth-client]
+      go: [github.com/FusionAuth/go-client/pkg/fusionauth]
+      pypi: [fusionauth-client]
+      rubygems: [fusionauth_client]
+  alternative_to:
+    - auth0
+    - clerk
+    - frontegg
+    - kinde
+    - logtoio
+    - okta
+    - propelauth
+    - stytch
+    - supabase-auth
+    - supertokens
+    - workos
+  source: stack-analyser
+
+gcp:
+  name: GCP
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      composer: [google/cloud]
+      npm:
+        - "@pulumi/gcp"
+        - google-auth-library
+        - googleapis
+        - passport-google-oauth
+        - passport-google-oauth20
+      pypi: [google-api-python-client]
+  alternative_to: [alibabacloud, aws, azure, digitalocean, hetzner, oraclecloud, ovh, scaleway]
+  source: stack-analyser
+
+gcp-aiplatform:
+  name: Cloud AI Platform
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      composer: [google/cloud-ai-platform]
+      go: [cloud.google.com/go/aiplatform]
+      npm: ["@google-cloud/aiplatform"]
+      pypi: [google-cloud-aiplatform]
+  source: stack-analyser
+
+gcp-appengine:
+  name: Google App Engine
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      composer: [google/appengine-php-sdk]
+      go: [cloud.google.com/go/appengine]
+      npm: ["@google-cloud/appengine-admin"]
+      rubygems: [appengine]
+  source: stack-analyser
+
+gcp-artifactregistry:
+  name: Cloud Artifact Registry
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      go: [cloud.google.com/go/artifactregistry]
+      npm: ["@google-cloud/artifact-registry", google-artifactregistry-auth]
+      rubygems: [google-cloud-artifact_registry]
+  source: stack-analyser
+
+gcp-bigquery:
+  name: Cloud BigQuery
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [gcp-bigquery-client]
+      composer: [google/cloud-bigquery]
+      go: [cloud.google.com/go/bigquery]
+      npm: ["@google-cloud/bigquery"]
+      pypi: [google-cloud-bigquery-datatransfer, google-cloud-bigquery-logging]
+      rubygems: [google-cloud-bigquery]
+  alternative_to: [aws-redshift, clickhouse, duckdb, snowflake]
+  source: stack-analyser
+
+gcp-bigtable:
+  name: Cloud BigTable
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      composer: [google/cloud-bigtable]
+      go: [cloud.google.com/go/bigtable]
+      npm: ["@google-cloud/bigtable"]
+      rubygems: [google-cloud-bigtable]
+  source: stack-analyser
+
+gcp-cloudbuild:
+  name: Cloud Build
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    packages:
+      composer: [google/cloud-build]
+      go: [cloud.google.com/go/cloudbuild]
+      npm: ["@google-cloud/cloudbuild"]
+      pypi: [google-cloud-build]
+  source: stack-analyser
+
+gcp-cloudrun:
+  name: Cloud Run
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      composer: [google/cloud-run]
+      go: [cloud.google.com/go/run]
+      npm: ["@google-cloud/run"]
+  source: stack-analyser
+
+gcp-dataflow:
+  name: Cloud Dataflow
+  ecosystems: [shared]
+  functions: [pipelines]
+  detect:
+    packages:
+      composer: [google/cloud-dataflow]
+      go: [cloud.google.com/go/dataflow]
+      npm: ["@google-cloud/dataflow"]
+  source: stack-analyser
+
+gcp-dataproc:
+  name: Cloud Dataproc
+  ecosystems: [shared]
+  functions: [pipelines]
+  detect:
+    packages:
+      composer: [google/cloud-dataproc]
+      go: [cloud.google.com/go/dataproc]
+      npm: ["@google-cloud/dataproc"]
+  source: stack-analyser
+
+gcp-datastore:
+  name: Cloud Datastore
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      composer: [google/cloud-datastore]
+      go: [cloud.google.com/go/datastore]
+      npm: ["@google-cloud/datastore"]
+      rubygems: [google-cloud-datastore]
+  source: stack-analyser
+
+gcp-dialogflow:
+  name: Cloud Dialogflow
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      composer: [google/cloud-dialogflow]
+      go: [cloud.google.com/go/dialogflow]
+      npm: ["@google-cloud/dialogflow"]
+  source: stack-analyser
+
+gcp-dns:
+  name: Google DNS
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      npm: ["@google-cloud/dns"]
+      rubygems: [google-cloud-dns]
+  source: stack-analyser
+
+gcp-functions:
+  name: Cloud Functions
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      composer: [google/cloud-functions, google/cloud-functions-framework]
+      go: [cloud.google.com/go/functions]
+      npm: ["@google-cloud/functions-framework"]
+      rubygems: ["functions_framework "]
+  alternative_to: [aws-lambda, azure-functions, cloudflare-workers, vercel-functions]
+  source: stack-analyser
+
+gcp-gce:
+  name: Google Compute
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      composer: [google/cloud-compute]
+      go: [cloud.google.com/go/compute]
+      npm: ["@google-cloud/compute"]
+      rubygems: [google-cloud-compute]
+  source: stack-analyser
+
+gcp-gcs:
+  name: Cloud Storage
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      cargo: [google-cloud-storage]
+      composer: [google/cloud-storage, league/flysystem-google-cloud-storage]
+      go: [cloud.google.com/go/storage]
+      npm: ["@google-cloud/storage"]
+      pypi: [google-cloud-storage]
+      rubygems: [google-apis-storage_v1, google-cloud-storage]
+  alternative_to: [aws-s3, azure-storage, cloudflare-r2, supabase-storage, vercel-blob]
+  source: stack-analyser
+
+gcp-kms:
+  name: Cloud KMS
+  ecosystems: [shared]
+  functions: [security]
+  detect:
+    packages:
+      composer: [google/cloud-kms]
+      go: [cloud.google.com/go/kms]
+      npm: ["@google-cloud/kms"]
+  source: stack-analyser
+
+gcp-language:
+  name: Cloud Language
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      composer: [google/cloud-language]
+      go: [cloud.google.com/go/language]
+      npm: ["@google-cloud/language"]
+  source: stack-analyser
+
+gcp-logging:
+  name: Cloud Logging
+  ecosystems: [shared]
+  functions: [observability]
+  detect:
+    packages:
+      cargo: [google-cloud-logging]
+      composer: [google/cloud-logging]
+      go: [cloud.google.com/go/logging]
+      npm: ["@google-cloud/logging"]
+      rubygems: [google-cloud-logging]
+  source: stack-analyser
+
+gcp-maps:
+  name: Google Maps
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      go: [cloud.google.com/go/maps]
+      npm: ["@google-cloud/maps"]
+      pypi: [google-maps-mapsplatformdatasets]
+      rubygems: [google_maps_service]
+  source: stack-analyser
+
+gcp-memorystore:
+  name: Cloud Memorystore
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      composer: [google/cloud-redis]
+      go: [cloud.google.com/go/redis]
+      npm: ["@google-cloud/redis"]
+  source: stack-analyser
+
+gcp-pubsub:
+  name: PubSub
+  ecosystems: [shared]
+  functions: [messaging]
+  detect:
+    packages:
+      cargo: [google-cloud-pubsub]
+      composer: [google/cloud-pubsub, gos/pubsub-router-bundle, petitpress/gps-messenger-bundle]
+      go: [cloud.google.com/go/pubsub]
+      npm: ["@google-cloud/pubsub"]
+      rubygems: [google-cloud-pubsub]
+  alternative_to: [apache-kafka, aws-kinesis, aws-sqs, nats, rabbitmq]
+  source: stack-analyser
+
+gcp-secretmanager:
+  name: Cloud Secret Manager
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      composer: [google/cloud-secret-manager]
+      go: [cloud.google.com/go/secretmanager]
+      npm: ["@google-cloud/secret-manager"]
+  source: stack-analyser
+
+gcp-spanner:
+  name: Cloud Spanner
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      composer: [google/cloud-spanner]
+      go: [cloud.google.com/go/spanner]
+      npm: ["@google-cloud/spanner"]
+  source: stack-analyser
+
+gcp-speech:
+  name: Cloud Speech
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      composer: [google/cloud-speech]
+      go: [cloud.google.com/go/speech]
+      npm: ["@google-cloud/speech"]
+      pypi: [google-cloud-speech]
+  source: stack-analyser
+
+gcp-sql:
+  name: Cloud SQL
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      composer: [google/cloud-sql-admin]
+      npm: ["@google-cloud/cloud-sql-connector"]
+  source: stack-analyser
+
+gcp-tasks:
+  name: Cloud Tasks
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      composer: [google/cloud-tasks]
+      go: [cloud.google.com/go/tasks]
+      npm: ["@google-cloud/tasks"]
+  source: stack-analyser
+
+gcp-translate:
+  name: Google Translate
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      composer: [google/cloud-translate]
+      go: [cloud.google.com/go/translate]
+      npm:
+        - "@google-cloud/translate"
+        - "@iamtraction/google-translate"
+        - "@vitalets/google-translate-api"
+        - google-translate-api-browser
+      pypi: [google-cloud-translate]
+  source: stack-analyser
+
+gcp-vertex:
+  name: Vertex AI
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      npm: ["@ai-sdk/google-vertex", "@google-cloud/vertexai", "@langchain/google-vertexai"]
+      pypi: [vertexai]
+  alternative_to:
+    - anthropic
+    - aws-bedrock
+    - azure-openai
+    - cohereai
+    - deepseek
+    - geminiai
+    - groq
+    - mistralai
+    - ollama
+    - openai
+    - perplexityai
+    - xai
+  source: stack-analyser
+
+gcp-vision:
+  name: Cloud Vision
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      composer: [google/cloud-vision]
+      go: [cloud.google.com/go/vision]
+      npm: ["@google-cloud/vision"]
+      pypi: [google-cloud-vision]
+  source: stack-analyser
+
+geminiai:
+  name: Gemini AI
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      npm: ["@google/genai", gemini-ai]
+      pypi: [genai, google-genai, google-generativeai, langchain-google-genai]
+  alternative_to:
+    - anthropic
+    - aws-bedrock
+    - azure-openai
+    - cohereai
+    - deepseek
+    - gcp-vertex
+    - groq
+    - mistralai
+    - ollama
+    - openai
+    - perplexityai
+    - xai
+  source: stack-analyser
+
+ghost:
+  name: Ghost
+  ecosystems: [shared]
+  functions: [cms]
+  detect:
+    packages:
+      docker: [ghost]
+      npm: ["@tryghost/content-api", ghost-cli]
+  source: stack-analyser
+
+gitguardian:
+  name: GitGuardian
+  ecosystems: [shared]
+  functions: [security]
+  detect:
+    packages:
+      docker: [gitguardian/ggshield]
+      go: [github.com/Gaardsholt/go-gitguardian]
+  source: stack-analyser
+
+github:
+  name: GitHub
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      composer: [knplabs/github-api]
+      npm: ["@pulumi/github", octokit]
+      pypi: [PyGithub]
+      rubygems: [octokit]
+    files: [.github]
+  source: stack-analyser
+
+github-pages:
+  name: Github Pages
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    files: [_config.yml, _config.yaml]
+  source: stack-analyser
+
+gitlab-ci:
+  name: Gitlab CI
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    files: [.gitlab-ci.yml, .gitlab-ci.yaml]
+  alternative_to:
+    - atlassian-bitbucketpipelines
+    - azure-ci
+    - circleci
+    - droneci
+    - github-actions
+    - jenkins
+    - teamcity
+    - travisci
+  source: stack-analyser
+
+google-analytics:
+  name: Google Analytics
+  ecosystems: [shared]
+  functions: [analytics]
+  detect:
+    packages:
+      composer:
+        - google/analytics-admin
+        - google/analytics-data
+        - spatie/laravel-analytics
+        - theiconic/php-ga-measurement-protocol
+      npm:
+        - "@analytics/google-analytics"
+        - "@docusaurus/plugin-google-analytics"
+        - "@nuxtjs/google-analytics"
+        - "@types/google.analytics"
+        - gatsby-plugin-google-analytics
+        - nextjs-google-analytics
+        - react-ga
+        - react-ga4
+        - universal-analytics
+      pypi: [google-analytics-data]
+  alternative_to: [amplitude, fathom, matomo, mixpanel, plausible, posthog, simpleanalytics]
+  source: stack-analyser
+
+google-calendar:
+  name: Google Calendar
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      composer: [spatie/laravel-google-calendar]
+      npm: ["@googleapis/calendar"]
+      pypi: [langchain-google-calendar-tools]
+      rubygems: [google-apis-calendar_v3, google_calendar]
+  source: stack-analyser
+
+google-chat:
+  name: Google Chat
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: ["@googleapis/chat"]
+      rubygems: [google-apis-chat_v1, google-apps-chat, google-apps-chat-v1]
+  source: stack-analyser
+
+google-docs:
+  name: Google Docs
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: ["@googleapis/docs"]
+      rubygems: [google-apis-docs_v1]
+  source: stack-analyser
+
+google-drive:
+  name: Google Drive
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      cargo: [google-drive]
+      npm: ["@googleapis/drive", "@uppy/google-drive-picker", react-google-drive-picker]
+      rubygems: [google-apis-drive_v2, google-apis-drive_v3]
+  source: stack-analyser
+
+google-forms:
+  name: Google Forms
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: ["@googleapis/forms"]
+      rubygems: [google-apis-forms_v1]
+  source: stack-analyser
+
+google-gmail:
+  name: Gmail
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: ["@googleapis/gmail"]
+      rubygems: [google-apis-gmail_v1]
+  source: stack-analyser
+
+google-keep:
+  name: Google Keep
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      rubygems: [google-apis-keep_v1]
+  source: stack-analyser
+
+google-meet:
+  name: Google Meet
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: ["@google-apps/meet"]
+      rubygems: [google-apis-meet_v2, google-apps-meet, google-apps-meet-v2]
+  source: stack-analyser
+
+google-pay:
+  name: Google Pay
+  ecosystems: [shared]
+  functions: [payments]
+  detect:
+    packages:
+      npm: ["@types/googlepay"]
+  source: stack-analyser
+
+google-sheets:
+  name: Google Sheets
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      cargo: [sheets]
+      composer: [revolution/laravel-google-sheets]
+      npm: ["@googleapis/sheets", google-spreadsheet]
+      rubygems: [google-apis-sheets_v4]
+  source: stack-analyser
+
+google-slides:
+  name: Google Slides
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: ["@googleapis/slides"]
+      rubygems: [google-apis-slides_v1]
+  source: stack-analyser
+
+google-tasks:
+  name: Google Tasks
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: ["@googleapis/tasks"]
+      rubygems: [google-apis-tasks_v1]
+  source: stack-analyser
+
+grafana:
+  name: Grafana
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      docker:
+        - grafana/agent
+        - grafana/agent-operator
+        - grafana/grafana
+        - grafana/grafana-enterprise
+        - grafana/grafana-oss
+        - grafana/tempo
+  alternative_to: [datadog, newrelic, prometheus, signoz]
+  source: stack-analyser
+
+groq:
+  name: Groq
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      npm: ["@ai-sdk/groq", "@langchain/groq", "genkitx-groq ", groq-sdk]
+      pypi: [groq, langchain-groq]
+  alternative_to:
+    - anthropic
+    - aws-bedrock
+    - azure-openai
+    - cohereai
+    - deepseek
+    - gcp-vertex
+    - geminiai
+    - mistralai
+    - ollama
+    - openai
+    - perplexityai
+    - xai
+  source: stack-analyser
+
+hanko:
+  name: Hanko
+  ecosystems: [shared]
+  functions: [auth]
+  detect:
+    packages:
+      npm: ["@nuxtjs/hanko"]
+  source: stack-analyser
+
+haproxy:
+  name: HAProxy
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      docker:
+        - haproxy
+        - haproxytech/haproxy-alpine
+        - haproxytech/haproxy-debian
+        - haproxytech/haproxy-ubuntu
+        - haproxytech/kubernetes-ingress
+  source: stack-analyser
+
+hashicorp-vault:
+  name: Vault
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [hashicorp_vault]
+      composer: [csharpru/vault-php]
+      docker: [vault]
+      npm: ["@pulumi/vault"]
+      rubygems: [vault]
+  source: stack-analyser
+
+helm:
+  name: Helm
+  ecosystems: [shared]
+  functions: [containers]
+  detect:
+    packages:
+      rubygems: [helm-rb]
+    files: [Chart.yaml]
+  source: stack-analyser
+
+heremaps:
+  name: HERE Maps
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: ["@types/heremaps"]
+  source: stack-analyser
+
+heroku:
+  name: Heroku
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      composer: [heroku/heroku-buildpack-php]
+      rubygems: [platform-api]
+  alternative_to: [cloudflare, flyio, koyeb, netlify, railway, render, vercel]
+  source: stack-analyser
+
+hetzner:
+  name: Hetzner
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      composer: [lkdevelopment/hetzner-cloud-php-sdk]
+      go: [github.com/hetznercloud/hcloud-go/v2/hcloud]
+      pypi: [hcloud]
+      rubygems: [hetznercloud]
+  alternative_to: [alibabacloud, aws, azure, digitalocean, gcp, oraclecloud, ovh, scaleway]
+  source: stack-analyser
+
+honeybadger:
+  name: Honeybadger
+  ecosystems: [shared]
+  functions: [observability]
+  detect:
+    packages:
+      composer: [honeybadger-io/honeybadger-laravel, honeybadger-io/honeybadger-php]
+      go: [github.com/honeybadger-io/honeybadger-go]
+      npm: [honeybadger]
+      pypi: [honeybadger]
+      rubygems: [honeybadger]
+  alternative_to: [bugsnag, rollbar, sentry]
+  source: stack-analyser
+
+hostinger:
+  name: Hostinger
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      composer: [hostinger/api-php-sdk]
+      npm: [hostinger-api-sdk]
+      pypi: [hostinger_api]
+  source: stack-analyser
+
+hotjar:
+  name: Hotjar
+  ecosystems: [shared]
+  functions: [analytics]
+  detect:
+    packages:
+      npm: ["@hotjar/browser"]
+  source: stack-analyser
+
+httpd:
+  name: HTTPD
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    files: [httpd.conf]
+  source: stack-analyser
+
+hubspot:
+  name: HubSpot
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      composer: [hubspot/api-client, hubspot/hubspot-php]
+      npm: ["@analytics/hubspot"]
+  source: stack-analyser
+
+huggingface:
+  name: Hugging Face
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      cargo: [hf-hub]
+      pypi: [datasets, huggingface-hub, langchain-huggingface, transformers]
+  source: stack-analyser
+
+hyperdx:
+  name: HyperDX
+  ecosystems: [shared]
+  functions: [observability]
+  detect:
+    packages:
+      go: [github.com/hyperdxio/hyperdx-go]
+      npm:
+        - "@hyperdx/browser"
+        - "@hyperdx/deno"
+        - "@hyperdx/node-logger"
+        - "@hyperdx/node-opentelemetry"
+        - "@hyperdx/otel-react-native"
+  source: stack-analyser
+
+hypertune:
+  name: Hypertune
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: [hypertune]
+  alternative_to: [launchdarkly, optimizely, splitio]
+  source: stack-analyser
+
+infisical:
+  name: Infisical
+  ecosystems: [shared]
+  functions: [security]
+  detect:
+    packages:
+      docker: [infisical/infisical]
+      npm: [infisical]
+    files: [.infisical.json]
+  source: stack-analyser
+
+influxdb:
+  name: InfluxDB
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [influxdb, influxdb2]
+      composer: [influxdata/influxdb-client-php]
+      npm: ["@influxdata/influxdb-client"]
+      rubygems: [influxdb-client]
+  source: stack-analyser
+
+inngest:
+  name: Inngest
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      go: [github.com/inngest/inngestgo]
+      npm: [inngest]
+      pypi: [inngest]
+  source: stack-analyser
+
+intercom:
+  name: Intercom
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      composer: [intercom/intercom-php, intercom/oauth2-intercom]
+      npm:
+        - "@analytics/intercom"
+        - "@intercom/intercom-react-native"
+        - intercom-client
+        - ng-intercom
+        - react-use-intercom
+      rubygems: [intercom, intercom-rails]
+  source: stack-analyser
+
+jenkins:
+  name: Jenkins
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    packages:
+      rubygems: [jenkins_api_client]
+    files: [.jenkins]
+  alternative_to:
+    - atlassian-bitbucketpipelines
+    - azure-ci
+    - circleci
+    - droneci
+    - github-actions
+    - gitlab-ci
+    - teamcity
+    - travisci
+  source: stack-analyser
+
+joomla:
+  name: Joomla!
+  ecosystems: [shared]
+  functions: [cms]
+  detect:
+    packages:
+      composer: [joomla/application]
+      docker: [joomla]
+  source: stack-analyser
+
+kentico:
+  name: Kentico
+  ecosystems: [shared]
+  functions: [cms]
+  detect:
+    packages:
+      npm:
+        - "@kentico/gatsby-source-kontent"
+        - "@kentico/xperience-admin-components"
+        - "@sonarsource/marketing-gatsby-transformer-kontent-graphql"
+        - kentico-kontent-nuxt-module
+      rubygems: [delivery-sdk-ruby]
+  source: stack-analyser
+
+kinde:
+  name: Kinde
+  ecosystems: [shared]
+  functions: [auth]
+  detect:
+    packages:
+      composer: [kinde-oss/kinde-auth-php]
+      pypi: [kinde-python-sdk]
+      rubygems: [kinde_sdk]
+  alternative_to:
+    - auth0
+    - clerk
+    - frontegg
+    - fusionauth
+    - logtoio
+    - okta
+    - propelauth
+    - stytch
+    - supabase-auth
+    - supertokens
+    - workos
+  source: stack-analyser
+
+klarna:
+  name: Klarna
+  ecosystems: [shared]
+  functions: [payments]
+  detect:
+    packages:
+      rubygems: [klarna-checkout, klarna_proxy]
+  source: stack-analyser
+
+klaviyo:
+  name: Klaviyo
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      composer: [klaviyo/magento2-extension]
+  source: stack-analyser
+
+koalaanalytics:
+  name: Koala Analytics
+  ecosystems: [shared]
+  functions: [analytics]
+  detect:
+    packages:
+      npm: ["@getkoala/browser"]
+  source: stack-analyser
+
+kong:
+  name: Kong
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      docker: [kong]
+    files: [kong.conf]
+  source: stack-analyser
+
+koyeb:
+  name: Koyeb
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      npm: [koyeb-api-client]
+    files: [.koyeb.yaml, Dockerfile.koyeb]
+  alternative_to: [cloudflare, flyio, heroku, netlify, railway, render, vercel]
+  source: stack-analyser
+
+kubernetes:
+  name: Kubernetes
+  ecosystems: [shared]
+  functions: [containers]
+  detect:
+    packages:
+      cargo: [k8s-openapi]
+      composer: [kubernetes/php-client]
+      npm: ["@kubernetes/client-node", "@pulumi/kubernetes"]
+      pypi: [kubernetes]
+      rubygems: [kubeclient]
+    files: [kustomization.yaml]
+  source: stack-analyser
+
+lago:
+  name: Lago
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      docker: [getlago/api, getlago/front, getlago/lago-gotenberg]
+      go: [github.com/getlago/lago-go-client]
+      npm: [lago-javascript-client]
+      pypi: [lago-python-client]
+      rubygems: [lago-ruby-client]
+  source: stack-analyser
+
+launchdarkly:
+  name: LaunchDarkly
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      cargo: [launchdarkly-server-sdk]
+      composer: [launchdarkly/launchdarkly-php, launchdarkly/server-sdk]
+      rubygems: [launchdarkly-server-sdk, ldclient-rb]
+  alternative_to: [hypertune, optimizely, splitio]
+  source: stack-analyser
+
+lemonsqueezy:
+  name: Lemon Squeezy
+  ecosystems: [shared]
+  functions: [payments]
+  detect:
+    packages:
+      composer: [lemonsqueezy/laravel]
+      go: [github.com/NdoleStudio/lemonsqueezy-go]
+      npm: [lemonsqueezy.ts]
+      rubygems: [lemonsqueezy]
+  alternative_to: [adyen, chargebee, paddle, paypal, squareup, stripe]
+  source: stack-analyser
+
+libsql:
+  name: libSQL
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [libsql]
+      composer: [turso/libsql]
+      go: [github.com/tursodatabase/go-libsql, github.com/tursodatabase/libsql-client-go/libsql]
+      npm: ["@libsql/client"]
+      pypi: [libsql-experimental]
+      rubygems: [libsql_activerecord, turso_libsql]
+  source: stack-analyser
+
+linear:
+  name: Linear
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: ["@linear/sdk"]
+      pypi: [linear-cli]
+  source: stack-analyser
+
+liquibase:
+  name: Liquibase
+  ecosystems: [shared]
+  functions: [dev-tooling]
+  detect:
+    packages:
+      docker: [liquibase/liquibase, webdevops/liquibase]
+  source: stack-analyser
+
+logrocket:
+  name: LogRocket
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: [logrocket]
+  source: stack-analyser
+
+logsnag:
+  name: LogSnag
+  ecosystems: [shared]
+  functions: [analytics]
+  detect:
+    packages:
+      npm: [logsnag]
+  source: stack-analyser
+
+logstash:
+  name: Logstash
+  ecosystems: [shared]
+  functions: [pipelines]
+  detect:
+    packages:
+      docker: [logstash]
+      go:
+        - github.com/bshuster-repo/logrus-logstash-hook
+        - github.com/elastic/beats/libbeat/outputs/logstash
+      npm: [bunyan-logstash-tcp]
+      rubygems:
+        - logstash-event
+        - logstash-filter-translate
+        - logstash-logger
+        - logstash-output-sqs
+        - logstash-output-stastd
+  source: stack-analyser
+
+logtoio:
+  name: Logto
+  ecosystems: [shared]
+  functions: [auth]
+  detect:
+    packages:
+      composer: [logto/sdk]
+      go: [github.com/logto-io/go]
+      pypi: [logto]
+      rubygems: [logto]
+  alternative_to:
+    - auth0
+    - clerk
+    - frontegg
+    - fusionauth
+    - kinde
+    - okta
+    - propelauth
+    - stytch
+    - supabase-auth
+    - supertokens
+    - workos
+  source: stack-analyser
+
+lovable:
+  name: Lovable
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: [lovable-tagger]
+  source: stack-analyser
+
+magento:
+  name: Magento
+  ecosystems: [shared]
+  functions: [cms]
+  detect:
+    packages:
+      composer: [fastly/magento2, magento/composer, smile/elasticsuite]
+      npm: ["@adobe/magento-storefront-events-sdk"]
+  source: stack-analyser
+
+mailchimp:
+  name: Mailchimp
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      composer: [drewm/mailchimp-api, mailchimp/makerting, mailchimp/transactional]
+      npm: ["@mailchimp/mailchimp_marketing", "@mailchimp/mailchimp_transactional"]
+      rubygems: [MailchimpMarketing, MailchimpTransactional]
+  source: stack-analyser
+
+mailgun:
+  name: Mailgun
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      composer: [mailgun/mailgun-php]
+      go: [github.com/mailgun/mailgun-go/v4]
+      npm: [mailgun.js, nodemailer-mailgun-transport]
+      rubygems: [mailgun-ruby]
+  alternative_to: [aws-ses, brevo, mailjet, postmark, resend, sendgrid]
+  source: stack-analyser
+
+mailjet:
+  name: Mailjet
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      cargo: [mailjet-rs]
+      composer: [mailjet/laravel-mailjet, mailjet/mailjet-apiv3-php]
+      npm: [node-mailjet]
+      rubygems: [mailjet]
+  alternative_to: [aws-ses, brevo, mailgun, postmark, resend, sendgrid]
+  source: stack-analyser
+
+mapbox:
+  name: Mapbox
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      cargo: [mapboxgl]
+      composer: [geocoder-php/mapbox-provider]
+      npm: ["@mapbox/mapbox-gl-geocoder", "@mapbox/mapbox-sdk", mapbox-gl]
+      pypi: [mapbox-tilesets]
+      rubygems: [mapbox-gl-rails, mapbox-rails, mapbox-sdk]
+  source: stack-analyser
+
+mariadb:
+  name: MariaDB
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      npm: [mariadb]
+      rubygems: [tencentcloud-sdk-mariadb]
+  alternative_to: [cockroachdb, mssql, mysql, postgresql, tidb]
+  source: stack-analyser
+
+matomo:
+  name: Matomo
+  ecosystems: [shared]
+  functions: [analytics]
+  detect:
+    packages:
+      docker: [bitnami/matomo, matomo]
+  alternative_to:
+    - amplitude
+    - fathom
+    - google-analytics
+    - mixpanel
+    - plausible
+    - posthog
+    - simpleanalytics
+  source: stack-analyser
+
+mattermost:
+  name: Mattermost
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      npm: ["@mattermost/client", hubot-matteruser, mattermost-client]
+  source: stack-analyser
+
+meilisearch:
+  name: Meilisearch
+  ecosystems: [shared]
+  functions: [vector-search]
+  detect:
+    packages:
+      cargo: [meilisearch-sdk]
+      composer: ["meilisearch/meilisearch-php "]
+      docker: [getmeili/meilisearch]
+      go: [github.com/meilisearch/meilisearch-go]
+      npm: ["@meilisearch/instant-meilisearch", meilisearch]
+      rubygems: [meilisearch, meilisearch-rails]
+  alternative_to: [algolia, apache-solr, aws-opensearch, elasticsearch, typesense]
+  source: stack-analyser
+
+memcached:
+  name: Memcached
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [memcache, memcache-async]
+      npm: ["@opentelemetry/instrumentation-memcached", memcached]
+      rubygems: [dalli]
+  alternative_to: [redis, valkey]
+  source: stack-analyser
+
+mergedev:
+  name: Merge.dev
+  ecosystems: [shared]
+  functions: [pipelines]
+  detect:
+    packages:
+      go: [github.com/merge-api/merge-go-client]
+      pypi: [MergePythonClient, MergePythonSDK]
+      rubygems: [merge_ruby_client]
+  source: stack-analyser
+
+metabase:
+  name: Metabase
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      docker: [metabase/metabase]
+      npm: ["@metabase/embedding-sdk-react"]
+  source: stack-analyser
+
+microsoft-onedrive:
+  name: OneDrive
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      cargo: [onedrive-api]
+      composer: [krizalys/onedrive-php-sdk]
+      npm: ["@uppy/onedrive"]
+  source: stack-analyser
+
+milvusdb:
+  name: MilvusDB
+  ecosystems: [shared]
+  functions: [vector-search]
+  detect:
+    packages:
+      docker: [bitnami/milvus, bitnamicharts/milvus, milvusdb/milvus, milvusdb/milvus-dev]
+      go: [github.com/milvus-io/milvus-sdk-go/v2]
+      npm: ["@llamaindex/milvus", "@zilliz/milvus2-sdk-node", genkitx-milvus]
+      pypi: [langchain-milvus, pymilvus]
+  alternative_to: [chromadb, lancedb, pinecone, qdrant]
+  source: stack-analyser
+
+miro:
+  name: Miro
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: ["@mirohq/miro-api"]
+  source: stack-analyser
+
+mistralai:
+  name: Mistral AI
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      go: [github.com/gage-technologies/mistral-go]
+      npm: ["@ai-sdk/mistral", "@mistralai/mistralai", genkitx-mistral]
+      pypi: [langchain-mistralai, mistralai]
+  alternative_to:
+    - anthropic
+    - aws-bedrock
+    - azure-openai
+    - cohereai
+    - deepseek
+    - gcp-vertex
+    - geminiai
+    - groq
+    - ollama
+    - openai
+    - perplexityai
+    - xai
+  source: stack-analyser
+
+mixpanel:
+  name: Mixpanel
+  ecosystems: [shared]
+  functions: [analytics]
+  detect:
+    packages:
+      composer: [mixpanel/mixpanel-php]
+      go: [github.com/mixpanel/mixpanel-go]
+      npm: ["@analytics/mixpanel", mixpanel, mixpanel-browser]
+      pypi: [mixpanel]
+      rubygems: [mixpanel-ruby]
+  alternative_to:
+    - amplitude
+    - fathom
+    - google-analytics
+    - matomo
+    - plausible
+    - posthog
+    - simpleanalytics
+  source: stack-analyser
+
+monday:
+  name: Monday
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: [monday-sdk-js]
+  source: stack-analyser
+
+mongodb:
+  name: MongoDB
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [mongodb]
+      composer: [mongodb/mongodb]
+      docker:
+        - bitnami/mongodb
+        - bitnami/mongodb-sharded
+        - circleci/mongo
+        - mongo
+        - mongodb/atlas
+        - mongodb/mongodb-community-server
+        - mongodb/mongodb-enterprise-server
+        - rapidfort/mongodb
+      npm:
+        - "@mikro-orm/mongodb"
+        - "@opentelemetry/instrumentation-mongodb"
+        - "@opentelemetry/instrumentation-mongoose"
+        - mongodb
+      pypi: [langchain-mongodb, pymongo]
+      rubygems: [mongo]
+  alternative_to: [apache-couchdb, aws-dynamodb, azure-cosmosdb, couchbase, firebase-firestore]
+  source: stack-analyser
+
+mongodbatlas:
+  name: MongoDB Atlas
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      npm: ["@pulumi/mongodbatlas"]
+  source: stack-analyser
+
+mongoexpress:
+  name: Mongo Express
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      docker: [mongo-express]
+  source: stack-analyser
+
+mssql:
+  name: MS SQL
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      npm: ["@opentelemetry/instrumentation-tedious", mssql]
+      rubygems: [jdbc-mssql]
+  alternative_to: [cockroachdb, mariadb, mysql, postgresql, tidb]
+  source: stack-analyser
+
+mysql:
+  name: Mysql
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      npm:
+        - "@mikro-orm/mysql"
+        - "@opentelemetry/instrumentation-mysql"
+        - "@pulumi/mysql"
+        - mysql
+        - mysql2
+      pypi: [PyMySQL, mysql-connector-python, mysqlclient, pymysql]
+      rubygems: [mysql2, ruby-mysql]
+  alternative_to: [cockroachdb, mariadb, mssql, postgresql, tidb]
+  source: stack-analyser
+
+n8n:
+  name: n8n
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      docker: [n8nio/n8n]
+      npm: [n8n]
+  source: stack-analyser
+
+nango:
+  name: Nango
+  ecosystems: [shared]
+  functions: [pipelines]
+  detect:
+    packages:
+      docker: [nangohq/nango, nangohq/nango-server]
+      npm: ["@nangohq/frontend", "@nangohq/node", nango]
+    files: [.nango, nango.yaml]
+  source: stack-analyser
+
+nats:
+  name: Nats
+  ecosystems: [shared]
+  functions: [messaging]
+  detect:
+    packages:
+      cargo: [nats]
+      composer: [repejota/nats]
+      docker: [bitnami/nats, nats, nats-streaming]
+      go: [github.com/nats-io/nats.go, github.com/nats-io/stan.go]
+      npm: [nats]
+      rubygems: [nats, nats-pure]
+  alternative_to: [apache-kafka, aws-kinesis, aws-sqs, gcp-pubsub, rabbitmq]
+  source: stack-analyser
+
+neo4j:
+  name: Neo4j
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [neo4rs]
+      npm: [neo4j-driver]
+      rubygems: [neo4j-ruby-driver]
+  source: stack-analyser
+
+neondb:
+  name: NeonDB
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      docker: [neondatabase/neon]
+      npm: ["@neondatabase/api-client", "@neondatabase/serverless", "@prisma/adapter-neon"]
+      pypi: [neon-api]
+  source: stack-analyser
+
+netlify:
+  name: Netlify
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      npm:
+        - "@netlify/build"
+        - "@netlify/cache-utils"
+        - "@netlify/config"
+        - "@netlify/functions-utils"
+        - "@netlify/plugin-emails"
+        - "@netlify/run-utils"
+        - netlify
+        - netlify-cli
+    files: [netlify.toml]
+  alternative_to: [cloudflare, flyio, heroku, koyeb, railway, render, vercel]
+  source: stack-analyser
+
+newrelic:
+  name: New Relic
+  ecosystems: [shared]
+  functions: [observability]
+  detect:
+    packages:
+      composer: [ekino/newrelic-bundle, intouch/newrelic]
+      npm: ["@pulumi/newrelic", newrelic]
+      rubygems: [newrelic_rpm]
+  alternative_to: [datadog, grafana, prometheus, signoz]
+  source: stack-analyser
+
+nextcloud:
+  name: Nextcloud
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      docker: [nextcloud, nextcloud/aio-nextcloud, nextcloud/all-in-one]
+  source: stack-analyser
+
+nginx:
+  name: Nginx
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      docker:
+        - bitnami/nginx
+        - bitnami/nginx-ingress-controller
+        - kasmweb/nginx
+        - linuxserver/nginx
+        - nginx
+        - nginx/nginx-ingress
+        - nginx/unit
+        - nginxinc/nginx-s3-gateway
+        - nginxinc/nginx-unprivileged
+        - nginxproxy/nginx-proxy
+        - privatebin/nginx-fpm-alpine
+        - rancher/nginx
+        - rancher/nginx-ingress-controller
+        - ubuntu/nginx
+        - unit
+        - wodby/nginx
+    files: [nginx.conf]
+  source: stack-analyser
+
+notion:
+  name: Notion
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      cargo: [notion]
+      composer: [fiveam-code/laravel-notion-api]
+      npm: ["@notionhq/client", notion-to-md]
+      rubygems: [notion-ruby-client]
+  source: stack-analyser
+
+novu:
+  name: Novy
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      composer: [novu/novu-laravel, unicodeveloper/novu]
+      docker:
+        - ghcr.io/novuhq/novu/api
+        - ghcr.io/novuhq/novu/web
+        - ghcr.io/novuhq/novu/widget
+        - ghcr.io/novuhq/novu/ws
+      go: [github.com/novuhq/go-novu]
+      npm:
+        - "@novu/node"
+        - "@novu/notification-center"
+        - "@novu/notification-center-angular"
+        - "@novu/notification-center-vue"
+      pypi: [novu]
+      rubygems: [novu]
+  source: stack-analyser
+
+nuget:
+  name: NuGet
+  ecosystems: [shared]
+  functions: [build-tools]
+  detect:
+    files: [.csproj]
+  source: stack-analyser
+
+nxcloud:
+  name: NX Cloud
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    packages:
+      npm: [nx-cloud]
+  source: stack-analyser
+
+oceanbase:
+  name: Oceanbase
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      docker: [oceanbase/oceanbase-ce]
+  source: stack-analyser
+
+okta:
+  name: Okta
+  ecosystems: [shared]
+  functions: [auth]
+  detect:
+    packages:
+      cargo: [okta]
+      composer: [socialiteproviders/okta]
+      npm: ["@pulumi/okta"]
+      rubygems: [oktakit]
+  alternative_to:
+    - auth0
+    - clerk
+    - frontegg
+    - fusionauth
+    - kinde
+    - logtoio
+    - propelauth
+    - stytch
+    - supabase-auth
+    - supertokens
+    - workos
+  source: stack-analyser
+
+ollama:
+  name: Ollama
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      npm: ["@langchain/ollama", genkitx-ollama, ollama, ollama-ai-provider]
+      pypi: [langchain-ollama, ollama]
+  alternative_to:
+    - anthropic
+    - aws-bedrock
+    - azure-openai
+    - cohereai
+    - deepseek
+    - gcp-vertex
+    - geminiai
+    - groq
+    - mistralai
+    - openai
+    - perplexityai
+    - xai
+  source: stack-analyser
+
+onlineornot:
+  name: OnlineOrNot
+  ecosystems: [shared]
+  functions: [observability]
+  detect:
+    packages:
+      npm: [onlineornot]
+  source: stack-analyser
+
+openai:
+  name: Openai
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      composer: [openai-php/client, openai-php/laravel]
+      npm: ["@ai-sdk/openai", chatgpt, genkitx-openai, gpt3-tokenizer, openai]
+      pypi: [langchain-openai, openai]
+  alternative_to:
+    - anthropic
+    - aws-bedrock
+    - azure-openai
+    - cohereai
+    - deepseek
+    - gcp-vertex
+    - geminiai
+    - groq
+    - mistralai
+    - ollama
+    - perplexityai
+    - xai
+  source: stack-analyser
+
+opentelemetry:
+  name: OpenTelemetry
+  ecosystems: [shared]
+  functions: [observability]
+  detect:
+    packages:
+      cargo: [opentelemetry]
+      composer: [open-telemetry/sdk]
+      docker:
+        - otel/opentelemetry-collector
+        - otel/opentelemetry-collector-contrib
+        - otel/opentelemetry-operator
+      go: [github.com/getsentry/sentry-go/otel, go.opentelemetry.io/otel]
+      npm:
+        - "@opentelemetry/api"
+        - "@opentelemetry/core"
+        - "@opentelemetry/sdk-node"
+        - "@opentelemetry/semantic-conventions"
+        - "@sentry/opentelemetry-node"
+      pypi: [opentelemetry-distro]
+      rubygems: [opentelemetry-sdk, sentry-opentelemetry]
+  source: stack-analyser
+
+optimizely:
+  name: Optimizely
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      composer: [optimizely/optimizely-sdk]
+      go: [github.com/optimizely/go-sdk]
+      npm:
+        - "@optimizely/js-sdk-event-processor"
+        - "@optimizely/js-sdk-logging"
+        - "@optimizely/js-sdk-utils"
+        - "@optimizely/optimizely-sdk"
+        - "@optimizely/react-sdk"
+      rubygems: [optimizely, optimizely-sdk, optimizely_server_side]
+  alternative_to: [hypertune, launchdarkly, splitio]
+  source: stack-analyser
+
+oraclecloud:
+  name: Oracle Cloud
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      composer: [oracle/oci-php-sdk]
+      rubygems: [oci]
+  alternative_to: [alibabacloud, aws, azure, digitalocean, gcp, hetzner, ovh, scaleway]
+  source: stack-analyser
+
+orysh:
+  name: Ory
+  ecosystems: [shared]
+  functions: [auth]
+  detect:
+    packages:
+      composer: [ory/client]
+      go: [github.com/ory/client-go]
+  source: stack-analyser
+
+ovh:
+  name: OVH
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      composer: [ovh/ovh]
+      npm: ["@ovh-api/api", "@ovhcloud/pulumi-ovh"]
+  alternative_to: [alibabacloud, aws, azure, digitalocean, gcp, hetzner, oraclecloud, scaleway]
+  source: stack-analyser
+
+paddle:
+  name: Paddle
+  ecosystems: [shared]
+  functions: [payments]
+  detect:
+    packages:
+      composer: [paddlehq/paddle-php-sdk]
+      go: [github.com/PaddleHQ/paddle-go-sdk]
+      npm: ["@paddle/paddle-js", "@paddle/paddle-node-sdk"]
+      pypi: [paddle-python-sdk]
+  alternative_to: [adyen, chargebee, lemonsqueezy, paypal, squareup, stripe]
+  source: stack-analyser
+
+pagerduty:
+  name: Pagerduty
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      cargo: [pagerduty-rs]
+      composer: [adilbaig/pagerduty]
+      npm: ["@pagerduty/pdjs", "@pulumi/pagerduty"]
+      rubygems: [pagerduty]
+  source: stack-analyser
+
+papertrail:
+  name: Papertrail
+  ecosystems: [shared]
+  functions: [observability]
+  detect:
+    packages:
+      composer: [stephanecoinon/papertrail]
+      go: [github.com/papertrail/go-tail/follower]
+      npm: [pino-papertrail, winston-papertrail]
+      rubygems: [papertrail]
+  source: stack-analyser
+
+payloadcms:
+  name: Payload
+  ecosystems: [shared]
+  functions: [cms]
+  detect:
+    packages:
+      npm: ["@payload/plugin-seo", payload]
+  alternative_to: [contentful, datocms, sanity, storyblok, strapi]
+  source: stack-analyser
+
+paypal:
+  name: Paypal
+  ecosystems: [shared]
+  functions: [payments]
+  detect:
+    packages:
+      cargo: [paypal-rs]
+      composer: [omnipay/paypal, paypal/rest-api-sdk-php, srmklive/paypal]
+      go: [github.com/markbates/goth/providers/paypal]
+      npm: ["@paypal/paypal-js", paypal-rest-sdk]
+      rubygems:
+        - paypal
+        - paypal-checkout-sdk
+        - paypal-express
+        - paypal-sdk-core
+        - paypal-sdk-merchant
+        - paypal-sdk-rest
+  alternative_to: [adyen, chargebee, lemonsqueezy, paddle, squareup, stripe]
+  source: stack-analyser
+
+perplexityai:
+  name: Perplexity AI
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      npm: ["@ai-sdk/perplexity", "@langchain/perplexity", "@watzon/n8n-nodes-perplexity"]
+  alternative_to:
+    - anthropic
+    - aws-bedrock
+    - azure-openai
+    - cohereai
+    - deepseek
+    - gcp-vertex
+    - geminiai
+    - groq
+    - mistralai
+    - ollama
+    - openai
+    - xai
+  source: stack-analyser
+
+pinecone:
+  name: Pinecone
+  ecosystems: [shared]
+  functions: [vector-search]
+  detect:
+    packages:
+      cargo: [pinecone-sdk]
+      go: [github.com/pinecone-io/go-pinecone/v3/pinecone]
+      npm: ["@pinecone-database/pinecone"]
+      pypi: [pinecone]
+  alternative_to: [chromadb, lancedb, milvusdb, qdrant]
+  source: stack-analyser
+
+pirschanalytics:
+  name: Pirsch Analytics
+  ecosystems: [shared]
+  functions: [analytics]
+  detect:
+    packages:
+      composer: [pirsch-analytics/sdk]
+      go: [github.com/pirsch-analytics/pirsch-go-sdk/v2]
+      npm: [pirsch-sdk]
+      rubygems: [pirsch_api]
+  source: stack-analyser
+
+platformsh:
+  name: Platform.sh
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    files: [.platform.app.yaml]
+  source: stack-analyser
+
+plausible:
+  name: Plausible
+  ecosystems: [shared]
+  functions: [analytics]
+  detect:
+    packages:
+      composer: [prestashop_plausible, vincentbean/laravel-plausible]
+      docker: [ghcr.io/plausible/community-edition, plausible/analytics]
+      go: [github.com/andrerfcsantos/go-plausible/plausible]
+      npm: [plausible-tracker]
+      rubygems: [plausible_api]
+  alternative_to: [amplitude, fathom, google-analytics, matomo, mixpanel, posthog, simpleanalytics]
+  source: stack-analyser
+
+polarsh:
+  name: Polar
+  ecosystems: [shared]
+  functions: [payments]
+  detect:
+    packages:
+      composer: [polar-sh/sdk]
+      go: [github.com/polarsource/polar-go]
+      pypi: [polar-sdk]
+  source: stack-analyser
+
+postgrest:
+  name: Postgrest
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      docker: [postgrest/postgrest]
+  source: stack-analyser
+
+posthog:
+  name: PostHog
+  ecosystems: [shared]
+  functions: [analytics]
+  detect:
+    packages:
+      cargo: [posthog-rs]
+      composer: [posthog/posthog-php]
+      go: [github.com/posthog/posthog-go]
+      npm: [posthog-js, posthog-node, posthog-react-native]
+      pypi: [posthog]
+      rubygems: [posthog-ruby]
+  alternative_to:
+    - amplitude
+    - fathom
+    - google-analytics
+    - matomo
+    - mixpanel
+    - plausible
+    - simpleanalytics
+  source: stack-analyser
+
+postman:
+  name: Postman
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: [newman, postman-collection, postman-request]
+  source: stack-analyser
+
+postmark:
+  name: Postmark
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      composer: [wildbit/postmark-php]
+      npm: [postman-cli, postmark]
+      rubygems: [postmark, postmark-rails]
+  alternative_to: [aws-ses, brevo, mailgun, mailjet, resend, sendgrid]
+  source: stack-analyser
+
+prestashop:
+  name: Prestashop
+  ecosystems: [shared]
+  functions: [cms]
+  detect:
+    packages:
+      composer:
+        - prestashop/ps_currencyselector
+        - prestashop/ps_facetedsearch
+        - prestashop/ps_shoppingcart
+  source: stack-analyser
+
+prometheus:
+  name: Prometheus
+  ecosystems: [shared]
+  functions: [observability]
+  detect:
+    packages:
+      cargo: [prometheus]
+      composer: [artprima/prometheus-metrics-bundle, promphp/prometheus_client_php]
+      docker:
+        - bitnami/nginx-exporter
+        - bitnami/prometheus
+        - bitnami/prometheus-operator
+        - grafana/mimir
+        - newrelic/newrelic-prometheus-configurator
+        - newrelic/nri-prometheus
+        - nginx/nginx-prometheus-exporter
+        - prom/prometheus
+        - rancher/prometheus-auth
+        - ubuntu/prometheus
+      go:
+        - github.com/go-kit/kit/metrics/prometheus
+        - github.com/grpc-ecosystem/go-grpc-prometheus
+        - github.com/prometheus/client_golang/prometheus
+      npm: [prom-client, prometheus-gc-stats]
+      rubygems:
+        - fluent-plugin-prometheus
+        - prometheus
+        - prometheus-client
+        - prometheus-client-mmap
+        - prometheus_exporter
+  alternative_to: [datadog, grafana, newrelic, signoz]
+  source: stack-analyser
+
+propelauth:
+  name: PropelAuth
+  ecosystems: [shared]
+  functions: [auth]
+  detect:
+    packages:
+      cargo: [propelauth]
+      go: [github.com/propelauth/propelauth-go]
+      pypi: [propelauth_fastapi]
+  alternative_to:
+    - auth0
+    - clerk
+    - frontegg
+    - fusionauth
+    - kinde
+    - logtoio
+    - okta
+    - stytch
+    - supabase-auth
+    - supertokens
+    - workos
+  source: stack-analyser
+
+pulumi:
+  name: Pulumi
+  ecosystems: [shared]
+  functions: [iac]
+  detect:
+    packages:
+      go: [github.com/pulumi/pulumi/sdk/v3]
+      npm: ["@pulumi/pulumi"]
+      pypi: [pulumi]
+    files: [Pulumi.yaml]
+  alternative_to: [aws-cloudformation, terragrunt]
+  source: stack-analyser
+
+qdrant:
+  name: Qdrant
+  ecosystems: [shared]
+  functions: [vector-search]
+  detect:
+    packages:
+      cargo: [qdrant-client]
+      composer: [hkulekci/qdrant, qdrant-ruby]
+      docker: [qdrant/qdrant]
+      go: [github.com/qdrant/go-client]
+      npm: ["@qdrant/drant-js", "@qdrant/js-client-grpc", "@qdrant/js-client-rest"]
+      pypi: [qdrant-client]
+  alternative_to: [chromadb, lancedb, milvusdb, pinecone]
+  source: stack-analyser
+
+qovery:
+  name: Qovery
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      docker: [public.ecr.aws/r3m4q3r9/qovery-cli]
+      go: [github.com/qovery/qovery-client-go]
+      npm:
+        - qovery-typescript-axios
+        - qovery-ws-typescript-axios
+        - qovery/qovery-client-javascript
+        - qovery_api
+  source: stack-analyser
+
+questdb:
+  name: QuestDB
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [questdb-rs]
+      docker: [questdb/questdb]
+      go: [github.com/questdb/go-questdb-client]
+      npm: ["@questdb/nodejs-client"]
+  source: stack-analyser
+
+rabbitmq:
+  name: RabbitMQ
+  ecosystems: [shared]
+  functions: [messaging]
+  detect:
+    packages:
+      cargo: [lapin, rabbitmq-stream-client]
+      composer: [php-amqplib/php-amqplib]
+      npm: ["@opentelemetry/instrumentation-amqplib", "@pulumi/rabbitmq", amqplib]
+      pypi: [aio-pika, amqp, pika]
+      rubygems: [bunny]
+  alternative_to: [apache-kafka, aws-kinesis, aws-sqs, gcp-pubsub, nats]
+  source: stack-analyser
+
+railway:
+  name: Railway
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      npm: ["@railway/cli", railway]
+    files: [railway.toml, railway.json]
+  alternative_to: [cloudflare, flyio, heroku, koyeb, netlify, render, vercel]
+  source: stack-analyser
+
+readthedocs:
+  name: Read The Docs
+  ecosystems: [shared]
+  functions: [static-sites]
+  detect:
+    packages:
+      docker: [readthedocs/build]
+    files: [.readthedocs.yml]
+  source: stack-analyser
+
+reddit:
+  name: Reddit
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      npm: [snoowrap]
+  source: stack-analyser
+
+relativeci:
+  name: RelativeCI
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    packages:
+      npm: ["@relative-ci/agent"]
+    files: [relativeci.config.js]
+  source: stack-analyser
+
+render:
+  name: Render
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    files: [render.yaml]
+  alternative_to: [cloudflare, flyio, heroku, koyeb, netlify, railway, vercel]
+  source: stack-analyser
+
+renovate:
+  name: Renovate
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    packages:
+      npm: [renovate]
+    files: [.renovaterc.json, .renovaterc, renovate.json, renovate.json5]
+  source: stack-analyser
+
+replicate:
+  name: Replicate
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      npm: [replicate]
+      pypi: [replicate]
+  source: stack-analyser
+
+replit:
+  name: Replit
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    files: [.replit, replit.nix]
+  source: stack-analyser
+
+replit-database:
+  name: Replit Database
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      npm: ["@replit/database"]
+  source: stack-analyser
+
+resend:
+  name: Resend
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      cargo: [resend-rs]
+      composer: [resend/resend-laravel, resend/resend-php]
+      go: [github.com/resend/resend-go/v2]
+      npm: [resend]
+      pypi: [resend]
+      rubygems: [resend]
+  alternative_to: [aws-ses, brevo, mailgun, mailjet, postmark, sendgrid]
+  source: stack-analyser
+
+rethinkdb:
+  name: RethinkDB
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      composer: [danielmewes/php-rql]
+      docker: [rethinkdb]
+      go: [github.com/rethinkdb/rethinkdb-go]
+      npm: [rethinkdb]
+      rubygems: [rethinkdb]
+  source: stack-analyser
+
+rollbar:
+  name: Rollbar
+  ecosystems: [shared]
+  functions: [observability]
+  detect:
+    packages:
+      composer:
+        - rollbar/rollbar
+        - rollbar/rollbar-laravel
+        - rollbar/rollbar-magento2
+        - rollbar/rollbar-php-symfony-bundle
+        - wpackagist-plugin/rollbar
+      go: [github.com/rollbar/rollbar-go]
+      npm: ["@rollbar/react", rollbar, rollbar-react-native]
+      rubygems: [rollbar]
+  alternative_to: [bugsnag, honeybadger, sentry]
+  source: stack-analyser
+
+rubocop:
+  name: Rubocop
+  ecosystems: [shared]
+  functions: [code-quality]
+  detect:
+    files: [.rubocop.yml]
+  source: stack-analyser
+
+salesforce:
+  name: Salesforce
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: [jsforce]
+  source: stack-analyser
+
+sanity:
+  name: Sanity
+  ecosystems: [shared]
+  functions: [cms]
+  detect:
+    packages:
+      npm: [sanity]
+  alternative_to: [contentful, datocms, payloadcms, storyblok, strapi]
+  source: stack-analyser
+
+sap:
+  name: SAP
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: ["@sap/hana-client"]
+  source: stack-analyser
+
+sas:
+  name: SAS
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      pypi: [sasviya]
+  source: stack-analyser
+
+scaleway:
+  name: Scaleway
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      npm: ["@scaleway/sdk"]
+  alternative_to: [alibabacloud, aws, azure, digitalocean, gcp, hetzner, oraclecloud, ovh]
+  source: stack-analyser
+
+scoutapm:
+  name: Scout APM
+  ecosystems: [shared]
+  functions: [observability]
+  detect:
+    packages:
+      composer: [scoutapp/scout-apm-laravel, scoutapp/scout-apm-php]
+      npm: [scoutapp/scout-apm-laravel]
+      rubygems: [scout_apm]
+  source: stack-analyser
+
+segment:
+  name: Segment
+  ecosystems: [shared]
+  functions: [analytics]
+  detect:
+    packages:
+      composer: [segmentio/analytics-php]
+      go: [github.com/segmentio/analytics-go]
+      npm: ["@analytics/segment", analytics-node]
+      pypi: [analytics-python]
+      rubygems: [segment-analytics]
+  source: stack-analyser
+
+sendgrid:
+  name: Sendgrid
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      composer: [sendgrid/sendgrid]
+      go: [github.com/sendgrid/sendgrid-go]
+      npm: [nodemailer-sendgrid, nodemailer-sendgrid-transport]
+      rubygems: [sendgrid, sendgrid-rails, sendgrid-ruby]
+  alternative_to: [aws-ses, brevo, mailgun, mailjet, postmark, resend]
+  source: stack-analyser
+
+sentry:
+  name: Sentry
+  ecosystems: [shared]
+  functions: [observability]
+  detect:
+    packages:
+      cargo: [sentry]
+      composer: [sentry/sdk, sentry/sentry, sentry/sentry-laravel, sentry/sentry-symfony]
+      docker:
+        - daprio/sentry
+        - getsentry/sentry
+        - getsentry/sentry-cli
+        - sentry
+        - sentryintegrations/sentry-github-action-release
+        - us.gcr.io/sentryio/sentry
+      go: [github.com/getsentry/sentry-go]
+      npm:
+        - "@sentry/aws-serverless"
+        - "@sentry/browser"
+        - "@sentry/bun"
+        - "@sentry/cloudflare"
+        - "@sentry/core"
+        - "@sentry/electron"
+        - "@sentry/integrations"
+        - "@sentry/minimal"
+        - "@sentry/nestjs"
+        - "@sentry/nextjs"
+        - "@sentry/node"
+        - "@sentry/nuxt"
+        - "@sentry/react"
+        - "@sentry/react-native"
+        - "@sentry/remix"
+        - "@sentry/replay"
+        - "@sentry/serveless"
+        - "@sentry/svelte"
+        - "@sentry/vercel-edge"
+        - "@sentry/vue"
+      pypi: [sentry_sdk]
+      rubygems: [sentry-rails, sentry-ruby]
+  alternative_to: [bugsnag, honeybadger, rollbar]
+  source: stack-analyser
+
+sequelize:
+  name: Sequelize
+  ecosystems: [shared]
+  functions: [orm]
+  detect:
+    files: [.sequelizerc]
+  alternative_to:
+    - dieselrs
+    - doctrinephp
+    - drizzleorm
+    - goent
+    - gorm
+    - knex
+    - kysely
+    - prisma
+    - sea-orm
+    - sequelruby
+    - sqlalchemy
+    - sqlx
+    - typeorm
+  source: stack-analyser
+
+servicenow:
+  name: ServiceNow
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      rubygems: [servicenow-api]
+  source: stack-analyser
+
+shopify:
+  name: Shopify
+  ecosystems: [shared]
+  functions: [cms]
+  detect:
+    packages:
+      composer: [phpclassic/php-shopify, shopify/shopify-api]
+      npm: ["@shopify/cli", "@shopify/shopify-api", shopify-api-node]
+      rubygems: [shopify-cli, shopify_api, shopify_app]
+  source: stack-analyser
+
+signoz:
+  name: Signoz
+  ecosystems: [shared]
+  functions: [observability]
+  detect:
+    packages:
+      docker:
+        - signoz/alertmanager
+        - signoz/frontend
+        - signoz/locust
+        - signoz/query-service
+        - signoz/signoz-otel-collector
+  alternative_to: [datadog, grafana, newrelic, prometheus]
+  source: stack-analyser
+
+simpleanalytics:
+  name: Simple Analytics
+  ecosystems: [shared]
+  functions: [analytics]
+  detect:
+    packages:
+      npm: ["@analytics/simple-analytics"]
+  alternative_to: [amplitude, fathom, google-analytics, matomo, mixpanel, plausible, posthog]
+  source: stack-analyser
+
+sitecore:
+  name: Sitecore
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      npm: ["@sitecore-jss/sitecore-jss"]
+  source: stack-analyser
+
+slack:
+  name: Slack
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      cargo: [slack-morphism]
+      composer:
+        - alek13/slack
+        - jolicode/slack-php-api
+        - laravel/slack-notification-channel
+        - maknz/slack
+      docker: [kasmweb/slack]
+      go: [github.com/slack-go/slack]
+      npm: ["@pulumi/slack", "@slack/web-api"]
+      rubygems: [slack-ruby-client]
+  source: stack-analyser
+
+slatedocs:
+  name: Slate
+  ecosystems: [shared]
+  functions: [static-sites]
+  detect:
+    packages:
+      docker: [slatedocs/slate]
+  source: stack-analyser
+
+snowflake:
+  name: Snowflake
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [rs-snowflake, snowflake]
+      npm: ["@pulumi/snowflake"]
+      rubygems: [sequel-snowflake]
+  alternative_to: [aws-redshift, clickhouse, duckdb, gcp-bigquery]
+  source: stack-analyser
+
+snyk:
+  name: Snyk
+  ecosystems: [shared]
+  functions: [security]
+  detect:
+    packages:
+      docker:
+        - snyk/broker
+        - snyk/code-agent
+        - snyk/driftctl
+        - snyk/kubernetes-monitor
+        - snyk/kubernetes-operator
+        - snyk/snyk-cli
+      npm: [snyk]
+    files: [.snyk]
+  source: stack-analyser
+
+sonarlint:
+  name: SonarLint
+  ecosystems: [shared]
+  functions: [code-quality]
+  detect:
+    files: [.sonarlint]
+  source: stack-analyser
+
+sonarqube:
+  name: SonarQube
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    packages:
+      docker: [sonarqube]
+    files: [.sonar-project.properties]
+  source: stack-analyser
+
+splitio:
+  name: Split
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      go: [github.com/splitio/go-client/v6]
+      rubygems: [splitclient-rb]
+  alternative_to: [hypertune, launchdarkly, optimizely]
+  source: stack-analyser
+
+spotify:
+  name: Spotify
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: [spotify-web-api-node]
+  source: stack-analyser
+
+sqreen:
+  name: Sqreen
+  ecosystems: [shared]
+  functions: [security]
+  detect:
+    packages:
+      npm: [sqreen]
+      rubygems: [sqreen]
+  source: stack-analyser
+
+squareup:
+  name: Square
+  ecosystems: [shared]
+  functions: [payments]
+  detect:
+    packages:
+      composer: [square/square]
+  alternative_to: [adyen, chargebee, lemonsqueezy, paddle, paypal, stripe]
+  source: stack-analyser
+
+storyblok:
+  name: Storyblok
+  ecosystems: [shared]
+  functions: [cms]
+  detect:
+    packages:
+      composer: [storyblok/php-client, storyblok/php-content-api-client]
+      npm: [storyblok]
+      pypi: [storyblok]
+      rubygems: [storyblok]
+  alternative_to: [contentful, datocms, payloadcms, sanity, strapi]
+  source: stack-analyser
+
+strapi:
+  name: Strapi
+  ecosystems: [shared]
+  functions: [cms]
+  detect:
+    packages:
+      npm: ["@strapi/strapi", strapi]
+  alternative_to: [contentful, datocms, payloadcms, sanity, storyblok]
+  source: stack-analyser
+
+stripe:
+  name: Stripe
+  ecosystems: [shared]
+  functions: [payments]
+  detect:
+    packages:
+      composer: [cartalyst/stripe, laravel/cashier, omnipay/stripe, stripe/stripe-php]
+      docker: [stripe/stripe-mock]
+      go: [github.com/stripe/stripe-go]
+      npm: [stripe]
+      rubygems: [stripe, stripe-rails, stripe_event]
+  alternative_to: [adyen, chargebee, lemonsqueezy, paddle, paypal, squareup]
+  source: stack-analyser
+
+styleci:
+  name: StyleCI
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    files: [.styleci.yml, .styleci.yaml]
+  source: stack-analyser
+
+stylelint:
+  name: Stylelint
+  ecosystems: [shared]
+  functions: [code-quality]
+  detect:
+    files: [.stylelint, .stylelintrc.cjs, .stylelintrc.json, .stylelintrc.js]
+  source: stack-analyser
+
+stytch:
+  name: Stytch
+  ecosystems: [shared]
+  functions: [auth]
+  detect:
+    packages:
+      go: [github.com/stytchauth/stytch-go/v16]
+      npm: [stytch]
+      pypi: [stytch]
+      rubygems: [stytch]
+  alternative_to:
+    - auth0
+    - clerk
+    - frontegg
+    - fusionauth
+    - kinde
+    - logtoio
+    - okta
+    - propelauth
+    - supabase-auth
+    - supertokens
+    - workos
+  source: stack-analyser
+
+supabase:
+  name: Supabase
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      docker: [supabase/studio]
+      pypi: [supabase]
+  source: stack-analyser
+
+supabase-auth:
+  name: Supabase Auth
+  ecosystems: [shared]
+  functions: [auth]
+  detect:
+    packages:
+      docker: [supabase/gotrue]
+      npm: ["@supabase/gotrue-js"]
+  alternative_to:
+    - auth0
+    - clerk
+    - frontegg
+    - fusionauth
+    - kinde
+    - logtoio
+    - okta
+    - propelauth
+    - stytch
+    - supertokens
+    - workos
+  source: stack-analyser
+
+supabase-functions:
+  name: Supabase Functions
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      npm: ["@supabase/functions-js", supabase/functions-php]
+  source: stack-analyser
+
+supabase-postgres:
+  name: Supabase Postgres
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      composer: [supabase/postgrest-php]
+      docker: [bitnami/supabase-postgres, supabase/postgres, supabase/postgres-meta]
+      npm: ["@supabase/pg-admin-js", "@supabase/postgres-meta", "@supabase/postgrest-js"]
+  source: stack-analyser
+
+supabase-realtime:
+  name: Supabase Realtime
+  ecosystems: [shared]
+  functions: [messaging]
+  detect:
+    packages:
+      docker: [bitnami/supabase-realtime, supabase/realtime]
+      npm: ["@supabase/realtime-js"]
+  source: stack-analyser
+
+supabase-storage:
+  name: Supabase Storage
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      docker: [bitnami/supabase-storage, supabase/storage-api]
+      npm: ["@supabase/storage-js"]
+  alternative_to: [aws-s3, azure-storage, cloudflare-r2, gcp-gcs, vercel-blob]
+  source: stack-analyser
+
+supertokens:
+  name: SuperTokens
+  ecosystems: [shared]
+  functions: [auth]
+  detect:
+    packages:
+      go: [github.com/supertokens/supertokens-golang]
+      npm: [supertokens-auth-react, supertokens-node, supertokens-web-js]
+      pypi: [supertokens_python]
+  alternative_to:
+    - auth0
+    - clerk
+    - frontegg
+    - fusionauth
+    - kinde
+    - logtoio
+    - okta
+    - propelauth
+    - stytch
+    - supabase-auth
+    - workos
+  source: stack-analyser
+
+surrealdb:
+  name: SurrealDB
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      docker: [surrealdb/surrealdb]
+      npm: [surrealdb.js]
+  source: stack-analyser
+
+swiftype:
+  name: Swiftype
+  ecosystems: [shared]
+  functions: [vector-search]
+  detect:
+    packages:
+      composer: [elastic/site-search]
+      npm: ["@elastic/site-search-node"]
+      pypi: [elastic-site-search]
+      rubygems: [site-search-ruby]
+  source: stack-analyser
+
+tailscale:
+  name: Tailscale
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: ["@pulumi/tailscale"]
+  source: stack-analyser
+
+tdengine:
+  name: TDengine
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [taos]
+      docker: [tdengine/tdengine]
+      go: [github.com/taosdata/driver-go/v3/taosSql]
+      npm: ["@tdengine/client", "@tdengine/rest"]
+  source: stack-analyser
+
+teamcity:
+  name: TeamCity
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    files: [.teamcity]
+  alternative_to:
+    - atlassian-bitbucketpipelines
+    - azure-ci
+    - circleci
+    - droneci
+    - github-actions
+    - gitlab-ci
+    - jenkins
+    - travisci
+  source: stack-analyser
+
+teamspeak:
+  name: Teamspeak
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      docker: [teamspeak]
+  source: stack-analyser
+
+telegraf:
+  name: Telegraf
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      docker: [telegraf]
+  source: stack-analyser
+
+telegram:
+  name: Telegram
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      cargo: [teloxide]
+      composer:
+        - irazasyed/telegram-bot-sdk
+        - laravel-notification-channels/telegram
+        - longman/telegram-bot
+        - telegram-bot/api
+      docker: [kasmweb/telegram]
+      go: [github.com/go-telegram-bot-api/telegram-bot-api/v5]
+      npm: [grammy, node-telegram-bot-api, telegraf, telegram]
+      rubygems: [telegram-bot, telegram-bot-ruby]
+  source: stack-analyser
+
+tencentcloud:
+  name: Tencent Cloud
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      composer: [encentcloud/tencentcloud-sdk-php]
+      pypi: [tencentcloud-sdk-python]
+  source: stack-analyser
+
+terragrunt:
+  name: Terragrunt
+  ecosystems: [shared]
+  functions: [iac]
+  detect:
+    files: [terragrunt.hcl, terragrunt.hcl.json]
+  alternative_to: [aws-cloudformation, pulumi]
+  source: stack-analyser
+
+tidb:
+  name: TiDB
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      docker: [pingcap/tidb]
+  alternative_to: [cockroachdb, mariadb, mssql, mysql, postgresql]
+  source: stack-analyser
+
+timescaledb:
+  name: TimescaleDB
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      docker: [timescale/timescaledb, timescale/timescaledb-ha]
+  source: stack-analyser
+
+traefik:
+  name: Traefik
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      docker: [traefik]
+    files: [traefik.yml, traefik.yaml, traefik.toml]
+  source: stack-analyser
+
+travisci:
+  name: TravisCI
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    packages:
+      rubygems: [travis]
+    files: [.travis.yml, .travis.yaml]
+  alternative_to:
+    - atlassian-bitbucketpipelines
+    - azure-ci
+    - circleci
+    - droneci
+    - github-actions
+    - gitlab-ci
+    - jenkins
+    - teamcity
+  source: stack-analyser
+
+trufflesecurity:
+  name: Truffle Security
+  ecosystems: [shared]
+  functions: [ci-cd]
+  detect:
+    packages:
+      docker: [trufflesecurity/trufflehog]
+  source: stack-analyser
+
+tursodb:
+  name: Turso
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      npm: ["@tursodatabase/api"]
+  source: stack-analyser
+
+twentycrm:
+  name: Twenty CRM
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      docker: [twentycrm/twenty]
+  source: stack-analyser
+
+twilio:
+  name: Twilio
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      composer: [twilio/sdk]
+      go: [github.com/twilio/twilio-go]
+      npm: [twilio]
+      rubygems: [twilio-ruby]
+  source: stack-analyser
+
+twitch:
+  name: Twitch
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      npm: [passport-twitch-strategy, tmi.js]
+  source: stack-analyser
+
+twitter:
+  name: X
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      npm: [passport-twitter, twitter-api-v2]
+      pypi: [tweepy]
+  source: stack-analyser
+
+typesense:
+  name: Typesense
+  ecosystems: [shared]
+  functions: [vector-search]
+  detect:
+    packages:
+      cargo: [typesense]
+      composer: [typesense/laravel-scout-typesense-driver, "typesense/typesense-php "]
+      docker: [typesense/typesense]
+      go: [github.com/typesense/typesense-go/typesense]
+      npm: [gatsby-plugin-typesense, typesense, typesense-instantsearch-adapter]
+      rubygems: [typesense]
+  alternative_to: [algolia, apache-solr, aws-opensearch, elasticsearch, meilisearch]
+  source: stack-analyser
+
+upstash-kafka:
+  name: Upstash Kafka
+  ecosystems: [shared]
+  functions: [messaging]
+  detect:
+    packages:
+      npm: ["@upstash/kafka"]
+  source: stack-analyser
+
+upstash-qstash:
+  name: Upstash QStash
+  ecosystems: [shared]
+  functions: [messaging]
+  detect:
+    packages:
+      npm: ["@upstash/qstash"]
+  source: stack-analyser
+
+upstash-redis:
+  name: Upstash Redis
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      npm: ["@upstash/redis"]
+  source: stack-analyser
+
+uptimekuma:
+  name: Uptime Kuma
+  ecosystems: [shared]
+  functions: [observability]
+  detect:
+    packages:
+      docker: [louislam/uptime-kuma]
+  source: stack-analyser
+
+useautumn:
+  name: Use Autumn
+  ecosystems: [shared]
+  functions: [payments]
+  detect:
+    packages:
+      npm: [autumn-js]
+  source: stack-analyser
+
+vale:
+  name: Vale
+  ecosystems: [shared]
+  functions: [code-quality]
+  detect:
+    packages:
+      docker: [jdkato/vale]
+    files: [.vale.ini]
+  source: stack-analyser
+
+valkey:
+  name: Valkey
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      go: [github.com/valkey-io/valkey-glide/go, github.com/valkey-io/valkey-go]
+      npm: ["@valkey/valkey-glide", iovalkey]
+      pypi: [valkey, valkey-glide]
+  alternative_to: [memcached, redis]
+  source: stack-analyser
+
+vercel:
+  name: Vercel
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      npm: ["@vercel/client", vercel]
+    files: [.vercel, vercel.json]
+  alternative_to: [cloudflare, flyio, heroku, koyeb, netlify, railway, render]
+  source: stack-analyser
+
+vercel-analytics:
+  name: Vercel Analytics
+  ecosystems: [shared]
+  functions: [analytics]
+  detect:
+    packages:
+      npm: ["@vercel/analytics"]
+  source: stack-analyser
+
+vercel-blob:
+  name: Vercel Blob
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      npm: ["@vercel/blob"]
+  alternative_to: [aws-s3, azure-storage, cloudflare-r2, gcp-gcs, supabase-storage]
+  source: stack-analyser
+
+vercel-edge:
+  name: Vercel Edge
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      npm:
+        - "@edge-runtime/primitives"
+        - "@vercel/edge"
+        - "@vercel/edge-config"
+        - "@vercel/edge-functions-ui"
+  source: stack-analyser
+
+vercel-functions:
+  name: Vercel Functions
+  ecosystems: [shared]
+  functions: [cloud]
+  detect:
+    packages:
+      npm: ["@vercel/functions", "@vercel/og"]
+  alternative_to: [aws-lambda, azure-functions, cloudflare-workers, gcp-functions]
+  source: stack-analyser
+
+vercel-kv:
+  name: Vercel KV
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      npm: ["@vercel/kv"]
+  source: stack-analyser
+
+vercel-postgres:
+  name: Vercel Postgres
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      npm: ["@vercel/postgres"]
+  source: stack-analyser
+
+veriff:
+  name: Veriff
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      npm: ["@veriff/incontext-sdk", "@veriff/js-sdk"]
+      rubygems: [veriff]
+  source: stack-analyser
+
+victoriametrics:
+  name: VictoriaMetrics
+  ecosystems: [shared]
+  functions: [database]
+  detect:
+    packages:
+      docker:
+        - victoriametrics/operator
+        - victoriametrics/victoria-metrics
+        - victoriametrics/vmagent
+        - victoriametrics/vminsert
+        - victoriametrics/vmstorage
+  source: stack-analyser
+
+wasp:
+  name: Wasp
+  ecosystems: [shared]
+  functions: [backend]
+  detect:
+    files: [main.wasp, main.wasp.ts]
+  source: stack-analyser
+
+webflow:
+  name: Webflow
+  ecosystems: [shared]
+  functions: [cms]
+  detect:
+    packages:
+      npm: [webflow-api]
+  source: stack-analyser
+
+whatsapp:
+  name: WhatsApp
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      npm: ["@neoxr/wb", whatsapp-business, whatsapp-web.js]
+  source: stack-analyser
+
+wikipedia:
+  name: Wikipedia
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      npm: [wikipedia]
+      pypi: [wikipedia]
+  source: stack-analyser
+
+withorb:
+  name: Orb
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      go: [github.com/orbcorp/orb-go]
+      npm: [orb-billing]
+      pypi: [orb-billing]
+  source: stack-analyser
+
+wolframalpha:
+  name: Wolfram Alpha
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      pypi: [wolframalpha]
+  source: stack-analyser
+
+woocommerce:
+  name: WooCommerce
+  ecosystems: [shared]
+  functions: [cms]
+  detect:
+    packages:
+      composer: [automattic/woocommerce]
+  source: stack-analyser
+
+wordpress:
+  name: Wordpress
+  ecosystems: [shared]
+  functions: [cms]
+  detect:
+    packages:
+      composer: [johnpbloch/wordpress, roots/wordpress, wp-cli/wp-cli]
+      docker: [wordpress]
+      npm:
+        - "@wordpress/api-fetch"
+        - "@wordpress/block-editor"
+        - "@wordpress/blocks"
+        - "@wordpress/data"
+        - "@wordpress/hooks"
+        - "@wordpress/i18n"
+        - gatsby-source-wordpress
+  source: stack-analyser
+
+workos:
+  name: WorkOS
+  ecosystems: [shared]
+  functions: [auth]
+  detect:
+    packages:
+      composer: [workos/workos-php]
+      go: [github.com/workos/workos-go]
+      npm: ["@workos-inc/node"]
+      pypi: [django-workos, workos]
+      rubygems: [omniauth-workos, ueberauth_workos, workos]
+  alternative_to:
+    - auth0
+    - clerk
+    - frontegg
+    - fusionauth
+    - kinde
+    - logtoio
+    - okta
+    - propelauth
+    - stytch
+    - supabase-auth
+    - supertokens
+  source: stack-analyser
+
+xai:
+  name: X AI
+  ecosystems: [shared]
+  functions: [llm]
+  detect:
+    packages:
+      npm: ["@ai-sdk/xai"]
+      pypi: [langchain-xai]
+  alternative_to:
+    - anthropic
+    - aws-bedrock
+    - azure-openai
+    - cohereai
+    - deepseek
+    - gcp-vertex
+    - geminiai
+    - groq
+    - mistralai
+    - ollama
+    - openai
+    - perplexityai
+  source: stack-analyser
+
+yousign:
+  name: Yousign
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      composer: [androk/yousign-api]
+  source: stack-analyser
+
+youtube:
+  name: Youtube
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      pypi: [pytube, youtube-transcript-api]
+  source: stack-analyser
+
+zapier:
+  name: Zapier
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      npm: [zapier-platform-cli, zapier-platform-core]
+  source: stack-analyser
+
+zendesk:
+  name: Zendesk
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      composer: [zendesk/zendesk_api_client_php]
+      npm: [node-zendesk]
+      rubygems: [zendesk_api]
+  source: stack-analyser
+
+zipkin:
+  name: Zipkin
+  ecosystems: [shared]
+  functions: [observability]
+  detect:
+    packages:
+      composer: [openzipkin/zipkin]
+      docker: [openzipkin/zipkin]
+      go:
+        - contrib.go.opencensus.io/exporter/zipkin
+        - github.com/go-kit/kit/tracing/zipkin
+        - github.com/openzipkin-contrib/zipkin-go-opentracing
+        - github.com/openzipkin/zipkin-go
+        - go.opentelemetry.io/otel/exporters/zipkin
+      npm: ["@opentelemetry/exporter-zipkin", zipkin, zipkin-context-cls, zipkin-transport-http]
+      rubygems: [zipkin-tracer]
+  source: stack-analyser
+
+zookeeper:
+  name: Zookeeper
+  ecosystems: [shared]
+  functions: [integrations]
+  detect:
+    packages:
+      cargo: [zookeeper]
+      composer: [sparkinfluence/zookeeper]
+      rubygems: [zookeeper]
+  source: stack-analyser
+
+zoom:
+  name: Zoom
+  ecosystems: [shared]
+  functions: [communication]
+  detect:
+    packages:
+      npm: ["@zoom/meetingsdk"]
+  source: stack-analyser
+
+zuora:
+  name: Zuora
+  ecosystems: [shared]
+  functions: [payments]
+  detect:
+    packages:
+      npm: [zuora-sdk-js]
+      pypi: [zuora-sdk]
+  source: stack-analyser
+
+terraform:
+  name: Terraform
+  aliases: [OpenTofu]
+  ecosystems: [shared]
+  functions: [iac]
+  detect:
+    packages:
+      docker: [hashicorp/terraform, opentofu/opentofu]
+      go: [github.com/hashicorp/terraform-exec, github.com/hashicorp/terraform-json, github.com/hashicorp/terraform-plugin-framework, github.com/hashicorp/terraform-plugin-sdk/v2]
+      npm: [cdktf, cdktf-cli]
+      pypi: [cdktf]
+    files: ["*.tf", "*.tfvars", .terraform.lock.hcl]
+  alternative_to: [pulumi, aws-cloudformation]
+  built_on: [hcl]
+  homepage: https://www.terraform.io
+  source: manual

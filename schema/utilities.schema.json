@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stackistiq.com/schema/taxonom/utilities.schema.json",
+  "title": "Taxonom utilities",
+  "description": "Packages scanners recognise but never place on the matrix: general-purpose utilities (serialisation, error types, random numbers, type stubs, base images) that say little about what someone can do. Keyed by registry; values are package names or fnmatch-style globs (e.g. '@types/*').",
+  "type": "object",
+  "propertyNames": { "$ref": "technologies.schema.json#/$defs/registry" },
+  "additionalProperties": {
+    "type": "array",
+    "items": { "type": "string", "minLength": 1 },
+    "uniqueItems": true
+  }
+}

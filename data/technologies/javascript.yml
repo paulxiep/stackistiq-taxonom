@@ -1,0 +1,1761 @@
+express:
+  name: Express
+  ecosystems: [javascript]
+  functions: [api]
+  detect:
+    packages:
+      npm: [express]
+    imports: [express]
+  homepage: https://expressjs.com
+  source: manual
+
+jest:
+  name: Jest
+  ecosystems: [javascript]
+  functions: [testing]
+  detect:
+    packages:
+      npm: [jest]
+    files: ["jest.config.*"]
+  homepage: https://jestjs.io
+  source: manual
+
+nextjs:
+  name: Next.js
+  aliases: [next]
+  ecosystems: [javascript]
+  functions: [frontend, backend]
+  detect:
+    packages:
+      npm: [next]
+    imports: [next]
+    files: ["next.config.*"]
+  built_on: [react]
+  homepage: https://nextjs.org
+  source: manual
+
+react:
+  name: React
+  ecosystems: [javascript]
+  functions: [frontend]
+  detect:
+    packages:
+      npm: [react, react-dom]
+    imports: [react]
+  alternative_to: [vue]
+  homepage: https://react.dev
+  source: manual
+
+threejs:
+  name: Three.js
+  aliases: [three]
+  ecosystems: [javascript]
+  functions: [graphics]
+  detect:
+    packages:
+      npm: [three]
+    imports: [three]
+  homepage: https://threejs.org
+  source: manual
+
+vue:
+  name: Vue
+  ecosystems: [javascript]
+  functions: [frontend]
+  detect:
+    packages:
+      npm: [vue]
+    imports: [vue]
+  homepage: https://vuejs.org
+  source: manual
+
+# --- Added from real-world scans (2026-11-28) ---
+
+happy-dom:
+  name: Happy DOM
+  ecosystems: [javascript]
+  functions: [testing]
+  detect:
+    packages:
+      npm: [happy-dom, jsdom]
+  homepage: https://github.com/capricorn86/happy-dom
+  source: manual
+
+onnx-runtime:
+  name: ONNX Runtime
+  ecosystems: [javascript, python]
+  functions: [ml]
+  detect:
+    packages:
+      npm: [onnxruntime-web, onnxruntime-node]
+      pypi: [onnxruntime, onnxruntime-gpu, onnx]
+    imports: [onnxruntime, onnxruntime-web, onnxruntime-node]
+  homepage: https://onnxruntime.ai
+  source: manual
+
+pdfjs:
+  name: PDF.js
+  ecosystems: [javascript]
+  functions: [documents]
+  detect:
+    packages:
+      npm: [pdfjs-dist]
+    imports: [pdfjs-dist]
+  homepage: https://mozilla.github.io/pdf.js/
+  source: manual
+
+plotly:
+  name: Plotly
+  ecosystems: [python, javascript]
+  functions: [visualization]
+  detect:
+    packages:
+      pypi: [plotly, dash]
+      npm: [plotly.js, plotly.js-dist, react-plotly.js]
+    imports: [plotly, plotly.js, plotly.js-dist]
+  homepage: https://plotly.com
+  source: manual
+
+postcss:
+  name: PostCSS
+  ecosystems: [javascript]
+  functions: [build-tools]
+  detect:
+    packages:
+      npm: [postcss, autoprefixer]
+    files: ["postcss.config.*"]
+  homepage: https://postcss.org
+  source: manual
+
+testing-library:
+  name: Testing Library
+  ecosystems: [javascript]
+  functions: [testing]
+  detect:
+    packages:
+      npm: ["@testing-library/react", "@testing-library/dom", "@testing-library/vue", "@testing-library/user-event", "@testing-library/jest-dom"]
+  homepage: https://testing-library.com
+  source: manual
+
+ts-node:
+  name: tsx / ts-node
+  ecosystems: [javascript]
+  functions: [runtimes]
+  detect:
+    packages:
+      npm: [ts-node, tsx]
+  homepage: https://tsx.is
+  source: manual
+
+xlsxwriter:
+  name: XlsxWriter
+  ecosystems: [python, rust, javascript]
+  functions: [documents]
+  detect:
+    packages:
+      pypi: [xlsxwriter]
+      cargo: [rust_xlsxwriter]
+      npm: [wasm-xlsxwriter]
+    imports: [xlsxwriter, rust_xlsxwriter]
+  homepage: https://github.com/jmcnamara/rust_xlsxwriter
+  source: manual
+
+dnd-kit:
+  name: dnd kit
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: ["@dnd-kit/core", "@dnd-kit/sortable", "@dnd-kit/utilities"]
+  homepage: https://dndkit.com
+  source: manual
+
+klinecharts:
+  name: KLineChart
+  ecosystems: [javascript]
+  functions: [visualization]
+  detect:
+    packages:
+      npm: [klinecharts]
+  homepage: https://klinecharts.com
+  source: manual
+
+maplibre:
+  name: MapLibre
+  ecosystems: [javascript]
+  functions: [maps]
+  detect:
+    packages:
+      npm: [maplibre-gl, "@maplibre/maplibre-gl-style-spec", react-map-gl]
+  homepage: https://maplibre.org
+  source: manual
+
+mermaid:
+  name: Mermaid
+  ecosystems: [javascript]
+  functions: [visualization]
+  detect:
+    packages:
+      npm: [mermaid]
+  homepage: https://mermaid.js.org
+  source: manual
+
+noble-crypto:
+  name: noble cryptography
+  ecosystems: [javascript]
+  functions: [security]
+  detect:
+    packages:
+      npm: ["@noble/hashes", "@noble/ciphers", "@noble/curves"]
+  homepage: https://paulmillr.com/noble/
+  source: manual
+
+protomaps:
+  name: Protomaps / PMTiles
+  ecosystems: [javascript]
+  functions: [maps]
+  detect:
+    packages:
+      npm: [pmtiles, "@protomaps/basemaps"]
+  built_on: [maplibre]
+  homepage: https://protomaps.com
+  source: manual
+
+react-aria:
+  name: React Aria
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: [react-aria-components, react-aria]
+  homepage: https://react-spectrum.adobe.com/react-aria/
+  source: manual
+
+topojson:
+  name: TopoJSON
+  ecosystems: [javascript]
+  functions: [maps]
+  detect:
+    packages:
+      npm: [topojson-client, topojson-server, topojson-simplify]
+  homepage: https://github.com/topojson/topojson
+  source: manual
+
+# --- Seeded from specfy/stack-analyser (MIT, see NOTICE), frozen 2026-11-28. ---
+# Ordinary entries now: edit them like any other.
+
+adonisjs:
+  name: AdonisJS
+  ecosystems: [javascript]
+  functions: [api]
+  detect:
+    packages:
+      npm: ["@adonisjs/core", adonisjs]
+  alternative_to:
+    - actix-web
+    - axum
+    - elysiajs
+    - express
+    - fastapi
+    - fastify
+    - flask
+    - honojs
+    - koa
+    - nestjs
+  source: stack-analyser
+
+alpinejs:
+  name: Alpine.js
+  ecosystems: [javascript]
+  functions: [frontend]
+  detect:
+    packages:
+      npm: [alpinejs]
+  source: stack-analyser
+
+angular:
+  name: Angular
+  ecosystems: [javascript]
+  functions: [frontend]
+  detect:
+    packages:
+      npm: [angular]
+    files: [angular.json]
+  alternative_to: [emberjs, leptos, litjs, preactjs, qwikjs, react, solidjs, sveltejs, vue, yew]
+  source: stack-analyser
+
+antd:
+  name: Ant Design
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: [ant-design-vue, antd]
+  alternative_to: [arkui, baseui, materialui, radixui]
+  source: stack-analyser
+
+antdicons:
+  name: Ant Design Icons
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: ["@ant-design/icons"]
+  source: stack-analyser
+
+apache-cordova:
+  name: Cordova
+  ecosystems: [javascript]
+  functions: [mobile]
+  detect:
+    packages:
+      npm:
+        - "@types/cordova"
+        - cordova
+        - cordova-android
+        - cordova-browser
+        - cordova-electron
+        - cordova-ios
+        - cordova-plugin-camera
+        - cordova-plugin-file
+        - cordova-windows
+  alternative_to: [capacitorjs, expojs]
+  source: stack-analyser
+
+apiplatform:
+  name: Api Platform
+  ecosystems: [javascript, php]
+  functions: [api]
+  detect:
+    packages:
+      composer: [api-platform/core]
+      npm: ["@api-platform/client"]
+  source: stack-analyser
+
+arktype:
+  name: ArkType
+  ecosystems: [javascript]
+  functions: [backend]
+  detect:
+    packages:
+      npm: [arktype]
+  alternative_to: [joijs, pydantic, superstruct, typebox, valibot, zod]
+  source: stack-analyser
+
+arkui:
+  name: Ark UI
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: ["@ark-ui/react", "@ark-ui/solid", "@ark-ui/svelte", "@ark-ui/vue"]
+  alternative_to: [antd, baseui, materialui, radixui]
+  source: stack-analyser
+
+assemble:
+  name: Assemble
+  ecosystems: [javascript]
+  functions: [static-sites]
+  detect:
+    packages:
+      npm: [assemble]
+  source: stack-analyser
+
+astro:
+  name: Astro
+  ecosystems: [javascript]
+  functions: [static-sites, frontend]
+  detect:
+    packages:
+      npm: ["@astrojs/check", "@astrojs/sitemap", astro]
+    files: [astro.config.mjs]
+  alternative_to: [eleventy, gatsby, hexojs, hugo, jekyll]
+  source: stack-analyser
+
+babel:
+  name: Babel
+  ecosystems: [javascript]
+  functions: [build-tools]
+  detect:
+    packages:
+      npm: ["@babel/core"]
+  alternative_to: [swc]
+  source: stack-analyser
+
+baseui:
+  name: Base UI
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: ["@base-ui-components/react"]
+  alternative_to: [antd, arkui, materialui, radixui]
+  source: stack-analyser
+
+biomejs:
+  name: Biome JS
+  ecosystems: [javascript]
+  functions: [code-quality]
+  detect:
+    packages:
+      npm: ["@biomejs/biome"]
+    files: [biome.json, biome.jsonc]
+  alternative_to: [eslint, oxlint]
+  source: stack-analyser
+
+blitzjs:
+  name: Blitzjs
+  ecosystems: [javascript]
+  functions: [frontend, backend]
+  detect:
+    packages:
+      npm: [blitz]
+  built_on: [nextjs]
+  source: stack-analyser
+
+bootstrap:
+  name: Bootstrap
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: [bootstrap]
+  alternative_to: [tailwind]
+  source: stack-analyser
+
+bootstrapicons:
+  name: Bootstrap Icons
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: ["@iconify-json/bi", bootstrap-icons, react-bootstrap-icons, svelte-bootstrap-icons]
+  source: stack-analyser
+
+bunsh:
+  name: Bun
+  ecosystems: [javascript]
+  functions: [runtimes]
+  detect:
+    files: [bun.lock]
+  source: stack-analyser
+
+capacitorjs:
+  name: Capacitor
+  ecosystems: [javascript]
+  functions: [mobile]
+  detect:
+    packages:
+      npm:
+        - "@capacitor/android"
+        - "@capacitor/app"
+        - "@capacitor/cli"
+        - "@capacitor/core"
+        - "@capacitor/ios"
+    files: [capacitor.config.ts]
+  alternative_to: [apache-cordova, expojs]
+  source: stack-analyser
+
+codemirror:
+  name: CodeMirror
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm:
+        - "@codemirror/commands"
+        - "@codemirror/language"
+        - "@codemirror/merge"
+        - "@codemirror/state"
+        - "@codemirror/view"
+        - codemirror
+  source: stack-analyser
+
+d3js:
+  name: D3.js
+  ecosystems: [javascript]
+  functions: [graphics]
+  detect:
+    packages:
+      npm:
+        - "@types/d3"
+        - "@types/d3-shape"
+        - d3
+        - d3-array
+        - d3-contour
+        - d3-drag
+        - d3-geo
+        - d3-geo-projection
+        - d3-scale
+        - d3-scale-chromatic
+        - d3-selection
+        - d3-shape
+  source: stack-analyser
+
+daisyui:
+  name: daisyUI
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: [daisyui]
+  source: stack-analyser
+
+docsify:
+  name: Docsify
+  ecosystems: [javascript]
+  functions: [static-sites]
+  detect:
+    packages:
+      npm: [docsify-cli]
+  alternative_to: [docusaurus, fumadocs, mintlify, mkdocs, vitepress]
+  source: stack-analyser
+
+docusaurus:
+  name: Docusaurus
+  ecosystems: [javascript]
+  functions: [static-sites]
+  detect:
+    packages:
+      npm: ["@docusaurus/core", docusaurus]
+    files: [docusaurus.config.js]
+  alternative_to: [docsify, fumadocs, mintlify, mkdocs, vitepress]
+  source: stack-analyser
+
+drizzleorm:
+  name: Drizzle ORM
+  ecosystems: [javascript]
+  functions: [orm]
+  detect:
+    packages:
+      npm: [drizzle-orm]
+  alternative_to:
+    - dieselrs
+    - doctrinephp
+    - goent
+    - gorm
+    - knex
+    - kysely
+    - prisma
+    - sea-orm
+    - sequelize
+    - sequelruby
+    - sqlalchemy
+    - sqlx
+    - typeorm
+  source: stack-analyser
+
+duckdb:
+  name: DuckDB
+  ecosystems: [javascript, python, rust]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [duckdb]
+      npm: ["@duckdb/node-api", duckdb]
+      pypi: [duckdb]
+  alternative_to: [aws-redshift, clickhouse, gcp-bigquery, snowflake]
+  source: stack-analyser
+
+effectjs:
+  name: EffectJS
+  ecosystems: [javascript]
+  functions: [dev-tooling]
+  detect:
+    packages:
+      npm: [effect]
+  source: stack-analyser
+
+electron:
+  name: Electron
+  ecosystems: [javascript]
+  functions: [desktop]
+  detect:
+    packages:
+      npm: [electron]
+  alternative_to: [tauri]
+  source: stack-analyser
+
+eleventy:
+  name: Eleventy
+  ecosystems: [javascript]
+  functions: [static-sites]
+  detect:
+    packages:
+      npm: ["@11ty/eleventy"]
+    files: [.eleventy.js, eleventy.config.js, eleventy.config.cjs]
+  alternative_to: [astro, gatsby, hexojs, hugo, jekyll]
+  source: stack-analyser
+
+elysiajs:
+  name: ElysiaJS
+  ecosystems: [javascript]
+  functions: [api]
+  detect:
+    packages:
+      npm: [elysia]
+  alternative_to:
+    - actix-web
+    - adonisjs
+    - axum
+    - express
+    - fastapi
+    - fastify
+    - flask
+    - honojs
+    - koa
+    - nestjs
+  source: stack-analyser
+
+emberjs:
+  name: Ember
+  ecosystems: [javascript]
+  functions: [frontend]
+  detect:
+    packages:
+      npm: [ember, ember-cli, ember-data, ember-source]
+    files: [ember-cli-build.js]
+  alternative_to: [angular, leptos, litjs, preactjs, qwikjs, react, solidjs, sveltejs, vue, yew]
+  source: stack-analyser
+
+esbuild:
+  name: Esbuild
+  ecosystems: [javascript]
+  functions: [build-tools]
+  detect:
+    packages:
+      npm: [esbuild]
+  alternative_to: [parceljs, rolldown, rollup, rspack, vite, webpack]
+  source: stack-analyser
+
+eslint:
+  name: Eslint
+  ecosystems: [javascript]
+  functions: [code-quality]
+  detect:
+    packages:
+      npm:
+        - "@eslint/js"
+        - eslint
+        - eslint-plugin-react-hooks
+        - eslint-plugin-react-refresh
+        - typescript-eslint
+    files:
+      - .eslintrc
+      - .eslintrc.cjs
+      - .eslintrc.json
+      - .eslintrc.js
+      - eslint.config.js
+      - eslint.config.cjs
+      - eslint.config.mjs
+  alternative_to: [biomejs, oxlint]
+  source: stack-analyser
+
+expojs:
+  name: ExpoJS
+  ecosystems: [javascript]
+  functions: [mobile]
+  detect:
+    packages:
+      npm: [expo]
+  alternative_to: [apache-cordova, capacitorjs]
+  source: stack-analyser
+
+fastify:
+  name: Fastify
+  ecosystems: [javascript]
+  functions: [api]
+  detect:
+    packages:
+      npm: ["@opentelemetry/instrumentation-fastify", fastify]
+  alternative_to:
+    - actix-web
+    - adonisjs
+    - axum
+    - elysiajs
+    - express
+    - fastapi
+    - flask
+    - honojs
+    - koa
+    - nestjs
+  source: stack-analyser
+
+feathericons:
+  name: Feather Icons
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: [feather-icons, react-feather, react-native-feather]
+  source: stack-analyser
+
+fontawesome:
+  name: Font Awesome
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm:
+        - "@fortawesome/react-fontawesome"
+        - "@fortawesome/vue-fontawesome"
+        - "@iconify-json/fa"
+        - "@iconify-json/fa6-brands"
+        - "@iconify-json/fa6-regular"
+        - "@iconify-json/fa6-solid"
+  source: stack-analyser
+
+fumadocs:
+  name: FumaDocs
+  ecosystems: [javascript]
+  functions: [static-sites]
+  detect:
+    packages:
+      npm: [fumadocs-code, fumadocs-mdx, fumadocs-ui]
+  alternative_to: [docsify, docusaurus, mintlify, mkdocs, vitepress]
+  source: stack-analyser
+
+gatsby:
+  name: Gatsby
+  ecosystems: [javascript]
+  functions: [static-sites]
+  detect:
+    packages:
+      npm:
+        - "@gatsbyjs/reach-router"
+        - "@netlify/plugin-gatsby"
+        - "@vercel/gatsby-plugin-vercel-analytics"
+        - "@vercel/gatsby-plugin-vercel-builder"
+        - gatsby
+        - gatsby-cli
+        - gatsby-core-utils
+    files: [gatsby-config.js, gatsby-config.ts]
+  alternative_to: [astro, eleventy, hexojs, hugo, jekyll]
+  built_on: [react]
+  source: stack-analyser
+
+gitlab:
+  name: Gitlab
+  ecosystems: [javascript, php, python, ruby, rust]
+  functions: [dev-tooling]
+  detect:
+    packages:
+      cargo: [gitlab]
+      composer: [m4tthumphrey/php-gitlab-api]
+      npm: ["@pulumi/gitlab"]
+      pypi: [python-gitlab]
+      rubygems: [gitlab]
+  source: stack-analyser
+
+gridsome:
+  name: Gridsome
+  ecosystems: [javascript]
+  functions: [static-sites]
+  detect:
+    packages:
+      npm: [gridsome]
+    files: [gridsome.config.js]
+  source: stack-analyser
+
+heroicons:
+  name: Heroicons
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: ["@heroicons/react", "@heroicons/vue", "@iconify-json/heroicons"]
+  source: stack-analyser
+
+hexojs:
+  name: HexoJS
+  ecosystems: [javascript]
+  functions: [static-sites]
+  detect:
+    packages:
+      npm: [hexo]
+  alternative_to: [astro, eleventy, gatsby, hugo, jekyll]
+  source: stack-analyser
+
+honojs:
+  name: HonoJS
+  ecosystems: [javascript]
+  functions: [api]
+  detect:
+    packages:
+      npm: ["@hono/node-server", hono]
+  alternative_to:
+    - actix-web
+    - adonisjs
+    - axum
+    - elysiajs
+    - express
+    - fastapi
+    - fastify
+    - flask
+    - koa
+    - nestjs
+  source: stack-analyser
+
+htmx:
+  name: HTMX
+  ecosystems: [javascript]
+  functions: [frontend]
+  detect:
+    packages:
+      npm: [htmx.org]
+  source: stack-analyser
+
+hugeicons:
+  name: HugeIcons
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm:
+        - "@hugeicons/angular"
+        - "@hugeicons/core-free-icons"
+        - "@hugeicons/react"
+        - "@hugeicons/react-native"
+        - "@hugeicons/svelte"
+        - "@hugeicons/vue"
+        - "@iconify-json/hugeicons"
+  source: stack-analyser
+
+hugo:
+  name: Hugo
+  ecosystems: [javascript]
+  functions: [static-sites]
+  detect:
+    packages:
+      docker: [betterweb/hugo, hugomods/hugo, klakegg/hugo]
+      npm: [hugo-extended, hugo-lunr-indexer]
+    files: [hugo.toml]
+  alternative_to: [astro, eleventy, gatsby, hexojs, jekyll]
+  source: stack-analyser
+
+infernojs:
+  name: Inferno
+  ecosystems: [javascript]
+  functions: [frontend]
+  detect:
+    packages:
+      npm: [inferno]
+  source: stack-analyser
+
+ionicons:
+  name: Ionicons
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: [ionicosn]
+  source: stack-analyser
+
+joijs:
+  name: Joi
+  ecosystems: [javascript]
+  functions: [backend]
+  detect:
+    packages:
+      npm: [joi]
+  alternative_to: [arktype, pydantic, superstruct, typebox, valibot, zod]
+  source: stack-analyser
+
+knex:
+  name: Knex
+  ecosystems: [javascript]
+  functions: [orm]
+  detect:
+    packages:
+      npm: [knex]
+  alternative_to:
+    - dieselrs
+    - doctrinephp
+    - drizzleorm
+    - goent
+    - gorm
+    - kysely
+    - prisma
+    - sea-orm
+    - sequelize
+    - sequelruby
+    - sqlalchemy
+    - sqlx
+    - typeorm
+  source: stack-analyser
+
+koa:
+  name: Koa
+  ecosystems: [javascript]
+  functions: [api]
+  detect:
+    packages:
+      npm: ["@opentelemetry/instrumentation-koa", koa]
+  alternative_to:
+    - actix-web
+    - adonisjs
+    - axum
+    - elysiajs
+    - express
+    - fastapi
+    - fastify
+    - flask
+    - honojs
+    - nestjs
+  source: stack-analyser
+
+kysely:
+  name: Kysely
+  ecosystems: [javascript]
+  functions: [orm]
+  detect:
+    packages:
+      npm: [kysely]
+  alternative_to:
+    - dieselrs
+    - doctrinephp
+    - drizzleorm
+    - goent
+    - gorm
+    - knex
+    - prisma
+    - sea-orm
+    - sequelize
+    - sequelruby
+    - sqlalchemy
+    - sqlx
+    - typeorm
+  source: stack-analyser
+
+lexicaleditor:
+  name: Lexical Editor
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: [lexical]
+  source: stack-analyser
+
+lighthouse:
+  name: Lighthouse
+  ecosystems: [javascript]
+  functions: [testing]
+  detect:
+    packages:
+      docker: [femtopixel/google-lighthouse]
+      npm: [lighthouse]
+  source: stack-analyser
+
+litjs:
+  name: Lit
+  ecosystems: [javascript]
+  functions: [frontend]
+  detect:
+    packages:
+      npm: [lit]
+  alternative_to:
+    - angular
+    - emberjs
+    - leptos
+    - preactjs
+    - qwikjs
+    - react
+    - solidjs
+    - sveltejs
+    - vue
+    - yew
+  source: stack-analyser
+
+lordicon:
+  name: Lord Icon
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: ["@lordicon/element", "@lordicon/react", "@lordicon/web"]
+  source: stack-analyser
+
+lucideicons:
+  name: Lucide Icons
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm:
+        - "@iconify-json/lucide"
+        - "@lucide/svelte"
+        - lucide-angular
+        - lucide-react
+        - lucide-react-native
+        - lucide-svelte
+        - lucide-vue-next
+  source: stack-analyser
+
+materialdesignicons:
+  name: Material Design Icons
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: ["@iconify-json/mdi"]
+  source: stack-analyser
+
+materialui:
+  name: Material UI
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: ["@mui/material", "@mui/types"]
+  alternative_to: [antd, arkui, baseui, radixui]
+  source: stack-analyser
+
+meteorjs:
+  name: Meteor
+  ecosystems: [javascript]
+  functions: [backend]
+  detect:
+    packages:
+      npm: [meteor, meteor-node-stubs]
+    files: [.meteor]
+  source: stack-analyser
+
+mintlify:
+  name: Mintlify
+  ecosystems: [javascript]
+  functions: [static-sites]
+  detect:
+    packages:
+      npm: [mintlify]
+    files: [mint.json]
+  alternative_to: [docsify, docusaurus, fumadocs, mkdocs, vitepress]
+  source: stack-analyser
+
+mithriljs:
+  name: Mithril
+  ecosystems: [javascript]
+  functions: [frontend]
+  detect:
+    packages:
+      npm: [mithril]
+  source: stack-analyser
+
+mochajs:
+  name: Mocha
+  ecosystems: [javascript]
+  functions: [testing]
+  detect:
+    packages:
+      npm: [mocha]
+  alternative_to: [jest, phppest, phpunit, pytest, vitest]
+  source: stack-analyser
+
+monacoeditor:
+  name: Monaco Editor
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: ["@monaco-editor/loader", "@monaco-editor/react", monaco-editor]
+  source: stack-analyser
+
+muiicons:
+  name: MUI Icons
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: ["@mui/icons-material"]
+  source: stack-analyser
+
+nestjs:
+  name: NestJS
+  ecosystems: [javascript]
+  functions: [api]
+  detect:
+    packages:
+      npm: ["@nestjs/cli"]
+    files: [nest-cli.json]
+  alternative_to:
+    - actix-web
+    - adonisjs
+    - axum
+    - elysiajs
+    - express
+    - fastapi
+    - fastify
+    - flask
+    - honojs
+    - koa
+  source: stack-analyser
+
+npm:
+  name: npm
+  ecosystems: [javascript]
+  functions: [build-tools]
+  detect:
+    files: [package-lock.json]
+  alternative_to: [pnpm, yarn]
+  source: stack-analyser
+
+nuxtjs:
+  name: Nuxt.js
+  ecosystems: [javascript]
+  functions: [frontend, backend]
+  detect:
+    packages:
+      npm: [nuxt, nuxt-edge, nuxt3]
+    files: [nuxt.config.js]
+  alternative_to: [nextjs, remixrun, sveltekit, tanstackstart]
+  built_on: [vue]
+  source: stack-analyser
+
+nvm:
+  name: nvm
+  ecosystems: [javascript]
+  functions: [build-tools]
+  detect:
+    files: [.nvmrc]
+  source: stack-analyser
+
+nxjs:
+  name: NX
+  ecosystems: [javascript]
+  functions: [build-tools]
+  detect:
+    packages:
+      npm: [nx]
+    files: [nx.json]
+  source: stack-analyser
+
+oxlint:
+  name: OxLint
+  ecosystems: [javascript]
+  functions: [code-quality]
+  detect:
+    packages:
+      npm: [oxlint]
+    files: [.oxlintrc.json]
+  alternative_to: [biomejs, eslint]
+  source: stack-analyser
+
+parceljs:
+  name: Parcel
+  ecosystems: [javascript]
+  functions: [build-tools]
+  detect:
+    packages:
+      npm: ["@parcel/core", parcel]
+  alternative_to: [esbuild, rolldown, rollup, rspack, vite, webpack]
+  source: stack-analyser
+
+phaserjs:
+  name: Phaser
+  ecosystems: [javascript]
+  functions: [game-dev]
+  detect:
+    packages:
+      npm: [phaser]
+  source: stack-analyser
+
+phosphoreicons:
+  name: Phosphor Icons
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm:
+        - "@iconify-json/ph"
+        - "@phosphor-icons/react"
+        - "@phosphor-icons/vue"
+        - "@phosphor-icons/web"
+        - "@phosphor-icons/webcomponents"
+  source: stack-analyser
+
+playwright:
+  name: Playwright
+  ecosystems: [javascript, python]
+  functions: [testing]
+  detect:
+    packages:
+      docker: [mcr.microsoft.com/playwright, playwright, playwright/python]
+      npm: ["@axe-core/playwright", "@playwright/test", "@vitest/browser-playwright", playwright]
+      pypi: [pytest-playwright]
+    files: [playwright.config.ts]
+  alternative_to: [puppeteer, selenium]
+  source: stack-analyser
+
+pnpm:
+  name: pnpm
+  ecosystems: [javascript]
+  functions: [build-tools]
+  detect:
+    files: [pnpm-lock.yaml]
+  alternative_to: [npm, yarn]
+  source: stack-analyser
+
+preactjs:
+  name: Preact
+  ecosystems: [javascript]
+  functions: [frontend]
+  detect:
+    packages:
+      npm: [preact]
+  alternative_to: [angular, emberjs, leptos, litjs, qwikjs, react, solidjs, sveltejs, vue, yew]
+  source: stack-analyser
+
+prettier:
+  name: Prettier
+  ecosystems: [javascript]
+  functions: [code-quality]
+  detect:
+    packages:
+      npm: [prettier]
+    files: [.prettierrc, .prettierignore]
+  source: stack-analyser
+
+prisma:
+  name: Prisma
+  ecosystems: [javascript]
+  functions: [orm]
+  detect:
+    packages:
+      npm: [prisma]
+    files: [schema.prisma]
+  alternative_to:
+    - dieselrs
+    - doctrinephp
+    - drizzleorm
+    - goent
+    - gorm
+    - knex
+    - kysely
+    - sea-orm
+    - sequelize
+    - sequelruby
+    - sqlalchemy
+    - sqlx
+    - typeorm
+  source: stack-analyser
+
+puppeteer:
+  name: Puppeteer
+  ecosystems: [javascript]
+  functions: [testing]
+  detect:
+    packages:
+      docker: [itisfoundation/puppeteer]
+      npm: ["@puppeteer/browser", puppeteer, puppeteer-core]
+  alternative_to: [playwright, selenium]
+  source: stack-analyser
+
+qwikjs:
+  name: Qwik
+  ecosystems: [javascript]
+  functions: [frontend]
+  detect:
+    packages:
+      npm: [builder.io/qwik]
+  alternative_to:
+    - angular
+    - emberjs
+    - leptos
+    - litjs
+    - preactjs
+    - react
+    - solidjs
+    - sveltejs
+    - vue
+    - yew
+  source: stack-analyser
+
+radixicons:
+  name: Radix Icons
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: ["@radix-ui/react-icons"]
+  source: stack-analyser
+
+radixui:
+  name: Radix UI
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: ["@radix-ui/react-context", "@radix-ui/react-label", "@radix-ui/react-slot", radix-ui]
+  alternative_to: [antd, arkui, baseui, materialui]
+  source: stack-analyser
+
+rails:
+  name: Rails
+  ecosystems: [javascript]
+  functions: [backend]
+  detect:
+    packages:
+      npm: [rails]
+  alternative_to: [django, laravel, symfony]
+  source: stack-analyser
+
+reactemail:
+  name: React Email
+  ecosystems: [javascript]
+  functions: [dev-tooling]
+  detect:
+    packages:
+      npm: [react-email]
+  source: stack-analyser
+
+reacticons:
+  name: React Icons
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: [react-icons]
+  source: stack-analyser
+
+reactrouterdom:
+  name: React Router
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: [react-router, react-router-dom]
+  source: stack-analyser
+
+redwoodjs:
+  name: RedwoodJs
+  ecosystems: [javascript]
+  functions: [frontend, backend]
+  detect:
+    packages:
+      npm:
+        - "@defer/redwood"
+        - "@redwoodjs/api"
+        - "@redwoodjs/api-server"
+        - "@redwoodjs/auth"
+        - "@redwoodjs/core"
+        - "@redwoodjs/telemetry"
+        - "@redwoodjs/web"
+        - "@vercel/redwood"
+        - inngest-setup-redwoodjs
+    files: [redwood.toml]
+  built_on: [react]
+  source: stack-analyser
+
+refinedev:
+  name: Refine
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: ["@refinedev/antd", "@refinedev/cli", "@refinedev/core"]
+  source: stack-analyser
+
+rekaui:
+  name: Reka UI
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: [reka-ui]
+  source: stack-analyser
+
+remixicons:
+  name: Remix Icons
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: ["@iconify-json/ri", "@remixicon/react", "@remixicon/vue", remixicon]
+  source: stack-analyser
+
+remixrouter:
+  name: Remix Router
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: ["@remix-run/react", "@remix-run/router"]
+  source: stack-analyser
+
+remixrun:
+  name: Remix
+  ecosystems: [javascript]
+  functions: [frontend, backend]
+  detect:
+    packages:
+      npm: ["@remix-run/node", "@remix-run/serve"]
+  alternative_to: [nextjs, nuxtjs, sveltekit, tanstackstart]
+  built_on: [react]
+  source: stack-analyser
+
+remult:
+  name: Remult
+  ecosystems: [javascript]
+  functions: [backend]
+  detect:
+    packages:
+      npm: [remult]
+  source: stack-analyser
+
+rolldown:
+  name: Rolldown
+  ecosystems: [javascript]
+  functions: [build-tools]
+  detect:
+    packages:
+      npm: [rolldown]
+  alternative_to: [esbuild, parceljs, rollup, rspack, vite, webpack]
+  source: stack-analyser
+
+rollup:
+  name: Rollup
+  ecosystems: [javascript]
+  functions: [build-tools]
+  detect:
+    packages:
+      npm: [rollup]
+  alternative_to: [esbuild, parceljs, rolldown, rspack, vite, webpack]
+  source: stack-analyser
+
+rspack:
+  name: Rspack
+  ecosystems: [javascript]
+  functions: [build-tools]
+  detect:
+    packages:
+      npm: ["@rspack/core", rspack]
+    files: [rspack.config.js]
+  alternative_to: [esbuild, parceljs, rolldown, rollup, vite, webpack]
+  source: stack-analyser
+
+sandpackeditor:
+  name: Sandpack
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: ["@codesandbox/sandpack-react"]
+  source: stack-analyser
+
+shopify-hydrogen:
+  name: Shopify Hydrogen
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: ["@shopify/hydrogen"]
+  built_on: [react]
+  source: stack-analyser
+
+simpleicons:
+  name: Simple Icons
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: ["@iconify/json/simple-icons", "@icons-pack/react-simple-icons", simple-icons]
+  source: stack-analyser
+
+socketio:
+  name: Socket.io
+  ecosystems: [javascript, python]
+  functions: [api]
+  detect:
+    packages:
+      npm: ["@opentelemetry/instrumentation-socket.io", socket.io]
+      pypi: [python-socketio]
+  source: stack-analyser
+
+solidjs:
+  name: Solid js
+  ecosystems: [javascript]
+  functions: [frontend]
+  detect:
+    packages:
+      npm: [solid-js]
+  alternative_to: [angular, emberjs, leptos, litjs, preactjs, qwikjs, react, sveltejs, vue, yew]
+  source: stack-analyser
+
+stenciljs:
+  name: Stencil
+  ecosystems: [javascript]
+  functions: [frontend]
+  detect:
+    packages:
+      npm: ["@stencil/core"]
+  source: stack-analyser
+
+storybook:
+  name: Storybook
+  ecosystems: [javascript]
+  functions: [testing]
+  detect:
+    packages:
+      npm: [storybook]
+    files: [.storybook]
+  source: stack-analyser
+
+superstruct:
+  name: Superstruct
+  ecosystems: [javascript]
+  functions: [backend]
+  detect:
+    packages:
+      npm: [superstruct]
+  alternative_to: [arktype, joijs, pydantic, typebox, valibot, zod]
+  source: stack-analyser
+
+sveltejs:
+  name: Svelte
+  ecosystems: [javascript]
+  functions: [frontend]
+  detect:
+    packages:
+      npm: ["@sveltejs/vite-plugin-svelte", svelte, svelte-check]
+    files: [svelte.config.js]
+  alternative_to: [angular, emberjs, leptos, litjs, preactjs, qwikjs, react, solidjs, vue, yew]
+  source: stack-analyser
+
+sveltekit:
+  name: SvelteKit
+  ecosystems: [javascript]
+  functions: [frontend, backend]
+  detect:
+    packages:
+      npm: ["@sveltejs/kit"]
+  alternative_to: [nextjs, nuxtjs, remixrun, tanstackstart]
+  built_on: [sveltejs]
+  source: stack-analyser
+
+swc:
+  name: SWC
+  ecosystems: [javascript]
+  functions: [build-tools]
+  detect:
+    packages:
+      npm: ["@swc/core"]
+  alternative_to: [babel]
+  source: stack-analyser
+
+tablericons:
+  name: Tabler
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm:
+        - "@iconify-json/tabler"
+        - "@steeze-ui/tabler-icons"
+        - "@tabler/icons"
+        - "@tabler/icons-react"
+        - "@tabler/icons-vue"
+  source: stack-analyser
+
+tailwind:
+  name: Tailwind
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: [tailwindcss]
+    files: [tailwind.config.js]
+  alternative_to: [bootstrap]
+  source: stack-analyser
+
+tanstackrouter:
+  name: TanStack Router
+  ecosystems: [javascript]
+  functions: [ui-components]
+  detect:
+    packages:
+      npm: ["@tanstack/react-router"]
+  source: stack-analyser
+
+tanstackstart:
+  name: Tanstack Start
+  ecosystems: [javascript]
+  functions: [frontend, backend]
+  detect:
+    packages:
+      npm: ["@tanstack/react-start"]
+  alternative_to: [nextjs, nuxtjs, remixrun, sveltekit]
+  built_on: [react]
+  source: stack-analyser
+
+tauri:
+  name: Tauri
+  ecosystems: [javascript, rust]
+  functions: [desktop]
+  detect:
+    packages:
+      cargo: [tauri, tauri-build]
+      npm: ["@tauri-apps/api", "@tauri-apps/cli"]
+    files: [tauri.conf.js]
+  alternative_to: [electron]
+  source: stack-analyser
+
+trpc:
+  name: TRPC
+  ecosystems: [javascript]
+  functions: [api]
+  detect:
+    packages:
+      npm: ["@trpc/client", "@trpc/next", "@trpc/react-query", "@trpc/server"]
+  source: stack-analyser
+
+turborepo:
+  name: Turborepo
+  ecosystems: [javascript]
+  functions: [build-tools]
+  detect:
+    packages:
+      npm: [turbo]
+    files: [turbo.json]
+  source: stack-analyser
+
+typebox:
+  name: TypeBox
+  ecosystems: [javascript]
+  functions: [backend]
+  detect:
+    packages:
+      npm: ["@sinclair/typebox"]
+  alternative_to: [arktype, joijs, pydantic, superstruct, valibot, zod]
+  source: stack-analyser
+
+typeorm:
+  name: TypeORM
+  ecosystems: [javascript]
+  functions: [orm]
+  detect:
+    packages:
+      npm: [typeorm]
+  alternative_to:
+    - dieselrs
+    - doctrinephp
+    - drizzleorm
+    - goent
+    - gorm
+    - knex
+    - kysely
+    - prisma
+    - sea-orm
+    - sequelize
+    - sequelruby
+    - sqlalchemy
+    - sqlx
+  source: stack-analyser
+
+ultracite:
+  name: Ultracite
+  ecosystems: [javascript]
+  functions: [code-quality]
+  detect:
+    packages:
+      npm: [ultracite]
+  source: stack-analyser
+
+umijs:
+  name: UmiJS
+  ecosystems: [javascript]
+  functions: [frontend]
+  detect:
+    packages:
+      npm: ["@umijs/route-utils", umi]
+    files: [.umirc.ts]
+  source: stack-analyser
+
+valibot:
+  name: Valibot
+  ecosystems: [javascript]
+  functions: [backend]
+  detect:
+    packages:
+      npm: [valibot]
+  alternative_to: [arktype, joijs, pydantic, superstruct, typebox, zod]
+  source: stack-analyser
+
+vercel-ai:
+  name: Vercel AI
+  ecosystems: [javascript]
+  functions: [agents]
+  detect:
+    packages:
+      npm: ["@vercel/ai"]
+  alternative_to: [langgraph]
+  source: stack-analyser
+
+vite:
+  name: Vite
+  ecosystems: [javascript]
+  functions: [build-tools]
+  detect:
+    packages:
+      npm: ["@vitejs/plugin-react", "@vitejs/plugin-vue", vite]
+  alternative_to: [esbuild, parceljs, rolldown, rollup, rspack, webpack]
+  source: stack-analyser
+
+vitepress:
+  name: VitePress
+  ecosystems: [javascript]
+  functions: [static-sites]
+  detect:
+    packages:
+      npm: [vitepress]
+    files: [.vitepress]
+  alternative_to: [docsify, docusaurus, fumadocs, mintlify, mkdocs]
+  source: stack-analyser
+
+vitest:
+  name: Vitest
+  ecosystems: [javascript]
+  functions: [testing]
+  detect:
+    packages:
+      npm: [vitest]
+    files: [vitest.config.js, vitest.config.ts]
+  alternative_to: [jest, mochajs, phppest, phpunit, pytest]
+  source: stack-analyser
+
+vuepress:
+  name: VuePress
+  ecosystems: [javascript]
+  functions: [static-sites]
+  detect:
+    packages:
+      npm: ["@vuepress/core", vuepress]
+    files: [.vuepress]
+  source: stack-analyser
+
+webpack:
+  name: Webpack
+  ecosystems: [javascript]
+  functions: [build-tools]
+  detect:
+    packages:
+      npm: [webpack]
+  alternative_to: [esbuild, parceljs, rolldown, rollup, rspack, vite]
+  source: stack-analyser
+
+yarn:
+  name: Yarn
+  ecosystems: [javascript]
+  functions: [build-tools]
+  detect:
+    files: [yarn.lock]
+  alternative_to: [npm, pnpm]
+  source: stack-analyser
+
+zod:
+  name: Zod
+  ecosystems: [javascript]
+  functions: [backend]
+  detect:
+    packages:
+      npm: [zod]
+  alternative_to: [arktype, joijs, pydantic, superstruct, typebox, valibot]
+  source: stack-analyser

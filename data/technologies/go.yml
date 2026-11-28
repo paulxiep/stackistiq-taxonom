@@ -1,0 +1,275 @@
+chromedp:
+  name: chromedp
+  ecosystems: [go]
+  functions: [testing]
+  detect:
+    packages:
+      go: [github.com/chromedp/chromedp, github.com/chromedp/cdproto]
+  alternative_to: [playwright, puppeteer]
+  homepage: https://github.com/chromedp/chromedp
+  source: manual
+
+goose:
+  name: goose (migrations)
+  ecosystems: [go]
+  functions: [database]
+  detect:
+    packages:
+      go: [github.com/pressly/goose/v3]
+  homepage: https://pressly.github.io/goose/
+  source: manual
+
+wazero:
+  name: wazero
+  ecosystems: [go]
+  functions: [webassembly, runtimes]
+  detect:
+    packages:
+      go: [github.com/tetratelabs/wazero]
+  alternative_to: [wasmtime]
+  homepage: https://wazero.io
+  source: manual
+
+# --- Seeded from specfy/stack-analyser (MIT, see NOTICE), frozen 2026-11-28. ---
+# Ordinary entries now: edit them like any other.
+
+apache-thrift:
+  name: Apache Thrift
+  ecosystems: [go, javascript, ruby, rust]
+  functions: [dev-tooling]
+  detect:
+    packages:
+      cargo: [thrift]
+      docker: [apache/thrift]
+      go: [github.com/apache/thrift]
+      npm: [thrift]
+      rubygems: [thrift]
+  source: stack-analyser
+
+goacmelego:
+  name: Lego
+  ecosystems: [go]
+  functions: [dev-tooling]
+  detect:
+    packages:
+      docker: [goacme/lego]
+      go: [github.com/go-acme/lego/v4/cmd/lego]
+    files: [.lego]
+  source: stack-analyser
+
+goent:
+  name: ent.
+  ecosystems: [go]
+  functions: [orm]
+  detect:
+    packages:
+      go: [entgo.io/ent]
+  alternative_to:
+    - dieselrs
+    - doctrinephp
+    - drizzleorm
+    - gorm
+    - knex
+    - kysely
+    - prisma
+    - sea-orm
+    - sequelize
+    - sequelruby
+    - sqlalchemy
+    - sqlx
+    - typeorm
+  source: stack-analyser
+
+goenv:
+  name: goenv
+  ecosystems: [go]
+  functions: [build-tools]
+  detect:
+    files: [.go-version]
+  source: stack-analyser
+
+golangcilint:
+  name: GolangCI Lint
+  ecosystems: [go]
+  functions: [code-quality]
+  detect:
+    packages:
+      docker: [golangci/golangci-lint]
+      go: [github.com/golangci/golangci-lint]
+    files: [.golangcit.yml]
+  source: stack-analyser
+
+gorm:
+  name: GORM
+  ecosystems: [go]
+  functions: [orm]
+  detect:
+    packages:
+      go: [gorm.io/gorm]
+  alternative_to:
+    - dieselrs
+    - doctrinephp
+    - drizzleorm
+    - goent
+    - knex
+    - kysely
+    - prisma
+    - sea-orm
+    - sequelize
+    - sequelruby
+    - sqlalchemy
+    - sqlx
+    - typeorm
+  source: stack-analyser
+
+jsonschema:
+  name: JSON Schema
+  ecosystems: [go, javascript, php, python, ruby, rust]
+  functions: [backend]
+  detect:
+    packages:
+      cargo: [jsonschema]
+      composer: [justinrainbow/json-schema, opis/json-schema]
+      go: [github.com/invopop/jsonschema, github.com/santhosh-tekuri/jsonschema/v6]
+      npm:
+        - "@types/json-schema"
+        - ajv
+        - ajv-formats
+        - json-schema
+        - json-schema-to-typescript
+        - jsonschema
+        - ts-json-schema-generator
+      pypi: [datamodel-code-generator, jsonschema]
+      rubygems: [json-schema]
+  source: stack-analyser
+
+k6:
+  name: Grafana K6
+  ecosystems: [go, javascript]
+  functions: [testing]
+  detect:
+    packages:
+      docker: [grafana/k6]
+      go: [go.k6.io/xk6/cmd/xk6ver]
+      npm: [k6]
+  source: stack-analyser
+
+mailhog:
+  name: Mailhog
+  ecosystems: [go]
+  functions: [dev-tooling]
+  detect:
+    packages:
+      docker: [mailhog/mailhog]
+      go: [github.com/mailhog/MailHog]
+  source: stack-analyser
+
+mcp:
+  name: MCP
+  ecosystems: [go, javascript, python, ruby, rust]
+  functions: [agents]
+  detect:
+    packages:
+      cargo: [rmcp]
+      go: [github.com/modelcontextprotocol/go-sdk]
+      npm: ["@modelcontextprotocol/sdk"]
+      pypi: [fastmcp, mcp]
+      rubygems: [mcp]
+  source: stack-analyser
+
+openapi:
+  name: OpenAPI
+  ecosystems: [go, javascript, php, python, ruby, rust, jvm]
+  functions: [dev-tooling]
+  detect:
+    packages:
+      maven: [com.softwaremill.sttp.tapir:tapir-openapi-docs, "com.softwaremill.sttp.apispec:openapi-*"]
+      cargo: [openapi]
+      composer: [swagger-api/swagger-ui]
+      go: [github.com/go-openapi/runtime, github.com/go-openapi/swag]
+      npm:
+        - "@apidevtools/swagger-parser"
+        - "@asteasolutions/zod-to-openapi"
+        - openapi-types
+        - openapi-typescript
+        - openapi3-ts
+      pypi: [openapi]
+      rubygems: [openapi_parser]
+    files: [openapi.yaml, openapi.json, openapi.yml]
+  source: stack-analyser
+
+selenium:
+  name: Selenium
+  ecosystems: [go, javascript, php, python, ruby, rust]
+  functions: [testing]
+  detect:
+    packages:
+      cargo: [selenium-rs, thirtyfour]
+      composer:
+        - behat/mink-selenium2-driver
+        - instaclick/php-webdriver
+        - php-webdriver/webdriver
+        - phpunit/phpunit-selenium
+        - se/selenium-server-standalone
+        - symfony/panther
+      docker:
+        - selenium/base
+        - selenium/hub
+        - selenium/node-chrome
+        - selenium/node-chrome-debug
+        - selenium/node-edge
+        - selenium/node-firefox
+        - selenium/node-firefox-debug
+        - selenium/node-opera
+        - selenium/standalone-chrome
+        - selenium/standalone-chrome-debug
+        - selenium/standalone-firefox
+        - selenium/standalone-firefox-debug
+      go: [github.com/tebeka/selenium]
+      npm:
+        - "@wdio/selenium-standalone-service"
+        - selenium
+        - selenium-webdriver
+        - webdriver-js-extender
+      pypi: [selenium]
+      rubygems: [capybara-selenium, selenium, selenium-client, selenium-webdriver]
+  alternative_to: [playwright, puppeteer]
+  source: stack-analyser
+
+sqlite:
+  name: SQLite
+  ecosystems: [go, javascript, ruby, rust]
+  functions: [database]
+  detect:
+    packages:
+      cargo: [libsqlite3-sys, rusqlite, sqlite]
+      go: [github.com/mattn/go-sqlite3, modernc.org/sqlite]
+      npm: [better-sqlite3, sqlite, sqlite3]
+      rubygems: [sqlite3]
+    files: [schema.sqlite]
+  source: stack-analyser
+
+tensorflow:
+  name: Tensorflow
+  ecosystems: [go, javascript, python]
+  functions: [ml]
+  detect:
+    packages:
+      docker: [tensorflow/tensorflow]
+      go: [github.com/wamuir/graft/tensorflow]
+      npm: ["@tensorflow/tfjs", "@tensorflow/tfjs-core", face-api.js]
+      pypi: [tensorflow]
+  alternative_to: [paddlepaddle, pytorch]
+  source: stack-analyser
+
+hcl:
+  name: HCL
+  ecosystems: [go, rust, python]
+  functions: [iac]
+  detect:
+    packages:
+      go: [github.com/hashicorp/hcl/v2, github.com/hashicorp/hcl, github.com/zclconf/go-cty]
+      cargo: [hcl-rs]
+      pypi: [python-hcl2]
+  homepage: https://github.com/hashicorp/hcl
+  source: manual

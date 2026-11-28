@@ -1,0 +1,489 @@
+actix-web:
+  name: Actix Web
+  ecosystems: [rust]
+  functions: [api]
+  detect:
+    packages:
+      cargo: [actix-web]
+    imports: [actix_web]
+  alternative_to: [axum]
+  built_on: [tokio]
+  homepage: https://actix.rs
+  source: manual
+
+axum:
+  name: Axum
+  ecosystems: [rust]
+  functions: [api]
+  detect:
+    packages:
+      cargo: [axum]
+    imports: [axum]
+  alternative_to: [fastapi, flask, express]
+  built_on: [tokio]
+  homepage: https://github.com/tokio-rs/axum
+  source: manual
+
+bevy:
+  name: Bevy
+  ecosystems: [rust]
+  functions: [game-dev]
+  detect:
+    packages:
+      cargo: [bevy]
+    imports: [bevy]
+  homepage: https://bevyengine.org
+  source: manual
+
+clap:
+  name: clap
+  ecosystems: [rust]
+  functions: [cli]
+  detect:
+    packages:
+      cargo: [clap]
+    imports: [clap]
+  homepage: https://github.com/clap-rs/clap
+  source: manual
+
+# Embedded vector database: core in Rust with first-class Python and TypeScript packages.
+# Filed under whichever ecosystem it is used from.
+lancedb:
+  name: LanceDB
+  ecosystems: [rust, python, javascript]
+  functions: [vector-search]
+  detect:
+    packages:
+      cargo: [lancedb]
+      pypi: [lancedb]
+      npm: ["@lancedb/lancedb", vectordb]
+    imports: [lancedb]
+  homepage: https://lancedb.com
+  source: manual
+
+tokio:
+  name: Tokio
+  ecosystems: [rust]
+  functions: [concurrency]
+  detect:
+    packages:
+      cargo: [tokio, tokio-util]
+    imports: [tokio]
+  homepage: https://tokio.rs
+  source: manual
+
+# --- Added from real-world scans (2026-11-28) ---
+
+crossbeam:
+  name: Crossbeam
+  ecosystems: [rust]
+  functions: [concurrency]
+  detect:
+    packages:
+      cargo: [crossbeam, crossbeam-channel, crossbeam-utils, crossbeam-deque]
+    imports: [crossbeam, crossbeam_channel]
+  homepage: https://github.com/crossbeam-rs/crossbeam
+  source: manual
+
+crossterm:
+  name: crossterm
+  ecosystems: [rust]
+  functions: [cli]
+  detect:
+    packages:
+      cargo: [crossterm]
+    imports: [crossterm]
+  homepage: https://github.com/crossterm-rs/crossterm
+  source: manual
+
+leptos:
+  name: Leptos
+  ecosystems: [rust]
+  functions: [frontend]
+  detect:
+    packages:
+      cargo: [leptos]
+    imports: [leptos]
+  alternative_to: [yew, react, vue]
+  built_on: [wasm-bindgen]
+  homepage: https://leptos.dev
+  source: manual
+
+proptest:
+  name: proptest
+  ecosystems: [rust]
+  functions: [testing]
+  detect:
+    packages:
+      cargo: [proptest]
+    imports: [proptest]
+  homepage: https://github.com/proptest-rs/proptest
+  source: manual
+
+ratatui:
+  name: Ratatui
+  aliases: [tui-rs]
+  ecosystems: [rust]
+  functions: [cli]
+  detect:
+    packages:
+      cargo: [ratatui, tui]
+    imports: [ratatui, tui]
+  built_on: [crossterm]
+  homepage: https://ratatui.rs
+  source: manual
+
+rayon:
+  name: Rayon
+  ecosystems: [rust]
+  functions: [concurrency]
+  detect:
+    packages:
+      cargo: [rayon]
+    imports: [rayon]
+  homepage: https://github.com/rayon-rs/rayon
+  source: manual
+
+rig:
+  name: Rig
+  ecosystems: [rust]
+  functions: [agents]
+  detect:
+    packages:
+      cargo: [rig-core]
+    imports: [rig]
+  alternative_to: [langchain, langgraph]
+  homepage: https://rig.rs
+  source: manual
+
+sea-orm:
+  name: SeaORM
+  ecosystems: [rust]
+  functions: [orm]
+  detect:
+    packages:
+      cargo: [sea-orm]
+    imports: [sea_orm]
+  alternative_to: [sqlx]
+  homepage: https://www.sea-ql.org/SeaORM/
+  source: manual
+
+sqlx:
+  name: SQLx
+  ecosystems: [rust]
+  functions: [orm]
+  detect:
+    packages:
+      cargo: [sqlx]
+    imports: [sqlx]
+  built_on: [tokio]
+  homepage: https://github.com/launchbadge/sqlx
+  source: manual
+
+tower:
+  name: Tower
+  ecosystems: [rust]
+  functions: [api]
+  detect:
+    packages:
+      cargo: [tower, tower-http]
+    imports: [tower, tower_http]
+  homepage: https://github.com/tower-rs/tower
+  source: manual
+
+tracing:
+  name: tracing
+  ecosystems: [rust]
+  functions: [observability]
+  detect:
+    packages:
+      cargo: [tracing, tracing-subscriber]
+    imports: [tracing, tracing_subscriber]
+  homepage: https://github.com/tokio-rs/tracing
+  source: manual
+
+tungstenite:
+  name: Tungstenite (WebSockets)
+  ecosystems: [rust]
+  functions: [api]
+  detect:
+    packages:
+      cargo: [tungstenite, tokio-tungstenite]
+    imports: [tungstenite, tokio_tungstenite]
+  homepage: https://github.com/snapview/tungstenite-rs
+  source: manual
+
+wasm-bindgen:
+  name: wasm-bindgen
+  ecosystems: [rust]
+  functions: [webassembly]
+  detect:
+    packages:
+      cargo: [wasm-bindgen, wasm-bindgen-futures]
+    imports: [wasm_bindgen, wasm_bindgen_futures]
+  homepage: https://github.com/rustwasm/wasm-bindgen
+  source: manual
+
+wasmtime:
+  name: Wasmtime
+  ecosystems: [rust, python]
+  functions: [webassembly, runtimes]
+  detect:
+    packages:
+      cargo: [wasmtime]
+      pypi: [wasmtime]
+    imports: [wasmtime]
+  homepage: https://wasmtime.dev
+  source: manual
+
+yew:
+  name: Yew
+  ecosystems: [rust]
+  functions: [frontend]
+  detect:
+    packages:
+      cargo: [yew]
+    imports: [yew]
+  built_on: [wasm-bindgen]
+  homepage: https://yew.rs
+  source: manual
+
+criterion:
+  name: Criterion.rs
+  ecosystems: [rust]
+  functions: [testing]
+  detect:
+    packages:
+      cargo: [criterion]
+  homepage: https://github.com/bheisler/criterion.rs
+  source: manual
+
+glam:
+  name: glam
+  ecosystems: [rust]
+  functions: [game-dev]
+  detect:
+    packages:
+      cargo: [glam]
+    imports: [glam]
+  homepage: https://github.com/bitshifter/glam-rs
+  source: manual
+
+gltf:
+  name: glTF
+  ecosystems: [rust]
+  functions: [graphics]
+  detect:
+    packages:
+      cargo: [gltf]
+  homepage: https://github.com/gltf-rs/gltf
+  source: manual
+
+hyper:
+  name: hyper
+  ecosystems: [rust]
+  functions: [api]
+  detect:
+    packages:
+      cargo: [hyper, hyper-util]
+    imports: [hyper]
+  built_on: [tokio]
+  homepage: https://hyper.rs
+  source: manual
+
+image-rs:
+  name: image (Rust)
+  ecosystems: [rust]
+  functions: [graphics]
+  detect:
+    packages:
+      cargo: [image]
+  homepage: https://github.com/image-rs/image
+  source: manual
+
+landlock:
+  name: Landlock / seccomp sandboxing
+  ecosystems: [rust]
+  functions: [security]
+  detect:
+    packages:
+      cargo: [landlock, seccompiler, seccomp]
+  homepage: https://landlock.io
+  source: manual
+
+nalgebra:
+  name: nalgebra
+  ecosystems: [rust]
+  functions: [data]
+  detect:
+    packages:
+      cargo: [nalgebra]
+  alternative_to: [ndarray]
+  homepage: https://nalgebra.org
+  source: manual
+
+napi-rs:
+  name: napi-rs
+  ecosystems: [rust, javascript]
+  functions: [interop]
+  detect:
+    packages:
+      cargo: [napi, napi-derive, napi-build]
+      npm: ["@napi-rs/cli"]
+  homepage: https://napi.rs
+  source: manual
+
+ndarray:
+  name: ndarray
+  ecosystems: [rust]
+  functions: [data]
+  detect:
+    packages:
+      cargo: [ndarray, ndarray-npy]
+  alternative_to: [numpy]
+  homepage: https://github.com/rust-ndarray/ndarray
+  source: manual
+
+pdfium:
+  name: PDFium
+  ecosystems: [rust]
+  functions: [documents]
+  detect:
+    packages:
+      cargo: [pdfium-render]
+  alternative_to: [pymupdf, pdfjs]
+  homepage: https://pdfium.googlesource.com/pdfium/
+  source: manual
+
+pyo3:
+  name: PyO3
+  ecosystems: [rust, python]
+  functions: [interop]
+  detect:
+    packages:
+      cargo: [pyo3, numpy]
+      pypi: [maturin]
+    files: [maturin.toml]
+  homepage: https://pyo3.rs
+  source: manual
+
+reqwest:
+  name: reqwest
+  ecosystems: [rust]
+  functions: [backend]
+  detect:
+    packages:
+      cargo: [reqwest]
+    imports: [reqwest]
+  alternative_to: [ureq]
+  homepage: https://github.com/seanmonstar/reqwest
+  source: manual
+
+resvg:
+  name: resvg
+  ecosystems: [rust, javascript]
+  functions: [graphics]
+  detect:
+    packages:
+      cargo: [resvg]
+      npm: ["@resvg/resvg-js", "@resvg/resvg-wasm"]
+  homepage: https://github.com/linebender/resvg
+  source: manual
+
+rustcrypto:
+  name: RustCrypto
+  ecosystems: [rust]
+  functions: [security]
+  detect:
+    packages:
+      cargo: [chacha20poly1305, ed25519-dalek, rsa, aes-gcm, x25519-dalek, argon2]
+  alternative_to: [noble-crypto]
+  homepage: https://github.com/RustCrypto
+  source: manual
+
+rustls:
+  name: rustls
+  ecosystems: [rust]
+  functions: [security]
+  detect:
+    packages:
+      cargo: [rustls, tokio-rustls, rustls-pki-types]
+  homepage: https://github.com/rustls/rustls
+  source: manual
+
+tract:
+  name: tract
+  ecosystems: [rust]
+  functions: [ml]
+  detect:
+    packages:
+      cargo: [tract-onnx, tract-core, tract-nnef]
+  alternative_to: [onnx-runtime]
+  homepage: https://github.com/sonos/tract
+  source: manual
+
+ts-rs:
+  name: ts-rs
+  ecosystems: [rust]
+  functions: [interop]
+  detect:
+    packages:
+      cargo: [ts-rs, specta]
+  homepage: https://github.com/Aleph-Alpha/ts-rs
+  source: manual
+
+ureq:
+  name: ureq
+  ecosystems: [rust]
+  functions: [backend]
+  detect:
+    packages:
+      cargo: [ureq]
+  homepage: https://github.com/algesten/ureq
+  source: manual
+
+wgpu:
+  name: wgpu
+  ecosystems: [rust]
+  functions: [graphics]
+  detect:
+    packages:
+      cargo: [wgpu, naga, spirv]
+    imports: [wgpu]
+  homepage: https://wgpu.rs
+  source: manual
+
+# --- Seeded from specfy/stack-analyser (MIT, see NOTICE), frozen 2026-11-28. ---
+# Ordinary entries now: edit them like any other.
+
+dieselrs:
+  name: Diesel
+  ecosystems: [rust]
+  functions: [orm]
+  detect:
+    packages:
+      cargo: [diesel]
+  alternative_to:
+    - doctrinephp
+    - drizzleorm
+    - goent
+    - gorm
+    - knex
+    - kysely
+    - prisma
+    - sea-orm
+    - sequelize
+    - sequelruby
+    - sqlalchemy
+    - sqlx
+    - typeorm
+  source: stack-analyser
+
+dioxus:
+  name: Dioxus
+  ecosystems: [rust]
+  functions: [frontend, desktop]
+  detect:
+    packages:
+      cargo: [dioxus, dioxus-cli]
+  source: stack-analyser

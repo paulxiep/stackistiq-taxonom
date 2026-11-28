@@ -1,0 +1,213 @@
+# JVM ecosystem (Java / Kotlin / Scala), detected via Maven coordinates (group:artifact).
+
+android:
+  name: Android
+  ecosystems: [jvm]
+  functions: [mobile]
+  detect:
+    packages:
+      maven: [com.android.tools.build:gradle, androidx.appcompat:appcompat, androidx.core:core-ktx, androidx.core:core-splashscreen, androidx.coordinatorlayout:coordinatorlayout, androidx.activity:activity-compose]
+      docker: [cirruslabs/android-sdk]
+  homepage: https://developer.android.com
+  source: manual
+
+junit:
+  name: JUnit
+  ecosystems: [jvm]
+  functions: [testing]
+  detect:
+    packages:
+      maven: [junit:junit, org.junit.jupiter:junit-jupiter, org.junit.jupiter:junit-jupiter-api]
+  homepage: https://junit.org
+  source: manual
+
+sbt:
+  name: sbt (Scala)
+  ecosystems: [jvm]
+  functions: [build-tools]
+  detect:
+    packages:
+      docker: [sbtscala/scala-sbt]
+    files: [build.sbt]
+  homepage: https://www.scala-sbt.org
+  source: manual
+
+akka:
+  name: Akka
+  ecosystems: [jvm]
+  functions: [concurrency]
+  detect:
+    packages:
+      maven: ["com.typesafe.akka:akka-*"]
+  alternative_to: [pekko]
+  homepage: https://akka.io
+  source: manual
+
+cats-effect:
+  name: Cats Effect
+  ecosystems: [jvm]
+  functions: [concurrency]
+  detect:
+    packages:
+      maven: ["org.typelevel:cats-effect*"]
+  alternative_to: [zio]
+  homepage: https://typelevel.org/cats-effect/
+  source: manual
+
+circe:
+  name: Circe
+  ecosystems: [jvm]
+  functions: [backend]
+  detect:
+    packages:
+      maven: ["io.circe:circe-*"]
+  homepage: https://circe.github.io/circe/
+  source: manual
+
+doobie:
+  name: Doobie
+  ecosystems: [jvm]
+  functions: [orm]
+  detect:
+    packages:
+      maven: ["org.tpolecat:doobie-*"]
+  built_on: [cats-effect]
+  homepage: https://typelevel.org/doobie/
+  source: manual
+
+fs2:
+  name: fs2
+  ecosystems: [jvm]
+  functions: [concurrency]
+  detect:
+    packages:
+      maven: ["co.fs2:fs2-*"]
+  built_on: [cats-effect]
+  homepage: https://fs2.io
+  source: manual
+
+hikaricp:
+  name: HikariCP
+  ecosystems: [jvm]
+  functions: [database]
+  detect:
+    packages:
+      maven: [com.zaxxer:hikaricp, "org.tpolecat:doobie-hikari"]
+  homepage: https://github.com/brettwooldridge/HikariCP
+  source: manual
+
+http4s:
+  name: http4s
+  ecosystems: [jvm]
+  functions: [api]
+  detect:
+    packages:
+      maven: ["org.http4s:http4s-*"]
+  built_on: [cats-effect, fs2]
+  alternative_to: [play-framework, axum, fastapi, express]
+  homepage: https://http4s.org
+  source: manual
+
+munit:
+  name: MUnit
+  ecosystems: [jvm]
+  functions: [testing]
+  detect:
+    packages:
+      maven: [org.scalameta:munit, "org.typelevel:munit-cats-effect*"]
+  alternative_to: [scalatest, junit]
+  homepage: https://scalameta.org/munit/
+  source: manual
+
+pekko:
+  name: Apache Pekko
+  ecosystems: [jvm]
+  functions: [concurrency]
+  detect:
+    packages:
+      maven: ["org.apache.pekko:pekko-*"]
+  homepage: https://pekko.apache.org
+  source: manual
+
+play-framework:
+  name: Play Framework
+  ecosystems: [jvm]
+  functions: [api]
+  detect:
+    packages:
+      maven: ["org.playframework:play*", "com.typesafe.play:play*"]
+  homepage: https://www.playframework.com
+  source: manual
+
+sbt-native-packager:
+  name: sbt-native-packager
+  ecosystems: [jvm]
+  functions: [build-tools]
+  detect:
+    packages:
+      maven: [com.github.sbt:sbt-native-packager, com.typesafe.sbt:sbt-native-packager]
+  homepage: https://github.com/sbt/sbt-native-packager
+  source: manual
+
+scalafmt:
+  name: scalafmt
+  ecosystems: [jvm]
+  functions: [code-quality]
+  detect:
+    packages:
+      maven: [org.scalameta:sbt-scalafmt]
+    files: [.scalafmt.conf]
+  homepage: https://scalameta.org/scalafmt/
+  source: manual
+
+scalatest:
+  name: ScalaTest
+  ecosystems: [jvm]
+  functions: [testing]
+  detect:
+    packages:
+      maven: ["org.scalatest:scalatest*"]
+  homepage: https://www.scalatest.org
+  source: manual
+
+tapir:
+  name: Tapir
+  ecosystems: [jvm]
+  functions: [api]
+  detect:
+    packages:
+      maven: ["com.softwaremill.sttp.tapir:tapir-*"]
+  homepage: https://tapir.softwaremill.com
+  source: manual
+
+zio:
+  name: ZIO
+  ecosystems: [jvm]
+  functions: [concurrency]
+  detect:
+    packages:
+      maven: ["dev.zio:zio*"]
+  homepage: https://zio.dev
+  source: manual
+
+bouncy-castle:
+  name: Bouncy Castle
+  ecosystems: [jvm]
+  functions: [security]
+  detect:
+    packages:
+      maven: ["org.bouncycastle:*"]
+  homepage: https://www.bouncycastle.org
+  source: manual
+
+tink:
+  name: Tink
+  ecosystems: [jvm, go, python]
+  functions: [security]
+  detect:
+    packages:
+      maven: [com.google.crypto.tink:tink]
+      go: [github.com/tink-crypto/tink-go/v2]
+      pypi: [tink]
+  homepage: https://developers.google.com/tink
+  source: manual

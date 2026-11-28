@@ -1,0 +1,103 @@
+# --- Seeded from specfy/stack-analyser (MIT, see NOTICE), frozen 2026-11-28. ---
+# Ordinary entries now: edit them like any other.
+
+doctrinephp:
+  name: Doctrine
+  ecosystems: [php]
+  functions: [orm]
+  detect:
+    packages:
+      composer: [doctrine/orm]
+  alternative_to:
+    - dieselrs
+    - drizzleorm
+    - goent
+    - gorm
+    - knex
+    - kysely
+    - prisma
+    - sea-orm
+    - sequelize
+    - sequelruby
+    - sqlalchemy
+    - sqlx
+    - typeorm
+  source: stack-analyser
+
+laravel:
+  name: Laravel
+  ecosystems: [php]
+  functions: [backend]
+  detect:
+    packages:
+      composer: [laravel/framework]
+    files: [artisan]
+  alternative_to: [django, rails, symfony]
+  source: stack-analyser
+
+phpenv:
+  name: phpenv
+  ecosystems: [php]
+  functions: [build-tools]
+  detect:
+    files: [.php-version]
+  source: stack-analyser
+
+phppest:
+  name: PHP Pest
+  ecosystems: [php]
+  functions: [testing]
+  detect:
+    packages:
+      composer: [pestphp/pest]
+  alternative_to: [jest, mochajs, phpunit, pytest, vitest]
+  source: stack-analyser
+
+phpstan:
+  name: PHPStan
+  ecosystems: [php]
+  functions: [code-quality]
+  detect:
+    packages:
+      composer: [phpstan/phpstan]
+    files: [phpstan.neon]
+  source: stack-analyser
+
+phpunit:
+  name: PHPUnit
+  ecosystems: [php]
+  functions: [testing]
+  detect:
+    packages:
+      composer: [phpunit/phpunit]
+    files: [phpunit.xml.dist]
+  alternative_to: [jest, mochajs, phppest, pytest, vitest]
+  source: stack-analyser
+
+symfony:
+  name: Symfony
+  ecosystems: [php]
+  functions: [backend]
+  detect:
+    packages:
+      composer: [symfony/symfony]
+  alternative_to: [django, laravel, rails]
+  source: stack-analyser
+
+twigphp:
+  name: Twig
+  ecosystems: [php]
+  functions: [dev-tooling]
+  detect:
+    packages:
+      composer: [twig/twig]
+  source: stack-analyser
+
+yii2:
+  name: Yii2
+  ecosystems: [php]
+  functions: [backend]
+  detect:
+    packages:
+      composer: [yiisoft/yii2]
+  source: stack-analyser
