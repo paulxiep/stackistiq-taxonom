@@ -1,0 +1,146 @@
+{
+  "$schema": "../schema/artifact.schema.json",
+  "artifact_version": "0.1",
+  "taxonom_version": "0.1.0",
+  "generated_at": "2026-11-28T12:00:00Z",
+  "generator": { "name": "stackistiq-extract", "version": "0.0.0-example" },
+  "subject": { "label": "Example portfolio (hypothetical)" },
+  "projects": [
+    {
+      "id": "atlas-api",
+      "name": "atlas-api",
+      "fingerprint": { "kind": "git-root-commit", "value": "3f1c9a7e5b2d4c6a8e0f1b3d5c7e9a1b2c4d6e8f" }
+    },
+    {
+      "id": "voxel-sandbox",
+      "name": "voxel-sandbox",
+      "fingerprint": { "kind": "git-root-commit", "value": "a7d2e4f6b8c0a1e3d5f7b9c1e3a5d7f9b1c3e5a7" }
+    },
+    {
+      "id": "data-notebooks",
+      "name": "data-notebooks",
+      "fingerprint": { "kind": "path-hash", "value": "5e8b1d4f7a0c3e6b9d2f5a8c1e4b7d0a" }
+    },
+    {
+      "id": "project-4",
+      "name": "Project 4",
+      "anonymised": true,
+      "fingerprint": { "kind": "git-root-commit", "value": "c4e6a8b0d2f4c6e8a0b2d4f6a8c0e2b4d6f8a0c2" }
+    }
+  ],
+  "entries": [
+    {
+      "technology": "axum",
+      "ecosystem": "rust",
+      "function": "api",
+      "projects": ["atlas-api"],
+      "evidence": [
+        { "project": "atlas-api", "kind": "package", "ref": "Cargo.toml#dependencies.axum" },
+        { "project": "atlas-api", "kind": "import", "ref": "src/routes/mod.rs" }
+      ],
+      "confidence": "high",
+      "source": "detected"
+    },
+    {
+      "technology": "tokio",
+      "ecosystem": "rust",
+      "function": "concurrency",
+      "projects": ["atlas-api"],
+      "evidence": [
+        { "project": "atlas-api", "kind": "package", "ref": "Cargo.toml#dependencies.tokio" }
+      ],
+      "confidence": "high",
+      "source": "detected"
+    },
+    {
+      "technology": "bevy",
+      "ecosystem": "rust",
+      "function": "game-dev",
+      "projects": ["voxel-sandbox"],
+      "evidence": [
+        { "project": "voxel-sandbox", "kind": "package", "ref": "Cargo.toml#dependencies.bevy" }
+      ],
+      "confidence": "high",
+      "source": "detected"
+    },
+    {
+      "technology": "fastapi",
+      "ecosystem": "python",
+      "function": "api",
+      "projects": ["data-notebooks"],
+      "evidence": [
+        { "project": "data-notebooks", "kind": "package", "ref": "pyproject.toml#project.dependencies.fastapi" }
+      ],
+      "confidence": "high",
+      "source": "detected"
+    },
+    {
+      "technology": "polars",
+      "ecosystem": "python",
+      "function": "dataframes",
+      "projects": ["data-notebooks"],
+      "evidence": [
+        { "project": "data-notebooks", "kind": "package", "ref": "pyproject.toml#project.dependencies.polars" },
+        { "project": "data-notebooks", "kind": "import", "ref": "pipelines/ingest.py" }
+      ],
+      "confidence": "high",
+      "source": "detected"
+    },
+    {
+      "technology": "nextjs",
+      "ecosystem": "javascript",
+      "function": "frontend",
+      "projects": ["project-4"],
+      "evidence": [
+        { "project": "project-4", "kind": "package", "ref": "package.json#dependencies.next" }
+      ],
+      "confidence": "high",
+      "source": "detected"
+    },
+    {
+      "technology": "react",
+      "ecosystem": "javascript",
+      "function": "frontend",
+      "projects": ["project-4"],
+      "evidence": [
+        { "project": "project-4", "kind": "inferred", "ref": "built_on:nextjs" }
+      ],
+      "confidence": "medium",
+      "source": "built_on"
+    },
+    {
+      "technology": "threejs",
+      "ecosystem": "javascript",
+      "function": "graphics",
+      "projects": ["project-4"],
+      "evidence": [
+        { "project": "project-4", "kind": "package", "ref": "package.json#dependencies.three" }
+      ],
+      "confidence": "high",
+      "source": "detected"
+    },
+    {
+      "technology": "postgresql",
+      "ecosystem": "shared",
+      "function": "database",
+      "projects": ["atlas-api", "data-notebooks"],
+      "evidence": [
+        { "project": "atlas-api", "kind": "package", "ref": "compose.yaml#services.db.image" },
+        { "project": "data-notebooks", "kind": "package", "ref": "pyproject.toml#project.dependencies.asyncpg" }
+      ],
+      "confidence": "high",
+      "source": "detected"
+    },
+    {
+      "technology": "docker",
+      "ecosystem": "shared",
+      "function": "containers",
+      "projects": ["atlas-api"],
+      "evidence": [
+        { "project": "atlas-api", "kind": "file", "ref": "Dockerfile" }
+      ],
+      "confidence": "high",
+      "source": "detected"
+    }
+  ]
+}

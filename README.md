@@ -2,7 +2,7 @@
 
 **A common language for professional experience.**
 
-Taxonom is the open taxonomy behind Stackistiq. It describes technologies, the ecosystems they belong to, what they're used for, and how they relate to each other. It's pure data: YAML that people can read, and a JSON bundle that any tool can load.
+Taxonom is the open taxonomy behind Stackistiq. It describes technologies, the ecosystems they belong to, what they're used for, and how they relate to each other. The taxonomy is pure data: YAML that people can read, and a JSON bundle that any tool can load.
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Status: proof of concept](https://img.shields.io/badge/status-proof%20of%20concept-orange.svg)
@@ -29,8 +29,8 @@ Stackistiq is experience intelligence for both sides of the hiring pipeline: **f
 
 | Part | What it does |
 |---|---|
-| **Taxonom** (this repo) | The shared vocabulary: technologies, ecosystems, functions, relations |
-| [Extrait](https://github.com/paulxiep/stackistiq-extrait) | An agent skill that reads your local projects and writes your stack matrix (`stackistiq.json`) plus an embeddable SVG |
+| **Taxonom** | The shared vocabulary: technologies, ecosystems, functions, relations |
+| [**stackistiq-extract**](#the-stackistiq-extract-skill) | An agent skill that reads your local projects and writes your stack matrix (`stackistiq.json`) plus an embeddable SVG |
 
 ## The matrix
 
@@ -89,9 +89,67 @@ lancedb:
 
 ## Using the data
 
-You don't need any of the tooling to use Taxonom. Read **`dist/taxonom.json`**: a single file with `taxonom_version`, `domains`, `languages`, `ecosystems`, `functions`, `technologies` and `vendor`. Relations are already mirrored, and it validates against the schemas in `schema/`.
+You don't need any of the tooling to use Taxonom. Read **`stackistiq-extract/taxonom.json`**: a single file with `taxonom_version`, `domains`, `languages`, `ecosystems`, `functions`, `technologies` and `vendor`. Relations are already mirrored, and it validates against the schemas in `schema/`.
 
 Pin a version. Every Stackistiq artifact records the `taxonom_version` it was built with.
+
+## The stackistiq-extract skill
+
+**Different stacks. Shared experience.**
+
+stackistiq-extract is an agent skill that reads your local projects and writes your **stack matrix**: a portable artifact (`stackistiq.json`) showing which technologies you've used, in which ecosystem, and for what. Every entry carries evidence, and everything runs on your machine.
+
+### What you get
+
+```
+                     JavaScript / TypeScript   Python    Rust      Shared
+Backend              —                         FastAPI   Axum      —
+Frontend             Next.js, React*           —         —         —
+Data                 —                         Polars    —         —
+Databases            —                         DuckDB    LanceDB   PostgreSQL
+Infrastructure       —                         —         —         Docker
+                                                         * inferred from Next.js
+```
+
+FastAPI and Axum share a row: different stacks, shared experience. Behind every cell is evidence, such as `Cargo.toml#dependencies.axum` or `src/routes/mod.rs`, so the matrix can be checked rather than just believed.
+
+### Quick start
+
+1. **Install the skill.** Copy the `stackistiq-extract/` folder into your agent's skills directory (for Claude Code, `~/.claude/skills/stackistiq-extract/`).
+2. **Ask your agent** something like *"Map my stack from ~/code and ~/work/api"*. It runs the scanner, reviews the results with you, and writes `stackistiq.json`.
+3. **Embed it.** The skill also renders `stackistiq.svg`, which follows the viewer's light or dark theme. Commit it next to your profile README and paste the Markdown embed from `stackistiq.md`.
+
+You can also run the scripts directly:
+
+```sh
+python3 stackistiq-extract/scripts/scan.py ~/code ~/work/api --label "Gustav" --out stackistiq.json --report scan-report.json
+python3 stackistiq-extract/scripts/render.py stackistiq.json        # -> stackistiq.svg + stackistiq.md
+```
+
+Both need only a stock **Python 3.12**, the highest version preinstalled across agent sandboxes from different providers.
+
+### How it works
+
+1. **Roots.** Give it any number of folders or `.zip` files. Folders inside another root, and folders given twice, are scanned once.
+2. **Projects.** Each git repository is one project, and nested repositories are separate. Outside git, the top-most folder with a manifest is one project. Vendored and build folders (`node_modules`, `target`, `.venv`…) are skipped.
+3. **De-duplication.** Projects are fingerprinted by git root commit, falling back to a hash of the origin URL, then a path hash. The same repository cloned twice counts once.
+4. **Detection.** Dependencies in npm, PyPI, Cargo, Go, RubyGems, Composer, NuGet, Maven and Hex manifests, plus Docker images, file patterns and source imports, are matched against Taxonom.
+5. **Placement.**
+   - Libraries go under the ecosystem where you used them: LanceDB in `Cargo.toml` goes under Rust.
+   - Servers and services (PostgreSQL, Docker, CI, cloud) go under Shared.
+   - `built_on` relations add inferred entries, e.g. React from Next.js.
+6. **Review.** The agent walks you through the result, classifies notable dependencies the scanner missed, and only removes entries you agree to.
+7. **Render.** `render.py` draws a simple matrix SVG and a Markdown table from the artifact.
+
+### Build your own renderer
+
+`render.py` is deliberately basic. The artifact format is open: [`schema/artifact.schema.json`](schema/artifact.schema.json) defines it, and display names for technologies, ecosystems and functions come from `stackistiq-extract/taxonom.json`. Anyone can build their own visualisation on top: a different layout, an interactive page, a CV section. Contributions that improve `render.py` are welcome too.
+
+### Privacy
+
+- The skill never uploads code and never uses the network.
+- `stackistiq.json` contains no absolute paths, only paths relative to each project root. With `--anonymise`, project names are hidden too.
+- `scan-report.json` holds local paths for the agent's review. Keep it to yourself.
 
 ## Repository layout
 
@@ -100,20 +158,30 @@ data/                  source of truth (YAML)
   technologies/        one file per ecosystem; the file is for grouping only
   languages.yml        generated from Linguist
   utilities.yml        known-but-hidden packages
-schema/                JSON Schemas for every data file
-dist/taxonom.json      built bundle for consumers
+schema/                JSON Schemas for every data file, plus artifact.schema.json (the artifact contract)
+stackistiq-extract/    the distributable skill (folder name = skill name)
+  SKILL.md             instructions the agent follows
+  scripts/scan.py      deterministic scanner (Python 3.12 standard library)
+  scripts/render.py    basic SVG + Markdown renderer (standard library)
+  taxonom.json         the built bundle for consumers (written by the build)
+  artifact.schema.json, LICENSE, NOTICE   copied in by the build
+examples/              example artifact
+tests/                 scanner + renderer tests
 tools/                 build + Linguist import (TypeScript, runs in Docker)
 ```
 
 ## Development
 
-Everything runs in Docker, so the only thing you need installed is Docker.
+Everything runs in Docker, so the only thing you need installed is Docker. The skill itself never uses Docker.
 
 ```sh
-docker compose run --rm tools                         # validate + build dist/taxonom.json
+docker compose run --rm tools                         # validate + build stackistiq-extract/taxonom.json
 docker compose run --rm tools node build.ts --check   # validate only
 docker compose run --rm tools npm run import          # regenerate data/languages.yml from the pinned Linguist commit
 docker compose run --rm tools npx tsc -p .            # type-check the tooling
+docker compose run --rm test                          # scanner + renderer unit tests (Python 3.12)
+docker compose run --rm -v "$HOME/code:/in/code:ro" scan /in/code   # try the scanner in a clean Python 3.12
+docker compose run --rm render                        # out/stackistiq.json -> out/stackistiq.svg + .md
 ```
 
 The build fails if any reference (`domain`, `parent`, `group`, `languages`, `ecosystems`, `functions`, `alternative_to`, `built_on`) points to an id that doesn't exist.
@@ -128,11 +196,21 @@ Missing a technology, or think one is in the wrong row or column? Open an issue 
 - **Languages:** `data/languages.yml` is generated from Linguist, so don't edit it by hand.
 - **Before opening a PR:** run the build so validation passes.
 
+### The scanner and skill
+
+- **Wrong or missing detection:** include the manifest snippet (e.g. the `dependencies` block), what was detected, and what you expected. Don't paste private code.
+- **Scanner errors:** include the command, the Python version and the error output. Redact absolute paths if they're private.
+- **Format questions:** open an issue describing the use case. Changes to the artifact schema affect every tool that reads it.
+- **Standard library only.** The scripts in `stackistiq-extract/scripts/` must run on a stock Python 3.12, the highest version preinstalled across agent sandboxes. No third-party imports.
+- **Safety:** never execute code from scanned projects, never use the network, and never write absolute paths into the artifact.
+- **Tests:** every new manifest parser or behaviour gets a test in `tests/` (`test_scan.py`, `test_render.py`), using fixtures built at runtime.
+- **Third-party code:** call out any code you didn't write yourself in the PR description, with its source, license and copyright holders, and keep its notices.
+
 Contributions are accepted under the Apache License 2.0 (its section 5), so no CLA is needed. Fuller contribution guidelines and a code of conduct will follow as the project opens up.
 
 ## Status
 
-This is a proof of concept. The software domain is populated, with about 720 technologies across JavaScript/TypeScript, Python, Rust, Go, the JVM, PHP, Ruby and shared services. Other professions come later on the same schema. Ids and file formats may still change before 1.0, and published versions are tracked in `VERSION`.
+This is a proof of concept. The software domain is populated, with about 720 technologies across JavaScript/TypeScript, Python, Rust, Go, the JVM, PHP, Ruby and shared services. Other professions come later on the same schema. Ids and file formats may still change before 1.0, and published versions are tracked in `VERSION`. The artifact format is at version `0.1` and may change before 1.0; the version is recorded in every artifact.
 
 ## Acknowledgements
 
@@ -144,4 +222,6 @@ Their license notices are reproduced in [NOTICE](NOTICE).
 
 ## License
 
-[Apache License 2.0](LICENSE). Data derived from upstream projects keeps its original MIT notices; see [NOTICE](NOTICE).
+[Apache License 2.0](LICENSE), covering the data, the artifact format, the skill and the tooling. Data derived from upstream projects keeps its original MIT notices; see [NOTICE](NOTICE).
+
+**Your artifacts are yours.** The `stackistiq.json` files you generate are your own data.

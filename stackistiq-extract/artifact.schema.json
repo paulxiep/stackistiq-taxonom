@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stackistiq.com/schema/artifact/0.1/artifact.schema.json",
+  "$comment": "SPDX-License-Identifier: Apache-2.0. Copyright (C) 2026 Rachapong Chirarattananon. The artifact format is permissively licensed so any tool can read and write it.",
+  "title": "Stackistiq artifact",
+  "description": "A stack-matrix artifact: technologies found in a set of projects, placed on taxonom's ecosystem x function matrix, with evidence. Entries are flat (one per technology/ecosystem/function triple); renderers pivot them into a matrix. Ids refer to the taxonom version named in taxonom_version.",
+  "type": "object",
+  "required": ["artifact_version", "taxonom_version", "generated_at", "projects", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "artifact_version": { "const": "0.1" },
+    "taxonom_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "description": "Display metadata for the whole artifact.",
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string", "description": "Title shown by renderers, e.g. a person's name or handle." }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/project" }
+    },
+    "entries": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "project": {
+      "type": "object",
+      "required": ["id", "name", "fingerprint"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "description": "Display name. Replaced by a neutral label when anonymised." },
+        "anonymised": { "type": "boolean", "default": false },
+        "fingerprint": {
+          "type": "object",
+          "description": "Used to tell projects apart. A git root commit identifies the same repository even across clones and paths.",
+          "required": ["kind", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": ["git-root-commit", "git-remote-hash", "path-hash"],
+              "description": "git-root-commit: first commit of the repository; git-remote-hash: hash of the origin URL when git is unavailable; path-hash: hash of the folder path for non-git projects."
+            },
+            "value": { "type": "string", "pattern": "^[0-9a-f]{7,64}$" }
+          }
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "required": ["technology", "ecosystem", "function", "projects", "evidence", "confidence", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "technology": { "$ref": "#/$defs/id", "description": "taxonom technology id" },
+        "ecosystem": { "$ref": "#/$defs/id", "description": "taxonom ecosystem id (matrix column)" },
+        "function": { "$ref": "#/$defs/id", "description": "taxonom function id (matrix row)" },
+        "projects": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence" }
+        },
+        "confidence": { "enum": ["high", "medium", "low"] },
+        "source": {
+          "enum": ["detected", "built_on", "agent"],
+          "description": "detected: matched taxonom detection hints; built_on: inferred from a detected technology's built_on relation; agent: classified by the agent from context."
+        },
+        "note": { "type": "string", "description": "Short user-reviewable explanation, mainly for agent-sourced entries." }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["project", "kind", "ref"],
+      "additionalProperties": false,
+      "properties": {
+        "project": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["package", "import", "file", "inferred"] },
+        "ref": {
+          "type": "string",
+          "description": "Location relative to the project root, never an absolute path, e.g. 'Cargo.toml#dependencies.axum', 'src/main.rs', or 'built_on:nextjs'."
+        }
+      }
+    }
+  }
+}

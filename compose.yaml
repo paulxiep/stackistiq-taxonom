@@ -1,7 +1,18 @@
 # Dev tooling for taxonom. Everything runs in Docker; nothing is needed on the host.
-#   docker compose run --rm tools                 # validate + build dist/taxonom.json
+#   docker compose run --rm tools                 # validate + build stackistiq-extract/taxonom.json
 #   docker compose run --rm tools node build.ts --check
 #   docker compose run --rm tools npm run import  # regenerate imported data (see tools/import)
+#   docker compose run --rm test                  # scanner + renderer unit tests (Python 3.12)
+#
+# Try the stackistiq-extract skill's scripts in a clean Python 3.12 (mount each folder read-only under /in);
+# writes out/stackistiq.json + out/scan-report.json, then out/stackistiq.svg + out/stackistiq.md:
+#   docker compose run --rm -v "C:/code/app:/in/app:ro" -v "C:/code/lib:/in/lib:ro" scan /in/app /in/lib
+#   docker compose run --rm render
+x-python: &python
+  build: .
+  environment:
+    PYTHONDONTWRITEBYTECODE: "1"
+
 services:
   tools:
     image: node:26-slim # latest Node LTS
@@ -13,6 +24,28 @@ services:
       - node_modules:/taxonom/tools/node_modules
     entrypoint: ["sh", "/taxonom/tools/docker-entry.sh"]
     command: ["node", "build.ts"]
+
+  test:
+    <<: *python
+    volumes:
+      - .:/taxonom
+    command: ["python", "-m", "unittest", "discover", "-s", "tests", "-v"]
+
+  scan:
+    <<: *python
+    volumes:
+      - ./stackistiq-extract:/taxonom/stackistiq-extract:ro
+      - ./out:/out
+    entrypoint: ["python", "/taxonom/stackistiq-extract/scripts/scan.py", "--out", "/out/stackistiq.json", "--report", "/out/scan-report.json"]
+    command: ["--help"]
+
+  render:
+    <<: *python
+    volumes:
+      - ./stackistiq-extract:/taxonom/stackistiq-extract:ro
+      - ./out:/out
+    entrypoint: ["python", "/taxonom/stackistiq-extract/scripts/render.py", "--out-dir", "/out"]
+    command: ["/out/stackistiq.json"]
 
 volumes:
   node_modules:

@@ -1,3 +1,4 @@
-# Keep LF everywhere: tooling (docker-entry.sh, TypeScript) runs inside Linux containers.
+# Keep LF everywhere: tooling and skill scripts run inside Linux containers and agent sandboxes.
 * text=auto eol=lf
 *.png binary
+*.zip binary

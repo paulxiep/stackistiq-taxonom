@@ -1,7 +1,8 @@
 // Validate taxonom data and emit the single-file JSON bundle consumers pin to:
-//   dist/taxonom.json  — { taxonom_version, domains, languages, ecosystems, functions, technologies, vendor }
+//   stackistiq-extract/taxonom.json  — { taxonom_version, domains, languages, ecosystems, functions, technologies, vendor }
+// and refresh the other files the stackistiq-extract skill bundles.
 // Usage: node build.ts [--check]   (--check validates without writing)
-import { mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadTaxonomy, normalise, ROOT } from "./lib.ts";
 
@@ -17,9 +18,13 @@ if (errors.length) {
 }
 
 if (!process.argv.includes("--check")) {
-  const out = join(ROOT, "dist");
-  mkdirSync(out, { recursive: true });
-  writeFileSync(join(out, "taxonom.json"), JSON.stringify(normalise(taxonomy), null, 1) + "\n");
-  console.log(`wrote dist/taxonom.json (v${taxonomy.taxonom_version})`);
+  // The bundle is written straight into the skill folder, the distributable, together with the
+  // artifact contract and the license + notices that must travel with it. Pretty-printed so diffs
+  // and line-based searches stay readable.
+  const skill = join(ROOT, "stackistiq-extract");
+  writeFileSync(join(skill, "taxonom.json"), JSON.stringify(normalise(taxonomy), null, 1) + "\n");
+  for (const [from, to] of [["schema/artifact.schema.json", "artifact.schema.json"], ["LICENSE", "LICENSE"], ["NOTICE", "NOTICE"]])
+    copyFileSync(join(ROOT, from), join(skill, to));
+  console.log(`wrote stackistiq-extract/taxonom.json (v${taxonomy.taxonom_version}); copied artifact.schema.json, LICENSE, NOTICE`);
 }
 console.log(`OK ${counts}`);
