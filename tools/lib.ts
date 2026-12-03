@@ -15,7 +15,8 @@ export interface Technology {
   aliases?: string[];
   ecosystems: string[];
   functions: string[];
-  detect?: { packages?: Map<string[]>; imports?: string[]; files?: string[] };
+  /** imports: a plain list only for a technology with one non-shared ecosystem; otherwise keyed by ecosystem. */
+  detect?: { packages?: Map<string[]>; imports?: string[] | Map<string[]>; files?: string[] };
   alternative_to?: string[];
   built_on?: string[];
   homepage?: string;
@@ -92,6 +93,14 @@ export function loadTaxonomy(): { taxonomy: Taxonomy; errors: string[] } {
     const w = `${origin[id]}:${id}`;
     for (const e of t.ecosystems) if (!has(ecosystems, e)) err(w, `ecosystem '${e}' unknown`);
     for (const f of t.functions) if (!has(functions, f)) err(w, `function '${f}' unknown`);
+    // Imports belong to one ecosystem each: a plain list is only unambiguous with one language ecosystem.
+    const langEcos = t.ecosystems.filter((e) => (ecosystems as Taxonomy["ecosystems"])[e]?.kind !== "shared");
+    const imports = t.detect?.imports;
+    if (Array.isArray(imports) && langEcos.length !== 1)
+      err(w, `imports must be keyed by ecosystem (${langEcos.join(", ") || "no language ecosystem"}), e.g. imports: { ${langEcos[0] ?? "python"}: [...] }`);
+    else if (imports && !Array.isArray(imports))
+      for (const e of Object.keys(imports))
+        if (!langEcos.includes(e)) err(w, `imports key '${e}' is not one of this technology's language ecosystems`);
     for (const rel of ["alternative_to", "built_on"] as const)
       for (const r of t[rel] ?? []) {
         if (!has(technologies, r)) err(w, `${rel} '${r}' unknown`);

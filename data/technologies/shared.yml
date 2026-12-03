@@ -59,7 +59,10 @@ apache-arrow:
       cargo: [arrow, arrow-array, arrow-buffer, arrow-schema, arrow-select, arrow-ipc]
       pypi: [pyarrow]
       npm: [apache-arrow]
-    imports: [arrow, pyarrow, apache-arrow]
+    imports:
+      rust: [arrow, arrow_array, arrow_buffer, arrow_schema, arrow_select, arrow_ipc]
+      python: [pyarrow]
+      javascript: [apache-arrow]
   homepage: https://arrow.apache.org
   source: manual
 
@@ -71,7 +74,9 @@ apache-parquet:
     packages:
       cargo: [parquet]
       pypi: [fastparquet]
-    imports: [parquet, fastparquet]
+    imports:
+      rust: [parquet]
+      python: [fastparquet]
   homepage: https://parquet.apache.org
   source: manual
 
@@ -94,7 +99,9 @@ fastembed:
     packages:
       cargo: [fastembed]
       pypi: [fastembed]
-    imports: [fastembed]
+    imports:
+      rust: [fastembed]
+      python: [fastembed]
   homepage: https://github.com/qdrant/fastembed
   source: manual
 
@@ -107,7 +114,10 @@ tree-sitter:
       cargo: [tree-sitter]
       pypi: [tree-sitter]
       npm: [tree-sitter, web-tree-sitter]
-    imports: [tree_sitter, tree-sitter, web-tree-sitter]
+    imports:
+      rust: [tree_sitter]
+      python: [tree_sitter]
+      javascript: [tree-sitter, web-tree-sitter]
   homepage: https://tree-sitter.github.io
   source: manual
 

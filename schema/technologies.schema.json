@@ -8,6 +8,12 @@
   "additionalProperties": { "$ref": "#/$defs/technology" },
   "$defs": {
     "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "names": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true
+    },
     "registry": {
       "enum": ["npm", "pypi", "cargo", "go", "maven", "nuget", "rubygems", "composer", "hex", "pub", "docker"],
       "description": "Package registry namespace. 'docker' means container image names (Dockerfile FROM, compose image)."
@@ -59,7 +65,7 @@
     },
     "detect": {
       "type": "object",
-      "description": "Language-neutral detection hints. Any match is evidence; scanners decide confidence.",
+      "description": "Detection hints. Any match is evidence; scanners decide confidence and file each match under the ecosystem it was found in (a package's registry, an import's source language), never under the technology's other ecosystems.",
       "additionalProperties": false,
       "properties": {
         "packages": {
@@ -74,10 +80,16 @@
           }
         },
         "imports": {
-          "type": "array",
-          "description": "Import/module name prefixes, matched only in source files of this technology's ecosystems.",
-          "items": { "type": "string", "minLength": 1 },
-          "uniqueItems": true
+          "description": "Import/module names, matched only in source files of the ecosystem they are listed under. A technology with one (non-shared) ecosystem may give a plain list; a technology with several keys them by ecosystem id, because import names differ per language (e.g. Arrow: rust 'arrow', python 'pyarrow').",
+          "oneOf": [
+            { "$ref": "#/$defs/names" },
+            {
+              "type": "object",
+              "propertyNames": { "$ref": "#/$defs/id" },
+              "additionalProperties": { "$ref": "#/$defs/names" },
+              "minProperties": 1
+            }
+          ]
         },
         "files": {
           "type": "array",

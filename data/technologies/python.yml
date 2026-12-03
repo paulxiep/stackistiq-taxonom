@@ -45,7 +45,9 @@ langchain:
     packages:
       pypi: [langchain, langchain-core]
       npm: [langchain, "@langchain/core"]
-    imports: [langchain, langchain_core]
+    imports:
+      python: [langchain, langchain_core]
+      javascript: [langchain, "@langchain/core"]
   homepage: https://www.langchain.com
   source: manual
 
@@ -57,7 +59,9 @@ langgraph:
     packages:
       pypi: [langgraph]
       npm: ["@langchain/langgraph", "@langchain/langgraph-checkpoint"]
-    imports: [langgraph]
+    imports:
+      python: [langgraph]
+      javascript: ["@langchain/langgraph", "@langchain/langgraph-checkpoint"]
   built_on: [langchain]
   homepage: https://www.langchain.com/langgraph
   source: manual
@@ -83,7 +87,9 @@ polars:
     packages:
       pypi: [polars]
       cargo: [polars]
-    imports: [polars]
+    imports:
+      python: [polars]
+      rust: [polars]
   homepage: https://pola.rs
   source: manual
 
@@ -192,7 +198,9 @@ paddleocr:
     packages:
       pypi: [paddleocr]
       npm: [paddleocr]
-    imports: [paddleocr]
+    imports:
+      python: [paddleocr]
+      javascript: [paddleocr]
   homepage: https://github.com/PaddlePaddle/PaddleOCR
   source: manual
 

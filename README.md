@@ -59,7 +59,7 @@ Different stacks, shared experience: Axum and FastAPI sit in the same row, so th
 
 ### Placement: which column?
 
-- **Libraries used in-process** (frameworks, ORMs, Polars, DuckDB, LanceDB, LangGraph…) list every ecosystem they support. An artifact files each one under **the ecosystem where it was actually used**: LanceDB found in `Cargo.toml` goes under Rust.
+- **Libraries used in-process** (frameworks, ORMs, Polars, DuckDB, LanceDB, LangGraph…) list in Taxonom every ecosystem they support. An artifact files each use under **the ecosystem where it was actually used**: LanceDB found in `Cargo.toml` goes under Rust, and nowhere else. If a `pyproject.toml` also uses it, that is a separate Python entry with its own evidence. Evidence that can't be tied to one ecosystem, such as a lone `.proto` file for Protobuf, is left for review instead of guessed.
 - **Servers, services and tools you run or connect to** (PostgreSQL, Redis, Docker, CI, cloud, SaaS) go under **`shared`**. Their client packages in any language (`pg`, `asyncpg`) count as evidence that you use the service.
 
 ### Relations
@@ -70,7 +70,9 @@ Different stacks, shared experience: Axum and FastAPI sit in the same row, so th
 | `alternative_to` | Fills the same role and could replace it, even across ecosystems (Axum ↔ FastAPI) | symmetric: declare it once and the build mirrors it |
 | `built_on` | Uses it underneath, so experience implies some exposure (Next.js → React) | directional |
 
-### Example entry
+### Example Taxonom entry
+
+This is a technology entry from `data/technologies/rust.yml`: Taxonom data, not scanner output. `ecosystems` lists where LanceDB *can* be used. Detection hints are keyed the same way: packages by registry, imports by ecosystem.
 
 ```yaml
 lancedb:
@@ -82,9 +84,26 @@ lancedb:
       cargo: [lancedb]
       pypi: [lancedb]
       npm: ["@lancedb/lancedb", vectordb]
-    imports: [lancedb]
+    imports:
+      rust: [lancedb]
+      python: [lancedb]
+      javascript: ["@lancedb/lancedb", vectordb]
   homepage: https://lancedb.com
   source: manual
+```
+
+A project that uses LanceDB only from Python produces a single artifact entry, under Python:
+
+```json
+{
+  "technology": "lancedb",
+  "ecosystem": "python",
+  "function": "vector-search",
+  "projects": ["notes-search"],
+  "evidence": [{ "project": "notes-search", "kind": "package", "ref": "pyproject.toml#project.dependencies.lancedb" }],
+  "confidence": "high",
+  "source": "detected"
+}
 ```
 
 ## Using the data
@@ -133,11 +152,15 @@ Both need only a stock **Python 3.12**, the highest version preinstalled across 
 1. **Roots.** Give it any number of folders or `.zip` files. Folders inside another root, and folders given twice, are scanned once.
 2. **Projects.** Each git repository is one project, and nested repositories are separate. Outside git, the top-most folder with a manifest is one project. Vendored and build folders (`node_modules`, `target`, `.venv`…) are skipped.
 3. **De-duplication.** Projects are fingerprinted by git root commit, falling back to a hash of the origin URL, then a path hash. The same repository cloned twice counts once.
-4. **Detection.** Dependencies in npm, PyPI, Cargo, Go, RubyGems, Composer, NuGet, Maven and Hex manifests, plus Docker images, file patterns and source imports, are matched against Taxonom.
+4. **Detection.** Dependencies in npm, PyPI, Cargo, Go, RubyGems, Composer, NuGet, Maven and Hex manifests, plus Docker images, file patterns and source imports, are matched against Taxonom. Only dependencies you chose directly count:
+   - Lockfiles aren't read.
+   - Dependencies of dependencies are skipped: go.mod `// indirect`, pins that pip-compile or uv mark `# via <package>`, Maven `dependencyManagement` and Gradle platforms.
+   - A frozen `pip freeze` list counts only for packages your Python code imports. The rest are listed for review.
 5. **Placement.**
-   - Libraries go under the ecosystem where you used them: LanceDB in `Cargo.toml` goes under Rust.
+   - Libraries go under the ecosystem where you used them: LanceDB in `Cargo.toml` goes under Rust. Each ecosystem gets its own entry with only its own evidence. One use never fills a library's other ecosystems.
    - Servers and services (PostgreSQL, Docker, CI, cloud) go under Shared.
-   - `built_on` relations add inferred entries, e.g. React from Next.js.
+   - Evidence with no ecosystem of its own (a `.proto` file for a multi-language library) isn't guessed. It's listed for review.
+   - `built_on` relations add inferred entries in the same ecosystem, e.g. React from Next.js.
 6. **Review.** The agent walks you through the result, classifies notable dependencies the scanner missed, and only removes entries you agree to.
 7. **Render.** `render.py` draws a simple matrix SVG and a Markdown table from the artifact.
 

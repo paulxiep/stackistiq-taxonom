@@ -6330,11 +6330,22 @@
       "apache-arrow"
      ]
     },
-    "imports": [
-     "arrow",
-     "pyarrow",
-     "apache-arrow"
-    ]
+    "imports": {
+     "rust": [
+      "arrow",
+      "arrow_array",
+      "arrow_buffer",
+      "arrow_schema",
+      "arrow_select",
+      "arrow_ipc"
+     ],
+     "python": [
+      "pyarrow"
+     ],
+     "javascript": [
+      "apache-arrow"
+     ]
+    }
    },
    "homepage": "https://arrow.apache.org",
    "source": "manual"
@@ -6550,10 +6561,14 @@
       "fastparquet"
      ]
     },
-    "imports": [
-     "parquet",
-     "fastparquet"
-    ]
+    "imports": {
+     "rust": [
+      "parquet"
+     ],
+     "python": [
+      "fastparquet"
+     ]
+    }
    },
    "homepage": "https://parquet.apache.org",
    "source": "manual"
@@ -11606,9 +11621,14 @@
       "fastembed"
      ]
     },
-    "imports": [
-     "fastembed"
-    ]
+    "imports": {
+     "rust": [
+      "fastembed"
+     ],
+     "python": [
+      "fastembed"
+     ]
+    }
    },
    "homepage": "https://github.com/qdrant/fastembed",
    "source": "manual"
@@ -15200,9 +15220,18 @@
       "vectordb"
      ]
     },
-    "imports": [
-     "lancedb"
-    ]
+    "imports": {
+     "rust": [
+      "lancedb"
+     ],
+     "python": [
+      "lancedb"
+     ],
+     "javascript": [
+      "@lancedb/lancedb",
+      "vectordb"
+     ]
+    }
    },
    "homepage": "https://lancedb.com",
    "source": "manual",
@@ -15253,10 +15282,16 @@
       "@langchain/core"
      ]
     },
-    "imports": [
-     "langchain",
-     "langchain_core"
-    ]
+    "imports": {
+     "python": [
+      "langchain",
+      "langchain_core"
+     ],
+     "javascript": [
+      "langchain",
+      "@langchain/core"
+     ]
+    }
    },
    "homepage": "https://www.langchain.com",
    "source": "manual",
@@ -15283,9 +15318,15 @@
       "@langchain/langgraph-checkpoint"
      ]
     },
-    "imports": [
-     "langgraph"
-    ]
+    "imports": {
+     "python": [
+      "langgraph"
+     ],
+     "javascript": [
+      "@langchain/langgraph",
+      "@langchain/langgraph-checkpoint"
+     ]
+    }
    },
    "built_on": [
     "langchain"
@@ -17532,11 +17573,15 @@
       "onnx"
      ]
     },
-    "imports": [
-     "onnxruntime",
-     "onnxruntime-web",
-     "onnxruntime-node"
-    ]
+    "imports": {
+     "javascript": [
+      "onnxruntime-web",
+      "onnxruntime-node"
+     ],
+     "python": [
+      "onnxruntime"
+     ]
+    }
    },
    "homepage": "https://onnxruntime.ai",
    "source": "manual",
@@ -17902,9 +17947,14 @@
       "paddleocr"
      ]
     },
-    "imports": [
-     "paddleocr"
-    ]
+    "imports": {
+     "python": [
+      "paddleocr"
+     ],
+     "javascript": [
+      "paddleocr"
+     ]
+    }
    },
    "homepage": "https://github.com/PaddlePaddle/PaddleOCR",
    "source": "manual"
@@ -18546,11 +18596,16 @@
       "react-plotly.js"
      ]
     },
-    "imports": [
-     "plotly",
-     "plotly.js",
-     "plotly.js-dist"
-    ]
+    "imports": {
+     "python": [
+      "plotly"
+     ],
+     "javascript": [
+      "plotly.js",
+      "plotly.js-dist",
+      "react-plotly.js"
+     ]
+    }
    },
    "homepage": "https://plotly.com",
    "source": "manual",
@@ -18614,9 +18669,14 @@
       "polars"
      ]
     },
-    "imports": [
-     "polars"
-    ]
+    "imports": {
+     "python": [
+      "polars"
+     ],
+     "rust": [
+      "polars"
+     ]
+    }
    },
    "homepage": "https://pola.rs",
    "source": "manual",
@@ -22922,11 +22982,18 @@
       "web-tree-sitter"
      ]
     },
-    "imports": [
-     "tree_sitter",
-     "tree-sitter",
-     "web-tree-sitter"
-    ]
+    "imports": {
+     "rust": [
+      "tree_sitter"
+     ],
+     "python": [
+      "tree_sitter"
+     ],
+     "javascript": [
+      "tree-sitter",
+      "web-tree-sitter"
+     ]
+    }
    },
    "homepage": "https://tree-sitter.github.io",
    "source": "manual"
@@ -23920,9 +23987,14 @@
       "wasmtime"
      ]
     },
-    "imports": [
-     "wasmtime"
-    ]
+    "imports": {
+     "rust": [
+      "wasmtime"
+     ],
+     "python": [
+      "wasmtime"
+     ]
+    }
    },
    "homepage": "https://wasmtime.dev",
    "source": "manual",
@@ -24312,10 +24384,17 @@
       "wasm-xlsxwriter"
      ]
     },
-    "imports": [
-     "xlsxwriter",
-     "rust_xlsxwriter"
-    ]
+    "imports": {
+     "python": [
+      "xlsxwriter"
+     ],
+     "rust": [
+      "rust_xlsxwriter"
+     ],
+     "javascript": [
+      "wasm-xlsxwriter"
+     ]
+    }
    },
    "homepage": "https://github.com/jmcnamara/rust_xlsxwriter",
    "source": "manual",

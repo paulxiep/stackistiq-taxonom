@@ -89,7 +89,9 @@ onnx-runtime:
     packages:
       npm: [onnxruntime-web, onnxruntime-node]
       pypi: [onnxruntime, onnxruntime-gpu, onnx]
-    imports: [onnxruntime, onnxruntime-web, onnxruntime-node]
+    imports:
+      javascript: [onnxruntime-web, onnxruntime-node]
+      python: [onnxruntime]
   homepage: https://onnxruntime.ai
   source: manual
 
@@ -112,7 +114,9 @@ plotly:
     packages:
       pypi: [plotly, dash]
       npm: [plotly.js, plotly.js-dist, react-plotly.js]
-    imports: [plotly, plotly.js, plotly.js-dist]
+    imports:
+      python: [plotly]
+      javascript: [plotly.js, plotly.js-dist, react-plotly.js]
   homepage: https://plotly.com
   source: manual
 
@@ -156,7 +160,10 @@ xlsxwriter:
       pypi: [xlsxwriter]
       cargo: [rust_xlsxwriter]
       npm: [wasm-xlsxwriter]
-    imports: [xlsxwriter, rust_xlsxwriter]
+    imports:
+      python: [xlsxwriter]
+      rust: [rust_xlsxwriter]
+      javascript: [wasm-xlsxwriter]
   homepage: https://github.com/jmcnamara/rust_xlsxwriter
   source: manual
 

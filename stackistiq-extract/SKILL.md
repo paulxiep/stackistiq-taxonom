@@ -37,6 +37,15 @@ Read `scan-report.json`. It's local only and contains absolute paths.
 1. List the projects found. Mention any `notes`, such as merged duplicates or skipped nested folders, and any project marked `truncated` (very large; partially scanned).
 2. Summarise the matrix by function, then ecosystem, using names from `taxonom.json`. Point out entries with `source: built_on`; they are inferred, e.g. React from Next.js.
 3. Ask the user whether anything is wrong. A dependency might have been tried once, or only be used in tests or examples. Remove those entries from `stackistiq.json` only with the user's agreement.
+4. Go through what the scanner left out for review:
+   - **`unplaced`:** evidence that doesn't say which ecosystem it belongs to, e.g. a `.proto` file for Protobuf, which several languages use. Ask the user which language they used it from.
+   - **`unconfirmed_pins`:** packages from a frozen requirements file (`pip freeze`) that the Python code never imports. Most are dependencies of dependencies. Ask the user whether they chose any of them directly, e.g. a CLI such as `uvicorn`.
+   
+   For each one the user confirms, add an entry following **Placement rules**:
+   - `source: "agent"` and `confidence: "medium"`;
+   - the ecosystem the user named;
+   - the reported evidence;
+   - a `note`.
 
 ## 4. Classify what the scanner missed
 
@@ -64,8 +73,16 @@ Read `scan-report.json`. It's local only and contains absolute paths.
 
 ## Placement rules (also used by the scanner)
 
-- **Libraries used in-process** (frameworks, ORMs, Polars, DuckDB, LanceDB, LangGraph…) go under the ecosystem where they were used: LanceDB found in `Cargo.toml` goes under `rust`.
+- **One entry per ecosystem where it was used.** A technology's `ecosystems` in `taxonom.json` lists where it *can* be used. It is never a list to fill in.
+  - LanceDB found in `Cargo.toml` goes under `rust` and nowhere else.
+  - If a `pyproject.toml` also uses it, that is a separate `python` entry.
+  - Each entry's evidence comes only from its own ecosystem: the manifest's registry, or the language of the source file.
+- **Libraries used in-process** (frameworks, ORMs, Polars, DuckDB, LanceDB, LangGraph…) go under the ecosystem where they were used.
 - **Servers, services and tools you run or connect to** (PostgreSQL, Redis, Docker, CI, cloud, SaaS) go under `shared`. Their client packages are evidence of use.
+- **Can't tell which ecosystem:** don't guess. Ask the user.
+- **Only direct dependencies:**
+  - never lockfiles;
+  - never dependencies of dependencies (go.mod `// indirect`, requirements pins marked `# via <package>`, Maven `dependencyManagement`).
 - **Confidence:** a package or file match is `high`; import-only is `medium`; `built_on` inference is `medium`.
 
 ## Manual fallback (no Python ≥ 3.12)
@@ -73,9 +90,18 @@ Read `scan-report.json`. It's local only and contains absolute paths.
 Do what `scan.py` does with your own file tools:
 
 1. **Find projects.** Each git repository is one project; outside git, the top-most folder with a manifest is one. Skip every directory named in `taxonom.json` → `vendor.directories`.
-2. **Read the manifests:** `package.json`, `pyproject.toml`, `requirements*.txt`, `Cargo.toml`, `go.mod`, `Gemfile`, `composer.json`, `Dockerfile`, `compose*.yaml`. Match each dependency against `technologies[*].detect.packages[<registry>]`. Registries are npm, pypi (compare lowercase with `-`/`_`/`.` treated alike), cargo, go, rubygems, composer, and docker (image name without registry host, `library/` or tag).
+2. **Read the manifests:** `package.json`, `pyproject.toml`, `requirements*.in` / `requirements*.txt`, `Cargo.toml`, `go.mod`, `Gemfile`, `composer.json`, `Dockerfile`, `compose*.yaml`.
+   - Match each dependency against `technologies[*].detect.packages[<registry>]`. Registries are npm, pypi (compare lowercase with `-`/`_`/`.` treated alike), cargo, go, rubygems, composer, and docker (image name without registry host, `library/` or tag).
+   - Read only direct dependencies; never lockfiles. Skip go.mod lines marked `// indirect`.
+   - In a compiled requirements file, skip pins whose `# via` names only other packages. Prefer the `.in` file when there is one.
+   - In a `pip freeze` list, keep a pin only if the code imports it.
 3. **Check files.** Match `technologies[*].detect.files` globs against project files.
-4. **Add inferences.** For each detected technology, add its `built_on` technologies that weren't detected themselves, with `source: "built_on"`.
-5. **Write the artifact.**
+4. **Place.** For each match, make one entry under the ecosystem where it was found:
+   - the registry's ecosystem for a package (npm → `javascript`, pypi → `python`, cargo → `rust`, docker → `shared`);
+   - the file's language for a file match.
+   
+   Keep only that ecosystem's evidence in the entry. A service goes under `shared`. A technology with a single ecosystem goes there. When neither tells you, ask the user instead of copying the match to the technology's other ecosystems.
+5. **Add inferences.** For each entry, add its `built_on` technologies in the same ecosystem (or the base's only ecosystem) with `source: "built_on"`, unless that entry was detected itself.
+6. **Write the artifact.**
    - Fill in `artifact_version: "0.1"`, `taxonom_version` from `taxonom.json`, `generated_at` (UTC), `projects` and `entries`, following `artifact.schema.json`.
    - Fingerprint each project with `path-hash`: the first 32 hex characters of the SHA-256 of its absolute path.

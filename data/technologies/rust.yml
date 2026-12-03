@@ -57,7 +57,10 @@ lancedb:
       cargo: [lancedb]
       pypi: [lancedb]
       npm: ["@lancedb/lancedb", vectordb]
-    imports: [lancedb]
+    imports:
+      rust: [lancedb]
+      python: [lancedb]
+      javascript: ["@lancedb/lancedb", vectordb]
   homepage: https://lancedb.com
   source: manual
 
@@ -232,7 +235,9 @@ wasmtime:
     packages:
       cargo: [wasmtime]
       pypi: [wasmtime]
-    imports: [wasmtime]
+    imports:
+      rust: [wasmtime]
+      python: [wasmtime]
   homepage: https://wasmtime.dev
   source: manual
 
