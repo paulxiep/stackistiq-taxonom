@@ -2,22 +2,34 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://stackistiq.com/schema/taxonom/languages.schema.json",
   "title": "Taxonom languages",
-  "description": "Source languages and how to recognise their files. Map keyed by language id. Mirrors a subset of GitHub Linguist's languages.yml.",
+  "description": "Source languages and how to recognise their files. Map keyed by language id. Mirrors the programming and markup languages of GitHub Linguist's languages.yml (the set Linguist counts in language statistics), plus comment and string syntax from tokei's languages.json.",
   "type": "object",
-  "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+  "propertyNames": {
+    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+  },
   "additionalProperties": {
     "type": "object",
-    "required": ["name", "extensions"],
+    "required": [
+      "name",
+      "extensions",
+      "type"
+    ],
     "additionalProperties": false,
     "properties": {
-      "name": { "type": "string", "minLength": 1 },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
       "linguist": {
         "type": "string",
         "description": "Exact language name in GitHub Linguist's languages.yml, if any."
       },
       "extensions": {
         "type": "array",
-        "items": { "type": "string", "pattern": "^\\.[A-Za-z0-9_.+-]+$" },
+        "items": {
+          "type": "string",
+          "pattern": "^\\.[A-Za-z0-9_.+-]+$"
+        },
         "uniqueItems": true
       },
       "group": {
@@ -26,10 +38,125 @@
       },
       "filenames": {
         "type": "array",
-        "items": { "type": "string", "minLength": 1 },
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
         "uniqueItems": true
       },
-      "source": { "enum": ["manual", "linguist"] }
+      "source": {
+        "enum": [
+          "manual",
+          "linguist"
+        ]
+      },
+      "type": {
+        "enum": [
+          "programming",
+          "markup"
+        ],
+        "description": "Linguist language type. Only these two are imported (the set Linguist counts in language statistics)."
+      },
+      "syntax_source": {
+        "enum": ["tokei", "scc"],
+        "description": "Which project the syntax was imported from; present exactly when syntax is."
+      },
+      "syntax": {
+        "type": "object",
+        "description": "Lexical syntax for classifying lines as code, comment or blank. Imported from tokei (MIT OR Apache-2.0), or from scc (MIT) for languages tokei leaves bare (see NOTICE, and syntax_source), and joined to Linguist languages by extension and filename. Empty fields are omitted; absent syntax means every non-blank line is code.",
+        "additionalProperties": false,
+        "properties": {
+          "line_comment": {
+            "type": "array",
+            "description": "Line comment openers.",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "block_comment": {
+            "type": "array",
+            "description": "Block comment [start, end] pairs.",
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "nested": {
+            "type": "boolean",
+            "description": "Block comments nest."
+          },
+          "nested_comments": {
+            "type": "array",
+            "description": "Extra block comment pairs that nest (tokei nested_comments).",
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "quotes": {
+            "type": "array",
+            "description": "String quote [start, end] pairs; backslash escapes apply.",
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verbatim_quotes": {
+            "type": "array",
+            "description": "String quote pairs without escapes (raw strings).",
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "doc_quotes": {
+            "type": "array",
+            "description": "Quote pairs that are docstrings (counted as comments, as scc and cloc do).",
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
     }
   }
 }

@@ -1,0 +1,42 @@
+# Automation identities. Scanners never credit a bot: a commit, line or dependency a bot introduced
+# belongs to nobody (it isn't the user's, and it isn't handed to the human whose line it touched).
+# A line a bot only edited (a version bump, a reformat) stays with the human who wrote it.
+#
+# An identity is a bot when its whole email (casefolded) is one of `emails` (automation
+# addresses whose local part alone would also match people: "action@github.com"), or its name,
+# or the local part of its email, compared casefolded, with GitHub's "<id>+" noreply prefix
+# removed and spaces/underscores read as "-":
+#   - ends with one of `suffixes` (GitHub App accounts: "dependabot[bot]"), or
+#   - is one of `names`, alone or followed by "-bot" ("Renovate Bot", "renovate@…", "snyk-bot@…").
+# An identity the user selects explicitly is never treated as a bot for that scan.
+
+suffixes:
+  - "[bot]"
+
+names:
+  - actions-user
+  - allcontributors
+  - all-contributors
+  - codecov
+  - dependabot
+  - dependabot-preview
+  - depfu
+  - github-action
+  - github-actions
+  - greenkeeper
+  - greenkeeperio
+  - imgbot
+  - mergify
+  - pre-commit-ci
+  - pyup
+  - renovate
+  - semantic-release
+  - snyk
+  - travis-ci
+
+emails:
+  # The default identity GitHub Actions workflows commit as ("GitHub Action" / "actions-user").
+  - action@github.com
+  - actions@github.com
+  # Travis CI deploy commits.
+  - travis@travis-ci.org

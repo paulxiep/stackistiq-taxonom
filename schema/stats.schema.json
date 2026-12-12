@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stackistiq.com/schema/taxonom/stats.schema.json",
+  "title": "Taxonom language-statistics path rules",
+  "description": "Paths excluded from language statistics, generated from GitHub Linguist's vendor.yml and documentation.yml (MIT, see NOTICE). Regexes are matched with search semantics against the repository-relative path with '/' separators, and compile in Python re.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "vendored",
+    "documentation"
+  ],
+  "properties": {
+    "vendored": {
+      "type": "array",
+      "description": "Regexes for vendored files (Linguist vendor.yml).",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "documentation": {
+      "type": "array",
+      "description": "Regexes for documentation files (Linguist documentation.yml).",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  }
+}

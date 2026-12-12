@@ -3,6 +3,21 @@
     "repo": "github-linguist/linguist",
     "commit": "60cad80ad84d8b0b7b70c49682983efb707b23e5",
     "path": "lib/linguist/languages.yml",
+    "license": "MIT",
+    "also": ["lib/linguist/vendor.yml", "lib/linguist/documentation.yml", "lib/linguist/popular.yml", "lib/linguist/heuristics.yml"]
+  },
+  "tokei": {
+    "repo": "XAMPPRocky/tokei",
+    "tag": "v15.0.0",
+    "commit": "c14f744716272fadeb27a74443cdffa0af35f82f",
+    "path": "languages.json",
+    "license": "MIT OR Apache-2.0"
+  },
+  "scc": {
+    "repo": "boyter/scc",
+    "tag": "v4.1.0",
+    "commit": "c651b07a7d3aa6e97a476380eef0f478a53719a3",
+    "path": "languages.json",
     "license": "MIT"
   }
 }

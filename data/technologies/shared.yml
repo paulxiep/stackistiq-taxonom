@@ -3821,6 +3821,7 @@ netlify:
   ecosystems: [shared]
   functions: [cloud]
   detect:
+    commands: [netlify]
     packages:
       npm:
         - "@netlify/build"
@@ -4367,6 +4368,7 @@ pulumi:
   ecosystems: [shared]
   functions: [iac]
   detect:
+    commands: [pulumi]
     packages:
       go: [github.com/pulumi/pulumi/sdk/v3]
       npm: ["@pulumi/pulumi"]

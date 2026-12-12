@@ -66,6 +66,7 @@ vue:
     packages:
       npm: [vue]
     imports: [vue]
+    files: ["*.vue"]
   homepage: https://vuejs.org
   source: manual
 
@@ -373,9 +374,10 @@ astro:
   ecosystems: [javascript]
   functions: [static-sites, frontend]
   detect:
+    commands: [astro]
     packages:
       npm: ["@astrojs/check", "@astrojs/sitemap", astro]
-    files: [astro.config.mjs]
+    files: [astro.config.mjs, astro.config.js, astro.config.cjs, astro.config.ts, astro.config.mts, "*.astro"]
   alternative_to: [eleventy, gatsby, hexojs, hugo, jekyll]
   source: stack-analyser
 
@@ -384,6 +386,7 @@ babel:
   ecosystems: [javascript]
   functions: [build-tools]
   detect:
+    commands: [babel]
     packages:
       npm: ["@babel/core"]
   alternative_to: [swc]
@@ -404,6 +407,7 @@ biomejs:
   ecosystems: [javascript]
   functions: [code-quality]
   detect:
+    commands: [biome]
     packages:
       npm: ["@biomejs/biome"]
     files: [biome.json, biome.jsonc]
@@ -1080,6 +1084,7 @@ nestjs:
   ecosystems: [javascript]
   functions: [api]
   detect:
+    commands: [nest]
     packages:
       npm: ["@nestjs/cli"]
     files: [nest-cli.json]
@@ -1184,6 +1189,7 @@ playwright:
   ecosystems: [javascript, python]
   functions: [testing]
   detect:
+    commands: [playwright]
     packages:
       docker: [mcr.microsoft.com/playwright, playwright, playwright/python]
       npm: ["@axe-core/playwright", "@playwright/test", "@vitest/browser-playwright", playwright]
@@ -1523,7 +1529,7 @@ sveltejs:
   detect:
     packages:
       npm: ["@sveltejs/vite-plugin-svelte", svelte, svelte-check]
-    files: [svelte.config.js]
+    files: [svelte.config.js, "*.svelte"]
   alternative_to: [angular, emberjs, leptos, litjs, preactjs, qwikjs, react, solidjs, vue, yew]
   source: stack-analyser
 
@@ -1532,6 +1538,7 @@ sveltekit:
   ecosystems: [javascript]
   functions: [frontend, backend]
   detect:
+    commands: [svelte-kit]
     packages:
       npm: ["@sveltejs/kit"]
   alternative_to: [nextjs, nuxtjs, remixrun, tanstackstart]
@@ -1543,6 +1550,7 @@ swc:
   ecosystems: [javascript]
   functions: [build-tools]
   detect:
+    commands: [swc]
     packages:
       npm: ["@swc/core"]
   alternative_to: [babel]
@@ -1598,10 +1606,11 @@ tauri:
   ecosystems: [javascript, rust]
   functions: [desktop]
   detect:
+    commands: [tauri]
     packages:
       cargo: [tauri, tauri-build]
       npm: ["@tauri-apps/api", "@tauri-apps/cli"]
-    files: [tauri.conf.js]
+    files: [tauri.conf.json, tauri.conf.json5, Tauri.toml, tauri.conf.js]
   alternative_to: [electron]
   source: stack-analyser
 

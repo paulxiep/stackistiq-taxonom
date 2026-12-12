@@ -2,21 +2,78 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://stackistiq.com/schema/taxonom/vendor.schema.json",
   "title": "Taxonom vendor exclusions",
-  "description": "Paths scanners must skip: vendored dependencies, generated output, caches.",
+  "description": "Paths scanners must skip (vendored dependencies, caches) and rules for recognising generated or minified files.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
     "directories": {
       "type": "array",
       "description": "Directory names skipped entirely wherever they appear.",
-      "items": { "type": "string", "minLength": 1 },
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
       "uniqueItems": true
     },
     "files": {
       "type": "array",
       "description": "Filename glob patterns excluded from language statistics and import scanning. They still count as file evidence (e.g. lockfiles identify package managers).",
-      "items": { "type": "string", "minLength": 1 },
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
       "uniqueItems": true
+    },
+    "generated": {
+      "type": "object",
+      "description": "Heuristics for generated and minified files, which are excluded from language statistics. Hand-written, based on GitHub Linguist's generated.rb (MIT) and scc's defaults.",
+      "additionalProperties": false,
+      "required": [
+        "header_lines",
+        "header_markers",
+        "minified"
+      ],
+      "properties": {
+        "header_lines": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of leading lines searched for a marker."
+        },
+        "header_markers": {
+          "type": "array",
+          "description": "Case-insensitive substrings; a file with one in its header lines is generated.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "minified": {
+          "type": "object",
+          "description": "A file with one of these extensions whose average line length exceeds the limit is minified.",
+          "additionalProperties": false,
+          "required": [
+            "extensions",
+            "average_line_length"
+          ],
+          "properties": {
+            "extensions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^\\.[A-Za-z0-9_.+-]+$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "average_line_length": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
     }
   }
 }

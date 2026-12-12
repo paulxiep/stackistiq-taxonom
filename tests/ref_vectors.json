@@ -1,0 +1,950 @@
+{
+ "description": "Evidence ref rules (stackistiq D19, D29), shared by the Python scanner and creche's validator: each ref with its kind and whether it passes. Non-inferred kinds: unsafe_ref / unsafeRef; inferred: ^built_on:[A-Za-z0-9_.-]+$. Generated once from hand-written verdicts; edit both copies together.",
+ "vectors": [
+  {
+   "ref": "package.json",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "package.json#dependencies.express",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "package.json#devDependencies.astro",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "pyproject.toml#tool.ruff",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "pyproject.toml#project.dependencies.fastapi",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "requirements.txt#django",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "Dockerfile#FROM",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "compose.yaml#image",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "go.mod#github.com",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "Cargo.toml#dependencies.serde",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "pom.xml#junit:junit",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "build.gradle#implementation.org.postgresql:postgresql",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "Gemfile#rails",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "app.csproj#Serilog",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "mix.exs#phoenix",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "a/b/c/d.json#x.y.z",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "deep/er/package.json#dependencies.@scope",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "file-1.js",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "file-12.ts",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "file",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "file.py",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "package.json#dependencies.react-dom",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "x#",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "x#a#b",
+   "ok": true,
+   "kind": "package"
+  },
+  {
+   "ref": "src/main.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "web/App.tsx",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "src/App.vue",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "notebooks/explore.ipynb",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "a.js",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "a b/c d.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "caf\u00e9.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "\u6587\u4ef6/\u4ee3\u7801.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "emoji-\ud83d\ude00.js",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "src/.hidden/x.js",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "src/.../x.js",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "src/x._.y.js",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "a.b.c",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "-rf.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "[x].py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "x=y.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "x%2e%2e/y.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "x?.js",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "x;y.js",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "a@b.js",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "src/aC:x.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "1_2.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "\ufffd.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "\u200bzero-width.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "x\u00a0nbsp.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "\u202eRTL.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "Makefile#build",
+   "ok": true,
+   "kind": "command"
+  },
+  {
+   "ref": "Makefile",
+   "ok": true,
+   "kind": "command"
+  },
+  {
+   "ref": "package.json#scripts.build",
+   "ok": true,
+   "kind": "command"
+  },
+  {
+   "ref": "package.json#scripts.build:prod",
+   "ok": true,
+   "kind": "command"
+  },
+  {
+   "ref": "package.json#scripts.lint:fix",
+   "ok": true,
+   "kind": "command"
+  },
+  {
+   "ref": ".github/workflows/ci.yml#run",
+   "ok": true,
+   "kind": "command"
+  },
+  {
+   "ref": ".gitlab-ci.yml#script",
+   "ok": true,
+   "kind": "command"
+  },
+  {
+   "ref": "justfile#build",
+   "ok": true,
+   "kind": "command"
+  },
+  {
+   "ref": "tox.ini#commands",
+   "ok": true,
+   "kind": "command"
+  },
+  {
+   "ref": ".pre-commit-config.yaml#hooks.ruff",
+   "ok": true,
+   "kind": "command"
+  },
+  {
+   "ref": "scripts/build.sh",
+   "ok": true,
+   "kind": "command"
+  },
+  {
+   "ref": "Dockerfile#RUN",
+   "ok": true,
+   "kind": "command"
+  },
+  {
+   "ref": "compose.yaml#command",
+   "ok": true,
+   "kind": "command"
+  },
+  {
+   "ref": "Taskfile.yml#cmds",
+   "ok": true,
+   "kind": "command"
+  },
+  {
+   "ref": "package.json#scripts.C:x",
+   "ok": true,
+   "kind": "command"
+  },
+  {
+   "ref": "package.json#scripts.a:b:c",
+   "ok": true,
+   "kind": "command"
+  },
+  {
+   "ref": "package.json#scripts.x.y",
+   "ok": true,
+   "kind": "command"
+  },
+  {
+   "ref": "package.json#scripts.@a",
+   "ok": true,
+   "kind": "command"
+  },
+  {
+   "ref": "package.json#scripts.%2F",
+   "ok": true,
+   "kind": "command"
+  },
+  {
+   "ref": "package.json#scripts.a b",
+   "ok": true,
+   "kind": "command"
+  },
+  {
+   "ref": "pyproject.toml#tool.ruff",
+   "ok": true,
+   "kind": "config"
+  },
+  {
+   "ref": "pyproject.toml#tool.pytest",
+   "ok": true,
+   "kind": "config"
+  },
+  {
+   "ref": "sub/pyproject.toml#tool.black",
+   "ok": true,
+   "kind": "config"
+  },
+  {
+   "ref": "Dockerfile",
+   "ok": true,
+   "kind": "file"
+  },
+  {
+   "ref": ".github/workflows/ci.yml",
+   "ok": true,
+   "kind": "file"
+  },
+  {
+   "ref": "playwright.config.ts",
+   "ok": true,
+   "kind": "file"
+  },
+  {
+   "ref": "src-tauri/tauri.conf.json",
+   "ok": true,
+   "kind": "file"
+  },
+  {
+   "ref": "/etc/passwd",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "/home/someone/app.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "\\\\server\\share\\a.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "\\a.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "../a.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a/../b.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a/..",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "..",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a\\..\\b.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "..\\a",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "~/x.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a/~b.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "~",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "x~",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a/b~/c.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "C:/x.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "C:\\x.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "c:x.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a/C:/x.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a\\D:\\x.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "Z:",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a/z:",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "src/C:x.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "src/a:b.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a/b:c.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "package.json#scripts./home/someone/deploy",
+   "ok": false,
+   "kind": "package"
+  },
+  {
+   "ref": "package.json#scripts.\\\\fileserver\\x",
+   "ok": false,
+   "kind": "package"
+  },
+  {
+   "ref": "package.json#dependencies.@types/node",
+   "ok": false,
+   "kind": "package"
+  },
+  {
+   "ref": "package.json#a/b",
+   "ok": false,
+   "kind": "package"
+  },
+  {
+   "ref": "package.json#a\\b",
+   "ok": false,
+   "kind": "package"
+  },
+  {
+   "ref": "package.json#~",
+   "ok": false,
+   "kind": "package"
+  },
+  {
+   "ref": "package.json#a~b",
+   "ok": false,
+   "kind": "package"
+  },
+  {
+   "ref": "package.json#..",
+   "ok": false,
+   "kind": "package"
+  },
+  {
+   "ref": "package.json#a..b",
+   "ok": false,
+   "kind": "package"
+  },
+  {
+   "ref": "package.json#scripts...",
+   "ok": false,
+   "kind": "package"
+  },
+  {
+   "ref": "compose.yaml#services./home/someone/svc",
+   "ok": false,
+   "kind": "package"
+  },
+  {
+   "ref": ".github/workflows/ci.yml#jobs./x",
+   "ok": false,
+   "kind": "package"
+  },
+  {
+   "ref": "x#/",
+   "ok": false,
+   "kind": "package"
+  },
+  {
+   "ref": "x#\\",
+   "ok": false,
+   "kind": "package"
+  },
+  {
+   "ref": "x#..",
+   "ok": false,
+   "kind": "package"
+  },
+  {
+   "ref": "http://example.invalid/a.js",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "https:x",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "file:///etc/passwd",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "file:x.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "javascript:alert(1)",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "data:text/html,x",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "mailto:x@example.invalid",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a:b.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "x+y:z",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a.b-c:d",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "A1:x",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "vbscript:x",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "git+ssh://x",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "ftp:x#y",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "z:#a",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "s3:bucket/key",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "1a:b.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "_x:y.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "-a:b",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": ".a:b",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "@a:b",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "a/bc:d.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "x#http:__y",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "a\u0000.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a\u0001.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a\u0007.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a\b.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a\t.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a\n.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a\r.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a\u001b[31m.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a\u001f.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a\u007f.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a\u0080.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a\u0085.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a\u009b.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a\u009f.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a\u2028.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a\u2029.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a\ud800.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a\udfff.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a\udce9.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "x#a\n",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "x#\u0000",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "x#\u2028",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "\ud83d.js",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "\ude00.js",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "package.json#scripts.a\tb",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "\u000bvt.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "\fff.py",
+   "ok": false,
+   "kind": "import"
+  },
+  {
+   "ref": "a\u00a0.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "a\u00a1.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "a\u2027.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "a\u202a.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "a\ufeff.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "a\ud83d\ude00.py",
+   "ok": true,
+   "kind": "import"
+  },
+  {
+   "ref": "built_on:nextjs",
+   "ok": true,
+   "kind": "inferred"
+  },
+  {
+   "ref": "built_on:starlette",
+   "ok": true,
+   "kind": "inferred"
+  },
+  {
+   "ref": "built_on:node.js",
+   "ok": true,
+   "kind": "inferred"
+  },
+  {
+   "ref": "built_on:a_b-c",
+   "ok": true,
+   "kind": "inferred"
+  },
+  {
+   "ref": "built_on:X1",
+   "ok": true,
+   "kind": "inferred"
+  },
+  {
+   "ref": "built_on:",
+   "ok": false,
+   "kind": "inferred"
+  },
+  {
+   "ref": "built_on:a/b",
+   "ok": false,
+   "kind": "inferred"
+  },
+  {
+   "ref": "built_on:a b",
+   "ok": false,
+   "kind": "inferred"
+  },
+  {
+   "ref": "built_on:../x",
+   "ok": false,
+   "kind": "inferred"
+  },
+  {
+   "ref": "built_on:a#b",
+   "ok": false,
+   "kind": "inferred"
+  },
+  {
+   "ref": "built_on:a:b",
+   "ok": false,
+   "kind": "inferred"
+  },
+  {
+   "ref": "nextjs",
+   "ok": false,
+   "kind": "inferred"
+  },
+  {
+   "ref": "built_on:\u00e9",
+   "ok": false,
+   "kind": "inferred"
+  },
+  {
+   "ref": "http:x",
+   "ok": false,
+   "kind": "inferred"
+  },
+  {
+   "ref": "built_on:a\n",
+   "ok": false,
+   "kind": "inferred"
+  },
+  {
+   "ref": "BUILT_ON:x",
+   "ok": false,
+   "kind": "inferred"
+  }
+ ]
+}

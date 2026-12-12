@@ -1,5 +1,5 @@
 // Validate taxonom data and emit the single-file JSON bundle consumers pin to:
-//   stackistiq-extract/taxonom.json  — { taxonom_version, domains, languages, ecosystems, functions, technologies, vendor }
+//   stackistiq-extract/taxonom.json  — { taxonom_version, domains, languages, ecosystems, functions, technologies, stats, heuristics, vendor, utilities, bots }
 // and refresh the other files the stackistiq-extract skill bundles.
 // Usage: node build.ts [--check]   (--check validates without writing)
 import { copyFileSync, writeFileSync } from "node:fs";

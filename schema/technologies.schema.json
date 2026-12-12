@@ -91,6 +91,13 @@
             }
           ]
         },
+        "commands": {
+          "type": "array",
+          "description": "Command names that run the tool, used as use evidence (a script or CI step invoking it). Absent means the package's bare name (the part after any scope). Give it only where the command differs, e.g. typescript -> tsc, @nestjs/cli -> nest.",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1,
+          "uniqueItems": true
+        },
         "files": {
           "type": "array",
           "description": "Glob patterns (forward slashes, relative to a project root) whose presence indicates this technology.",

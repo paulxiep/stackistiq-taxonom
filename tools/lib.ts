@@ -16,21 +16,57 @@ export interface Technology {
   ecosystems: string[];
   functions: string[];
   /** imports: a plain list only for a technology with one non-shared ecosystem; otherwise keyed by ecosystem. */
-  detect?: { packages?: Map<string[]>; imports?: string[] | Map<string[]>; files?: string[] };
+  detect?: { packages?: Map<string[]>; imports?: string[] | Map<string[]>; files?: string[]; commands?: string[] };
   alternative_to?: string[];
   built_on?: string[];
   homepage?: string;
   source?: string;
 }
+/** Comment and string syntax imported from tokei or scc. Pairs are [start, end]. */
+export interface Syntax {
+  line_comment?: string[];
+  block_comment?: [string, string][];
+  nested?: boolean;
+  nested_comments?: [string, string][];
+  quotes?: [string, string][];
+  verbatim_quotes?: [string, string][];
+  doc_quotes?: [string, string][];
+}
+export interface HeuristicCondition {
+  pattern?: string;
+  negative_pattern?: string;
+  and?: HeuristicCondition[];
+}
+/** language: an id, several ids (undecided), or null (not in the bundle: not counted). */
+export type HeuristicRule = HeuristicCondition & { language: string | string[] | null };
 export interface Taxonomy {
   taxonom_version: string;
   domains: Map<{ name: string; description?: string }>;
-  languages: Map<{ name: string; linguist?: string; group?: string; extensions: string[]; filenames?: string[]; source?: string }>;
+  languages: Map<{
+    name: string;
+    linguist?: string;
+    type: "programming" | "markup";
+    group?: string;
+    extensions: string[];
+    filenames?: string[];
+    syntax?: Syntax;
+    syntax_source?: "tokei" | "scc";
+    source?: string;
+  }>;
   ecosystems: Map<{ name: string; domain: string; kind: string; languages?: string[]; registries?: string[] }>;
   functions: Map<{ name: string; domain: string; parent?: string; description?: string }>;
   technologies: Map<Technology>;
-  vendor: { directories?: string[]; files?: string[] };
+  stats: { vendored: string[]; documentation: string[] };
+  /** Linguist content rules per extension, to settle an extension shared by several languages. */
+  heuristics: Map<HeuristicRule[]>;
+  vendor: {
+    directories?: string[];
+    files?: string[];
+    generated?: { header_lines: number; header_markers: string[]; minified: { extensions: string[]; average_line_length: number } };
+  };
   utilities: Map<string[]>;
+  /** Automation identities scanners never credit (data/bots.yml). */
+  bots: { suffixes: string[]; names: string[]; emails?: string[] };
 }
 
 export const loadYaml = (path: string): any => parse(readFileSync(path, "utf8"), { uniqueKeys: true });
@@ -57,7 +93,10 @@ export function loadTaxonomy(): { taxonomy: Taxonomy; errors: string[] } {
   const ecosystems = loadYaml(data("ecosystems.yml")); check("ecosystems", ecosystems, "ecosystems.yml");
   const functions = loadYaml(data("functions.yml")); check("functions", functions, "functions.yml");
   const vendor = loadYaml(data("vendor.yml")); check("vendor", vendor, "vendor.yml");
+  const stats = loadYaml(data("stats.yml")); check("stats", stats, "stats.yml");
+  const heuristics = loadYaml(data("heuristics.yml")); check("heuristics", heuristics, "heuristics.yml");
   const utilities = loadYaml(data("utilities.yml")) ?? {}; check("utilities", utilities, "utilities.yml");
+  const bots = loadYaml(data("bots.yml")); check("bots", bots, "bots.yml");
 
   const technologies: Map<Technology> = {};
   const origin: Map<string> = {};
@@ -76,6 +115,10 @@ export function loadTaxonomy(): { taxonomy: Taxonomy; errors: string[] } {
   const has = (m: object, id: string) => Object.hasOwn(m, id);
   for (const [id, l] of Object.entries(languages as Taxonomy["languages"]))
     if (l.group && !has(languages, l.group)) err("languages.yml", `${id}.group '${l.group}' unknown`);
+  // Heuristic rules must name bundled languages (their regexes are compiled in Python by tests/test_heuristics.py).
+  for (const [ext, rules] of Object.entries(heuristics as Taxonomy["heuristics"]))
+    for (const r of rules)
+      for (const l of [r.language ?? []].flat()) if (!has(languages, l)) err("heuristics.yml", `${ext}: language '${l}' unknown`);
   for (const [id, e] of Object.entries(ecosystems as Taxonomy["ecosystems"])) {
     if (!has(domains, e.domain)) err("ecosystems.yml", `${id}.domain '${e.domain}' unknown`);
     for (const l of e.languages ?? []) if (!has(languages, l)) err("ecosystems.yml", `${id}.languages '${l}' unknown`);
@@ -116,7 +159,7 @@ export function loadTaxonomy(): { taxonomy: Taxonomy; errors: string[] } {
     for (const n of names) if (techPackages.has(`${reg}:${n}`)) err("utilities.yml", `${reg}:${n} is also a package of technology '${techPackages.get(`${reg}:${n}`)}'`);
 
   const taxonom_version = readFileSync(join(ROOT, "VERSION"), "utf8").trim();
-  return { taxonomy: { taxonom_version, domains, languages, ecosystems, functions, technologies, vendor, utilities }, errors };
+  return { taxonomy: { taxonom_version, domains, languages, ecosystems, functions, technologies, stats, heuristics, vendor, utilities, bots }, errors };
 }
 
 /** Mirror alternative_to so every pair is listed on both sides; sort keys for stable output. */

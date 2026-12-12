@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stackistiq.com/schema/taxonom/bots.schema.json",
+  "title": "Taxonom bot identities",
+  "description": "Automation identities scanners never credit. An identity is a bot when its name or email local part (casefolded, GitHub's '<id>+' prefix removed, spaces and underscores read as '-') ends with a suffix, or is a name, alone or followed by '-bot'; or its whole email is one of emails.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["suffixes", "names"],
+  "properties": {
+    "suffixes": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "names": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*$" },
+      "uniqueItems": true
+    },
+    "emails": {
+      "type": "array",
+      "description": "Whole automation email addresses (casefolded), for identities whose local part alone would also match people (action@github.com).",
+      "items": { "type": "string", "pattern": "^[a-z0-9._+-]+@[a-z0-9.-]+$" },
+      "uniqueItems": true
+    }
+  }
+}

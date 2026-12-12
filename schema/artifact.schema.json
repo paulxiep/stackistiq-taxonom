@@ -3,9 +3,9 @@
   "$id": "https://stackistiq.com/schema/artifact/0.1/artifact.schema.json",
   "$comment": "SPDX-License-Identifier: Apache-2.0. Copyright (C) 2026 Rachapong Chirarattananon. The artifact format is permissively licensed so any tool can read and write it.",
   "title": "Stackistiq artifact",
-  "description": "A stack-matrix artifact: technologies found in a set of projects, placed on taxonom's ecosystem x function matrix, with evidence. Entries are flat (one per technology/ecosystem/function triple); renderers pivot them into a matrix. Ids refer to the taxonom version named in taxonom_version.",
+  "description": "A stack-matrix artifact: technologies found in a set of projects, placed on taxonom's ecosystem x function matrix, with evidence, plus per-folder language and commit statistics. Facts are stored once, at the finest level the scanner observed them (per repository, per project folder, per observation); renderers derive matrix cells and subtree totals. Line counts, commits and use evidence help a person review what goes into their matrix; they are not match weights. Ids refer to the taxonom version named in taxonom_version.",
   "type": "object",
-  "required": ["artifact_version", "taxonom_version", "generated_at", "projects", "entries"],
+  "required": ["artifact_version", "taxonom_version", "generated_at", "scope", "repos", "projects", "commits", "entries"],
   "additionalProperties": false,
   "properties": {
     "$schema": { "type": "string" },
@@ -32,76 +32,175 @@
         "label": { "type": "string", "description": "Title shown by renderers, e.g. a person's name or handle." }
       }
     },
+    "scope": {
+      "enum": ["all", "contributors"],
+      "description": "What the scan was asked for. all: every file and commit counts. contributors: only work Git attributes to the selected contributors. Renderers split sections by this requested scope, not by what the repositories happen to contain: in a 'contributors' artifact, repositories with scope 'all' (folders outside git) always render separately, even when no contributor-scoped work was found."
+    },
+    "repos": {
+      "type": "array",
+      "description": "Scanned codebases: a git repository, or a folder outside git that has a manifest. A repository's identity is its fingerprint, independent of where it sits in the project tree.",
+      "items": { "$ref": "#/$defs/repo" }
+    },
     "projects": {
       "type": "array",
+      "description": "The project tree, in tree order (each parent before its children). Tops are the folders the user selected; nodes below them are selected folders, repository roots, and the folders between them. Every scanned file belongs to exactly one node: the deepest node that contains it.",
       "items": { "$ref": "#/$defs/project" }
+    },
+    "commits": {
+      "type": "array",
+      "description": "Commit counts grouped by the set of project nodes a commit touched, so totals for any subtree count each commit once without publishing commit hashes. A node's total is the sum of the rows whose 'projects' intersect its subtree. Only for repositories with history.",
+      "items": { "$ref": "#/$defs/commit_group" }
     },
     "entries": {
       "type": "array",
+      "description": "One entry per technology/ecosystem/function triple, with one observation per project node that supports it. Renderers derive matrix cells from the observations.",
       "items": { "$ref": "#/$defs/entry" }
     }
   },
   "$defs": {
     "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
-    "project": {
+    "count": { "type": "integer", "minimum": 0 },
+    "repo": {
       "type": "object",
-      "required": ["id", "name", "fingerprint"],
+      "required": ["id", "name", "fingerprint", "history", "scope"],
       "additionalProperties": false,
       "properties": {
         "id": { "$ref": "#/$defs/id" },
-        "name": { "type": "string", "description": "Display name. Replaced by a neutral label when anonymised." },
-        "anonymised": { "type": "boolean", "default": false },
+        "name": { "type": "string", "description": "Display name: the repository's folder name (the chosen checkout's), or a neutral label when anonymised. Renderers use it for repository totals when a repository's selected folders span several project nodes." },
         "fingerprint": {
           "type": "object",
-          "description": "Used to tell projects apart. A git root commit identifies the same repository even across clones and paths.",
+          "description": "Used to tell repositories apart. A git root commit identifies the same repository even across clones and paths.",
           "required": ["kind", "value"],
           "additionalProperties": false,
           "properties": {
             "kind": {
               "enum": ["git-root-commit", "git-remote-hash", "path-hash"],
-              "description": "git-root-commit: first commit of the repository; git-remote-hash: hash of the origin URL when git is unavailable; path-hash: hash of the folder path for non-git projects."
+              "description": "git-root-commit: first commit of the repository; git-remote-hash: hash of the origin URL when the root commit is unavailable; path-hash: hash of the folder's sorted relative file list and sizes, for folders outside git (never of its absolute path). With anonymisation, every fingerprint is replaced by a keyed hash made for that run, so it can't be matched to a guessed path or remote."
             },
             "value": { "type": "string", "pattern": "^[0-9a-f]{7,64}$" }
           }
+        },
+        "incomplete": {
+          "enum": ["unreadable", "missing_objects", "identity_conflict", "time_budget"],
+          "description": "Present when this repository's results are incomplete or missing; the most severe reason, in this order. unreadable: Git couldn't read the scanned commit at all; missing_objects: a partial clone lacks objects it would need (nothing is ever fetched), or a committed .mailmap can't be read; identity_conflict: diverged checkouts' committed .mailmap files map someone to different people, so whose part of some commits that is stays unknown (the other participants keep theirs); time_budget: attribution stopped at its time limit. The repository and its project folders stay in the artifact. Renderers show its numbers as lower bounds, and never describe it as 'no work attributed'."
+        },
+        "history": {
+          "enum": ["full", "shallow", "none"],
+          "description": "full: complete git history; shallow: a shallow clone, so commit counts (and, in contributor scope, line attribution) are lower bounds; none: not a git repository, so there are no commit counts."
+        },
+        "scope": {
+          "enum": ["all", "contributors"],
+          "description": "all: every file and commit counts; contributors: only work Git attributes to the selected contributors (commits they authored or co-authored, surviving lines whose blame author they are, and evidence whose fact they introduced). A repository without history is always 'all'. Renderers show 'all' repositories separately from 'contributors' ones in the same artifact."
         }
+      },
+      "if": { "properties": { "history": { "const": "none" } } },
+      "then": { "properties": { "scope": { "const": "all" } } }
+    },
+    "project": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "dependentRequired": { "languages": ["repo"], "skipped_files": ["repo"] },
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "description": "Display name: the folder name, or 'repository/sub/folder' for a selected folder inside a repository. Replaced by a neutral label when anonymised." },
+        "parent": { "$ref": "#/$defs/id", "description": "Id of the containing project node. Absent for a selected top-level folder." },
+        "anonymised": { "type": "boolean", "default": false },
+        "repo": { "$ref": "#/$defs/id", "description": "The repository whose files this node holds directly. Absent for a folder that only groups other nodes." },
+        "languages": {
+          "type": "object",
+          "description": "Line counts for the files this node holds directly (not its children), keyed by taxonom language id, folded by language group (TSX counts as TypeScript). Vendored, generated and documentation files are excluded, as in GitHub Linguist's language statistics. Docstrings count as comments.",
+          "propertyNames": { "$ref": "#/$defs/id" },
+          "additionalProperties": { "$ref": "#/$defs/language_stats" }
+        },
+        "skipped_files": {
+          "$ref": "#/$defs/count",
+          "description": "Files of a counted language that could not be counted (over the size cap, unreadable, past the file cap, of an unresolved language, or, in contributor scope, with lines Git could not attribute), so 'languages' is a lower bound."
+        }
+      }
+    },
+    "language_stats": {
+      "type": "object",
+      "required": ["files", "code", "comment", "blank"],
+      "additionalProperties": false,
+      "properties": {
+        "files": { "$ref": "#/$defs/count" },
+        "code": { "$ref": "#/$defs/count" },
+        "comment": { "$ref": "#/$defs/count" },
+        "blank": { "$ref": "#/$defs/count" }
+      }
+    },
+    "commit_group": {
+      "type": "object",
+      "required": ["repo", "projects", "commits", "merges"],
+      "additionalProperties": false,
+      "properties": {
+        "repo": { "$ref": "#/$defs/id" },
+        "projects": {
+          "type": "array",
+          "description": "The project nodes of this repository that the counted commits touched (a merge is compared with its first parent).",
+          "items": { "$ref": "#/$defs/id" },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "commits": { "$ref": "#/$defs/count", "description": "Commits with one parent (or none)." },
+        "merges": { "$ref": "#/$defs/count", "description": "Commits with two or more parents." }
       }
     },
     "entry": {
       "type": "object",
-      "required": ["technology", "ecosystem", "function", "projects", "evidence", "confidence", "source"],
+      "required": ["technology", "ecosystem", "function", "observations"],
       "additionalProperties": false,
       "properties": {
         "technology": { "$ref": "#/$defs/id", "description": "taxonom technology id" },
         "ecosystem": { "$ref": "#/$defs/id", "description": "taxonom ecosystem id (matrix column)" },
         "function": { "$ref": "#/$defs/id", "description": "taxonom function id (matrix row)" },
-        "projects": {
+        "observations": {
           "type": "array",
-          "items": { "$ref": "#/$defs/id" },
-          "minItems": 1,
-          "uniqueItems": true
+          "items": { "$ref": "#/$defs/observation" },
+          "minItems": 1
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "description": "What supports an entry in one project node.",
+      "required": ["project", "source", "confidence", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "project": { "$ref": "#/$defs/id", "description": "A project node that holds files (has 'repo')." },
+        "source": {
+          "enum": ["detected", "built_on", "agent"],
+          "description": "detected: matched taxonom detection hints; built_on: inferred from a detected technology's built_on relation in the same project; agent: added by the agent from context."
+        },
+        "confidence": { "enum": ["high", "medium", "low"] },
+        "use": {
+          "enum": ["found", "not_found", "not_checked"],
+          "description": "Whether the code shows the technology is actually used, not just declared. found: a positive signal (a recognised import, the tool run in command position, or tool-specific configuration); not_found: every applicable check completed and found no signal; not_checked: no reliable way to check (no package-to-module mapping, an ambiguous guess, unreadable input or a cap). Flags are for the person to review; nothing is dropped because of them. Required for detected observations, absent otherwise."
         },
         "evidence": {
           "type": "array",
+          "description": "A sample of the supporting evidence (capped). A 'found' observation always shows at least one use signal.",
           "items": { "$ref": "#/$defs/evidence" }
         },
-        "confidence": { "enum": ["high", "medium", "low"] },
-        "source": {
-          "enum": ["detected", "built_on", "agent"],
-          "description": "detected: matched taxonom detection hints; built_on: inferred from a detected technology's built_on relation; agent: classified by the agent from context."
-        },
-        "note": { "type": "string", "description": "Short user-reviewable explanation, mainly for agent-sourced entries." }
-      }
+        "note": { "type": "string", "description": "Short user-reviewable explanation, mainly for agent-sourced observations." }
+      },
+      "if": { "properties": { "source": { "const": "detected" } } },
+      "then": { "properties": { "use": true }, "required": ["use"] },
+      "else": { "not": { "required": ["use"] } }
     },
     "evidence": {
       "type": "object",
-      "required": ["project", "kind", "ref"],
+      "required": ["kind", "ref"],
       "additionalProperties": false,
       "properties": {
-        "project": { "$ref": "#/$defs/id" },
-        "kind": { "enum": ["package", "import", "file", "inferred"] },
+        "kind": {
+          "enum": ["package", "import", "file", "config", "command", "inferred"],
+          "description": "package: a direct dependency in a manifest (or a container image); import: an import statement; file: a file whose name/path matches the technology; config: a tool-specific configuration section (e.g. pyproject.toml [tool.ruff]); command: the tool run in command position in scripts, CI, a Makefile or hooks; inferred: built_on inference."
+        },
         "ref": {
           "type": "string",
-          "description": "Location relative to the project root, never an absolute path, e.g. 'Cargo.toml#dependencies.axum', 'src/main.rs', or 'built_on:nextjs'."
+          "description": "Location relative to the observation's project folder, never an absolute path, e.g. 'Cargo.toml#dependencies.axum', 'src/main.rs', '.github/workflows/ci.yml#run', or 'built_on:nextjs'."
         }
       }
     }

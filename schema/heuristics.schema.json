@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stackistiq.com/schema/taxonom/heuristics.schema.json",
+  "title": "Taxonom language heuristics",
+  "description": "Content rules that settle a file extension shared by several languages, generated from GitHub Linguist's heuristics.yml (MIT, see NOTICE). Keyed by lower-case extension; each value is an ordered rule list: the first rule whose condition holds (every part present must hold) on the start of the file wins, and a rule without a condition is the fallback. Regexes compile in Python re and are searched with re.MULTILINE | re.ASCII.",
+  "type": "object",
+  "additionalProperties": false,
+  "patternProperties": {
+    "^\\.[a-z0-9_.+-]+$": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    }
+  },
+  "$defs": {
+    "language": {
+      "description": "A language id; a list of ids when Linguist leaves the choice open; null when the language is not in the bundle (a data or prose type): the file is not counted.",
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 2,
+          "uniqueItems": true
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pattern": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Holds when the regex is found in the text."
+        },
+        "negative_pattern": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Holds when the regex is not found."
+        },
+        "and": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/condition"
+          },
+          "description": "Holds when every condition holds."
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "language"
+      ],
+      "properties": {
+        "language": {
+          "$ref": "#/$defs/language"
+        },
+        "pattern": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Holds when the regex is found in the text."
+        },
+        "negative_pattern": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Holds when the regex is not found."
+        },
+        "and": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/condition"
+          },
+          "description": "Holds when every condition holds."
+        }
+      }
+    }
+  }
+}

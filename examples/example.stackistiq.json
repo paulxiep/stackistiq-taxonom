@@ -2,145 +2,325 @@
   "$schema": "../schema/artifact.schema.json",
   "artifact_version": "0.1",
   "taxonom_version": "0.1.0",
-  "generated_at": "2026-11-28T12:00:00Z",
+  "generated_at": "2026-12-11T12:00:00Z",
   "generator": { "name": "stackistiq-extract", "version": "0.0.0-example" },
   "subject": { "label": "Example portfolio (hypothetical)" },
+  "scope": "contributors",
+  "repos": [
+    {
+      "id": "repo-1",
+      "name": "atlas-api",
+      "fingerprint": { "kind": "git-root-commit", "value": "3f1c9a7e5b2d4c6a8e0f1b3d5c7e9a1b2c4d6e8f" },
+      "history": "full",
+      "scope": "contributors"
+    },
+    {
+      "id": "repo-2",
+      "name": "data-notebooks",
+      "fingerprint": { "kind": "path-hash", "value": "5e8b1d4f7a0c3e6b9d2f5a8c1e4b7d0a" },
+      "history": "none",
+      "scope": "all"
+    },
+    {
+      "id": "repo-3",
+      "name": "ledger-service",
+      "fingerprint": { "kind": "git-root-commit", "value": "e2b4d6f8a0c2e4b6d8f0a2c4e6b8d0f2a4c6e8b0" },
+      "history": "full",
+      "scope": "contributors"
+    },
+    {
+      "id": "repo-4",
+      "name": "voxel-sandbox",
+      "fingerprint": { "kind": "git-root-commit", "value": "a7d2e4f6b8c0a1e3d5f7b9c1e3a5d7f9b1c3e5a7" },
+      "history": "shallow",
+      "scope": "contributors"
+    },
+    {
+      "id": "repo-5",
+      "name": "api + web",
+      "fingerprint": { "kind": "git-root-commit", "value": "c4e6a8b0d2f4c6e8a0b2d4f6a8c0e2b4d6f8a0c2" },
+      "history": "full",
+      "scope": "contributors"
+    }
+  ],
   "projects": [
+    { "id": "code", "name": "code" },
     {
       "id": "atlas-api",
       "name": "atlas-api",
-      "fingerprint": { "kind": "git-root-commit", "value": "3f1c9a7e5b2d4c6a8e0f1b3d5c7e9a1b2c4d6e8f" }
+      "parent": "code",
+      "repo": "repo-1",
+      "languages": {
+        "rust": { "files": 14, "code": 2140, "comment": 212, "blank": 301 },
+        "dockerfile": { "files": 1, "code": 9, "comment": 0, "blank": 2 }
+      }
     },
     {
-      "id": "voxel-sandbox",
-      "name": "voxel-sandbox",
-      "fingerprint": { "kind": "git-root-commit", "value": "a7d2e4f6b8c0a1e3d5f7b9c1e3a5d7f9b1c3e5a7" }
+      "id": "dashboard",
+      "name": "dashboard",
+      "parent": "atlas-api",
+      "repo": "repo-1",
+      "languages": {
+        "typescript": { "files": 9, "code": 860, "comment": 40, "blank": 95 },
+        "css": { "files": 2, "code": 120, "comment": 4, "blank": 18 }
+      }
     },
     {
       "id": "data-notebooks",
       "name": "data-notebooks",
-      "fingerprint": { "kind": "path-hash", "value": "5e8b1d4f7a0c3e6b9d2f5a8c1e4b7d0a" }
+      "parent": "code",
+      "repo": "repo-2",
+      "languages": {
+        "python": { "files": 6, "code": 540, "comment": 88, "blank": 70 }
+      }
     },
     {
-      "id": "project-4",
-      "name": "Project 4",
-      "anonymised": true,
-      "fingerprint": { "kind": "git-root-commit", "value": "c4e6a8b0d2f4c6e8a0b2d4f6a8c0e2b4d6f8a0c2" }
+      "id": "ledger-service",
+      "name": "ledger-service",
+      "parent": "code",
+      "repo": "repo-3",
+      "languages": {
+        "java": { "files": 22, "code": 3100, "comment": 410, "blank": 520 }
+      }
+    },
+    {
+      "id": "voxel-sandbox",
+      "name": "voxel-sandbox",
+      "parent": "code",
+      "repo": "repo-4",
+      "languages": {
+        "rust": { "files": 31, "code": 5400, "comment": 380, "blank": 700 }
+      },
+      "skipped_files": 1
+    },
+    {
+      "id": "shop-api",
+      "name": "api",
+      "repo": "repo-5",
+      "languages": {
+        "python": { "files": 11, "code": 1250, "comment": 160, "blank": 190 }
+      }
+    },
+    {
+      "id": "shop-web",
+      "name": "web",
+      "repo": "repo-5",
+      "languages": {
+        "typescript": { "files": 18, "code": 2300, "comment": 60, "blank": 240 }
+      }
     }
+  ],
+  "commits": [
+    { "repo": "repo-1", "projects": ["atlas-api"], "commits": 120, "merges": 8 },
+    { "repo": "repo-1", "projects": ["dashboard"], "commits": 30, "merges": 2 },
+    { "repo": "repo-1", "projects": ["atlas-api", "dashboard"], "commits": 5, "merges": 1 },
+    { "repo": "repo-3", "projects": ["ledger-service"], "commits": 75, "merges": 6 },
+    { "repo": "repo-4", "projects": ["voxel-sandbox"], "commits": 40, "merges": 0 },
+    { "repo": "repo-5", "projects": ["shop-api"], "commits": 60, "merges": 4 },
+    { "repo": "repo-5", "projects": ["shop-web"], "commits": 50, "merges": 3 },
+    { "repo": "repo-5", "projects": ["shop-api", "shop-web"], "commits": 6, "merges": 1 }
   ],
   "entries": [
     {
-      "technology": "axum",
-      "ecosystem": "rust",
-      "function": "api",
-      "projects": ["atlas-api"],
-      "evidence": [
-        { "project": "atlas-api", "kind": "package", "ref": "Cargo.toml#dependencies.axum" },
-        { "project": "atlas-api", "kind": "import", "ref": "src/routes/mod.rs" }
-      ],
-      "confidence": "high",
-      "source": "detected"
-    },
-    {
-      "technology": "tokio",
-      "ecosystem": "rust",
-      "function": "concurrency",
-      "projects": ["atlas-api"],
-      "evidence": [
-        { "project": "atlas-api", "kind": "package", "ref": "Cargo.toml#dependencies.tokio" }
-      ],
-      "confidence": "high",
-      "source": "detected"
-    },
-    {
-      "technology": "bevy",
-      "ecosystem": "rust",
-      "function": "game-dev",
-      "projects": ["voxel-sandbox"],
-      "evidence": [
-        { "project": "voxel-sandbox", "kind": "package", "ref": "Cargo.toml#dependencies.bevy" }
-      ],
-      "confidence": "high",
-      "source": "detected"
-    },
-    {
-      "technology": "fastapi",
-      "ecosystem": "python",
-      "function": "api",
-      "projects": ["data-notebooks"],
-      "evidence": [
-        { "project": "data-notebooks", "kind": "package", "ref": "pyproject.toml#project.dependencies.fastapi" }
-      ],
-      "confidence": "high",
-      "source": "detected"
-    },
-    {
-      "technology": "polars",
-      "ecosystem": "python",
-      "function": "dataframes",
-      "projects": ["data-notebooks"],
-      "evidence": [
-        { "project": "data-notebooks", "kind": "package", "ref": "pyproject.toml#project.dependencies.polars" },
-        { "project": "data-notebooks", "kind": "import", "ref": "pipelines/ingest.py" }
-      ],
-      "confidence": "high",
-      "source": "detected"
+      "technology": "nextjs",
+      "ecosystem": "javascript",
+      "function": "backend",
+      "observations": [
+        {
+          "project": "shop-web",
+          "source": "detected",
+          "confidence": "high",
+          "use": "found",
+          "evidence": [
+            { "kind": "package", "ref": "package.json#dependencies.next" },
+            { "kind": "file", "ref": "next.config.mjs" }
+          ]
+        }
+      ]
     },
     {
       "technology": "nextjs",
       "ecosystem": "javascript",
       "function": "frontend",
-      "projects": ["project-4"],
-      "evidence": [
-        { "project": "project-4", "kind": "package", "ref": "package.json#dependencies.next" }
-      ],
-      "confidence": "high",
-      "source": "detected"
+      "observations": [
+        {
+          "project": "shop-web",
+          "source": "detected",
+          "confidence": "high",
+          "use": "found",
+          "evidence": [
+            { "kind": "package", "ref": "package.json#dependencies.next" },
+            { "kind": "file", "ref": "next.config.mjs" }
+          ]
+        }
+      ]
     },
     {
       "technology": "react",
       "ecosystem": "javascript",
       "function": "frontend",
-      "projects": ["project-4"],
-      "evidence": [
-        { "project": "project-4", "kind": "inferred", "ref": "built_on:nextjs" }
-      ],
-      "confidence": "medium",
-      "source": "built_on"
+      "observations": [
+        {
+          "project": "shop-web",
+          "source": "built_on",
+          "confidence": "medium",
+          "evidence": [{ "kind": "inferred", "ref": "built_on:nextjs" }]
+        }
+      ]
     },
     {
       "technology": "threejs",
       "ecosystem": "javascript",
       "function": "graphics",
-      "projects": ["project-4"],
-      "evidence": [
-        { "project": "project-4", "kind": "package", "ref": "package.json#dependencies.three" }
-      ],
-      "confidence": "high",
-      "source": "detected"
+      "observations": [
+        {
+          "project": "dashboard",
+          "source": "detected",
+          "confidence": "high",
+          "use": "found",
+          "evidence": [
+            { "kind": "package", "ref": "package.json#dependencies.three" },
+            { "kind": "import", "ref": "src/scene.ts" }
+          ]
+        }
+      ]
     },
     {
-      "technology": "postgresql",
-      "ecosystem": "shared",
-      "function": "database",
-      "projects": ["atlas-api", "data-notebooks"],
-      "evidence": [
-        { "project": "atlas-api", "kind": "package", "ref": "compose.yaml#services.db.image" },
-        { "project": "data-notebooks", "kind": "package", "ref": "pyproject.toml#project.dependencies.asyncpg" }
-      ],
-      "confidence": "high",
-      "source": "detected"
+      "technology": "fastapi",
+      "ecosystem": "python",
+      "function": "api",
+      "observations": [
+        {
+          "project": "data-notebooks",
+          "source": "detected",
+          "confidence": "high",
+          "use": "found",
+          "evidence": [
+            { "kind": "package", "ref": "pyproject.toml#project.dependencies.fastapi" },
+            { "kind": "import", "ref": "pipelines/serve.py" }
+          ]
+        },
+        {
+          "project": "shop-api",
+          "source": "detected",
+          "confidence": "high",
+          "use": "found",
+          "evidence": [
+            { "kind": "package", "ref": "pyproject.toml#project.dependencies.fastapi" },
+            { "kind": "import", "ref": "app/main.py" }
+          ]
+        }
+      ]
+    },
+    {
+      "technology": "polars",
+      "ecosystem": "python",
+      "function": "dataframes",
+      "observations": [
+        {
+          "project": "data-notebooks",
+          "source": "detected",
+          "confidence": "high",
+          "use": "found",
+          "evidence": [
+            { "kind": "package", "ref": "pyproject.toml#project.dependencies.polars" },
+            { "kind": "import", "ref": "pipelines/ingest.py" }
+          ]
+        }
+      ]
+    },
+    {
+      "technology": "axum",
+      "ecosystem": "rust",
+      "function": "api",
+      "observations": [
+        {
+          "project": "atlas-api",
+          "source": "detected",
+          "confidence": "high",
+          "use": "found",
+          "evidence": [
+            { "kind": "package", "ref": "Cargo.toml#dependencies.axum" },
+            { "kind": "import", "ref": "src/routes/mod.rs" }
+          ]
+        }
+      ]
+    },
+    {
+      "technology": "tokio",
+      "ecosystem": "rust",
+      "function": "concurrency",
+      "observations": [
+        {
+          "project": "atlas-api",
+          "source": "detected",
+          "confidence": "high",
+          "use": "found",
+          "evidence": [
+            { "kind": "package", "ref": "Cargo.toml#dependencies.tokio" },
+            { "kind": "import", "ref": "src/main.rs" }
+          ]
+        }
+      ]
+    },
+    {
+      "technology": "bevy",
+      "ecosystem": "rust",
+      "function": "game-dev",
+      "observations": [
+        {
+          "project": "voxel-sandbox",
+          "source": "detected",
+          "confidence": "high",
+          "use": "found",
+          "evidence": [
+            { "kind": "package", "ref": "Cargo.toml#dependencies.bevy" },
+            { "kind": "import", "ref": "src/main.rs" }
+          ]
+        }
+      ]
     },
     {
       "technology": "docker",
       "ecosystem": "shared",
       "function": "containers",
-      "projects": ["atlas-api"],
-      "evidence": [
-        { "project": "atlas-api", "kind": "file", "ref": "Dockerfile" }
-      ],
-      "confidence": "high",
-      "source": "detected"
+      "observations": [
+        {
+          "project": "atlas-api",
+          "source": "detected",
+          "confidence": "high",
+          "use": "found",
+          "evidence": [{ "kind": "file", "ref": "Dockerfile" }]
+        }
+      ]
+    },
+    {
+      "technology": "postgresql",
+      "ecosystem": "shared",
+      "function": "database",
+      "observations": [
+        {
+          "project": "atlas-api",
+          "source": "detected",
+          "confidence": "high",
+          "use": "found",
+          "evidence": [{ "kind": "package", "ref": "compose.yaml#image" }]
+        },
+        {
+          "project": "ledger-service",
+          "source": "detected",
+          "confidence": "high",
+          "use": "not_checked",
+          "evidence": [{ "kind": "package", "ref": "pom.xml#dependency.postgresql" }]
+        },
+        {
+          "project": "shop-api",
+          "source": "detected",
+          "confidence": "high",
+          "use": "not_found",
+          "evidence": [{ "kind": "package", "ref": "pyproject.toml#project.dependencies.asyncpg" }]
+        }
+      ]
     }
   ]
 }
